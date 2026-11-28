@@ -113,6 +113,21 @@ replaces the older notes above about league logos, league cards and their link l
   its lists stay 1000px wide inside the frame, left aligned.
 
 
+## The sweep (step 7, Nov 28, 2026)
+
+- **Browser tab titles: "Page · Weekly Gridiron Board"** on every football page in every repo,
+  sentence case, with the league before the site name where a page differs by league
+  ("EPA · NFL · Weekly Gridiron Board"). Basketball pages end "· Nightly Hardwood Slate", the
+  name in the basketball home page's heading (its tab used to say "Nightly Hardwood Board").
+- **The status page is on the frame**: `main.wgb-page`, the title block (label "Site"), rows
+  kept to 1040px, no text under 13px, nothing in the faint grey (`--mute` is now only the grey
+  dot of a row that has not been checked). Its tab title keeps the count first
+  ("No problems · Site status · Weekly Gridiron Board").
+- **Start here's "Where to go"** uses the menu's names in sentence case ("College matchups",
+  "How to read matchups", "NFL value board"); its small labels and footer are 13px in the
+  lighter grey.
+
+
 ## Shared page styles (`site.css`, `DESIGN.md`, `design/`, added Nov 28, 2026)
 
 - **`DESIGN.md` is the design guide for the whole site**, every repo: the page frame, the title
