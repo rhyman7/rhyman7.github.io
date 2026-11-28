@@ -76,19 +76,32 @@
      earlier one-row bar (below) until its site is moved over. Two rows on a wide screen: the
      sections, the same on every page, then the pages of the section you are in. On a phone the
      rows fold into one menu. SECTIONS is the whole site map: change it here and every page follows. */
+  /* The menu Ryan agreed on Nov 28, 2026 (DESIGN.md): Matchups, Value Boards, Picks, Results, Learn.
+     A page whose address differs by league is written {cfb: ..., nfl: ...}; Results and Learn hold
+     such pages (the boards' Model record and Past weeks views, the dashboards' explainers) beside
+     ones that are the same for both leagues. */
   var SECTIONS = [
     { id: "matchups", name: "Matchups",
       leagues: { cfb: ["College", "/cfb/"], nfl: ["NFL", "/nfl/"] },
-      pages: [["This Week", "index.html"], ["How to Read", "how-to-read.html"], ["EPA", "epa.html"], ["EPA Explained", "epa-explained.html"],
-              ["Weekly Edges", "edges.html"], ["Compare", { cfb: "dashboard.html", nfl: "compare.html" }], ["Ratings Explained", "ratings.html"]] },
+      pages: [["This week", "index.html"], ["EPA", "epa.html"], ["Weekly edges", "edges.html"], ["Compare", { cfb: "dashboard.html", nfl: "compare.html" }]] },
     { id: "boards", name: "Value Boards",
       leagues: { cfb: ["College", "/fb-value-board/docs/cfb/"], nfl: ["NFL", "/fb-value-board/docs/"] },
-      pages: [["Games", "#games"], ["Best bets", "#bestbets"], ["Model leans", "#leans"], ["Players", "#players"], ["Props", "#props"],
-              ["Past weeks", "#history"], ["Team ratings", "#ratings"], ["Model record", "#model"]] },
-    { id: "tools", name: "Tools", pages: [["Parlays", "/fb-value-board/docs/parlays.html"], ["Prop Ladder", "/prop-ladder/"]] },
-    { id: "record", name: "Record", pages: [["Recommended", "/fb-value-board/docs/recommended/"], ["Weekly Review", "/fb-value-board/review/"], ["What's live", "/fb-value-board/docs/whats-live/"]] },
-    { id: "help", name: "Help", pages: [["Start here", "/start/"], ["Manual", "/fb-value-board/docs/manual/"]] }
+      pages: [["Games", "#games"], ["Best bets", "#bestbets"], ["Model leans", "#leans"], ["Players", "#players"], ["Props", "#props"], ["Team ratings", "#ratings"]] },
+    { id: "picks", name: "Picks", pages: [["Recommended", "/fb-value-board/docs/recommended/"], ["Parlays", "/fb-value-board/docs/parlays.html"], ["Prop Ladder", "/prop-ladder/"]] },
+    { id: "results", name: "Results",
+      pages: [["Weekly Review", "/fb-value-board/review/"],
+              ["Model record", { cfb: "/fb-value-board/docs/cfb/#model", nfl: "/fb-value-board/docs/#model" }],
+              ["Past weeks", { cfb: "/fb-value-board/docs/cfb/#history", nfl: "/fb-value-board/docs/#history" }]] },
+    { id: "learn", name: "Learn",
+      pages: [["Start here", "/start/"],
+              ["How to read matchups", { cfb: "/cfb/how-to-read.html", nfl: "/nfl/how-to-read.html" }],
+              ["EPA explained", { cfb: "/cfb/epa-explained.html", nfl: "/nfl/epa-explained.html" }],
+              ["Ratings explained", { cfb: "/cfb/ratings.html", nfl: "/nfl/ratings.html" }],
+              ["Manual", "/fb-value-board/docs/manual/"]] }
   ];
+  var LEARN_FILES = /^(how-to-read|epa-explained|ratings)\.html$/;
+  var FOOT = [["Status", "/status/"], ["What's live", "/fb-value-board/docs/whats-live/"]];   // small print under every page and the phone menu
+  var HASH_HOOKED = false, ON_HASH = null;
   /* Basketball is a side link in the first row, not a section beside the football ones, but on its
      own pages it gets a second row like theirs: College/NBA and that league's pages. */
   var HOOPS = { id: "hoops", name: "Basketball", keys: ["cbb", "nba"],
@@ -99,13 +112,16 @@
   function shell() {
     var path = location.pathname, league = null, sec = null;
     function starts(p) { return path.indexOf(p) === 0; }
-    if (starts("/cfb/")) { sec = "matchups"; league = "cfb"; }
-    else if (starts("/nfl/")) { sec = "matchups"; league = "nfl"; }
-    else if (starts("/fb-value-board/docs/parlays") || starts("/prop-ladder/")) sec = "tools";
-    else if (starts("/fb-value-board/docs/recommended") || starts("/fb-value-board/review/") || starts("/fb-value-board/docs/whats-live")) sec = "record";
-    else if (starts("/start/") || starts("/fb-value-board/docs/manual/")) sec = "help";
-    else if (starts("/fb-value-board/docs/cfb/")) { sec = "boards"; league = "cfb"; }
-    else if (starts("/fb-value-board/docs/")) { sec = "boards"; league = "nfl"; }
+    var onBoard = false;                                              // a value board page: its views change by #hash without a reload
+    if (starts("/cfb/")) { league = "cfb"; sec = LEARN_FILES.test(path.slice(5)) ? "learn" : "matchups"; }
+    else if (starts("/nfl/")) { league = "nfl"; sec = LEARN_FILES.test(path.slice(5)) ? "learn" : "matchups"; }
+    else if (starts("/fb-value-board/docs/parlays") || starts("/prop-ladder/") || starts("/fb-value-board/docs/recommended")) sec = "picks";
+    else if (starts("/fb-value-board/review/")) sec = "results";
+    else if (starts("/fb-value-board/docs/whats-live")) sec = null;   // a footer link, in no section
+    else if (starts("/start/") || starts("/fb-value-board/docs/manual/")) sec = "learn";
+    else if (starts("/fb-value-board/docs/cfb/")) { sec = "boards"; league = "cfb"; onBoard = true; }
+    else if (starts("/fb-value-board/docs/")) { sec = "boards"; league = "nfl"; onBoard = true; }
+    if (onBoard && /^#(model|history)/.test(location.hash)) sec = "results";   // the boards' Model record and Past weeks views sit under Results
     var last = "cfb";
     try { if (league) localStorage.setItem("wgb-league", league); else last = localStorage.getItem("wgb-league") || "cfb"; } catch (e) {}
     if (last !== "nfl") last = "cfb";
@@ -114,15 +130,19 @@
     if (hlast !== "nba") hlast = "cbb";
     if (onBasketball(path)) { sec = "hoops"; league = hl; }          // league stays null on the two basketball landing pages
     var shown = league || (sec === "hoops" ? hlast : null);            // the league whose pages the second row lists
+    var fb = league === "cfb" || league === "nfl" ? league : last;     // the football league a {cfb, nfl} page opens on
+    function byLeague(page) { return typeof page[1] !== "string"; }
 
     function href(s, page, lg) {
-      var h = typeof page[1] === "string" ? page[1] : page[1][lg];
+      var h = typeof page[1] === "string" ? page[1] : page[1][s.leagues ? lg : (lg === "cfb" || lg === "nfl" ? lg : fb)];
       return s.leagues && h.charAt(0) !== "/" ? s.leagues[lg][1] + h : h;
     }
     function isCurrent(s, page) {
-      if (s.leagues && !league) return false;
+      if ((s.leagues || byLeague(page)) && !league) return false;
       var h = typeof page[1] === "string" ? page[1] : page[1][league];
+      if (h == null) return false;
       if (s === HOOPS) { if (h.charAt(0) === "/") return path.indexOf(h) === 0; var f = path.slice(s.leagues[league][1].length) || "index.html"; return starts(s.leagues[league][1]) && (f === h || (h === "index.html" && f === "matchup.html")); }
+      if (!s.leagues && h.indexOf("#") > 0) { var cut = h.indexOf("#"), base = h.slice(0, cut); return (path === base || path === base + "index.html") && (location.hash || "").indexOf(h.slice(cut)) === 0; }
       if (h.charAt(0) === "#") { var now = location.hash || "#games"; return now === h || (h === "#games" && !/^#(bestbets|leans|players|props|history|ratings|model|matchups|manual)/.test(now)); }
       if (s.leagues) { var file = path.slice(s.leagues[league][1].length) || "index.html"; return file === h; }
       if (h === "/prop-ladder/") return path.indexOf(h) === 0 && !/results\.html$/.test(path);   // its plays, Wide and Pinnacle pages too; never Results
@@ -155,7 +175,15 @@
       "#wgb-bar .wgb-drawer a{min-height:44px;padding:0 18px 0 32px;font-size:15px;font-weight:500;border:0}" +
       "#wgb-bar .wgb-drawer a[aria-current]{color:#f2f1ee;font-weight:700}" +
       "#wgb-bar .wgb-drawer .wgb-lg{padding:10px 18px 4px 32px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#6b717c;font-weight:650}" +
-      "#wgb-bar .wgb-drawer > a{padding-left:18px;min-height:50px;color:#9da2ab}" +
+      "#wgb-bar .wgb-drawer > a{padding-left:18px;min-height:50px;color:#9da2ab;font-size:16px;font-weight:700;border-bottom:1px solid #353a42}" +
+      "#wgb-bar .wgb-dsw{display:flex;margin:4px 18px 8px;border:1px solid #353a42;border-radius:6px;overflow:hidden}" +
+      "#wgb-bar .wgb-dsw button{flex:1;height:44px;background:transparent;border:0;color:#f2f1ee;font:inherit;font-size:15px;font-weight:600;cursor:pointer}" +
+      "#wgb-bar .wgb-dsw button[aria-pressed=true]{background:#f2f1ee;color:#131416;font-weight:700}" +
+      "#wgb-bar .wgb-dlist[hidden]{display:none}#wgb-bar details[open]{padding-bottom:8px}" +
+      "#wgb-bar .wgb-dfoot{padding:16px 18px;font-size:13px;color:#9da2ab}#wgb-bar .wgb-dfoot a{display:inline;min-height:0;padding:0;font-size:13px;color:#f2f1ee;text-decoration:underline;font-weight:500}" +
+      "#wgb-foot{max-width:1280px;margin:0 auto;padding:20px 22px 28px;box-sizing:border-box;font-family:\"Archivo\",\"Helvetica Neue\",Arial,sans-serif;font-size:13px;line-height:1.4;color:#9da2ab}" +
+      "#wgb-foot a{color:#f2f1ee;text-decoration:underline}" +
+      "@media (max-width:760px){#wgb-foot{padding:16px 16px 24px}}@media print{#wgb-foot{display:none !important}}" +
       "@media (max-width:760px){#wgb-bar .wgb-one > a:not(.wgb-brand),#wgb-bar .wgb-two{display:none}#wgb-bar .wgb-menu-btn{display:flex}" +
       "#wgb-bar .wgb-row{padding:0 6px 0 16px}#wgb-bar.wgb-open .wgb-drawer{display:block}}" +
       "@media print{#wgb-bar{display:none !important}}";
@@ -184,6 +212,13 @@
     if (sec === "hoops") here = HOOPS;
     if (here) {
       var two = el("div", "wgb-two"); rowTwo = el("div", "wgb-row");
+      var curP = null;                                                // on a {cfb, nfl} page of Results or Learn, the switch flips its league
+      if (!here.leagues && league) here.pages.forEach(function (p) { if (byLeague(p) && isCurrent(here, p)) curP = p; });
+      if (curP) {
+        var sw2 = el("div", "wgb-switch");
+        [["cfb", "College"], ["nfl", "NFL"]].forEach(function (l) { sw2.appendChild(a(l[1], curP[1][l[0]], "", l[0] === league)); });
+        rowTwo.appendChild(sw2);
+      }
       if (here.leagues) {
         var sw = el("div", "wgb-switch");
         (here.keys || ["cfb", "nfl"]).forEach(function (lg) { sw.appendChild(a(here.leagues[lg][0], here === HOOPS ? (starts("/bb-value-board/docs/") ? "/bb-value-board/docs/" + lg + "/" : here.leagues[lg][1]) : here.leagues[lg][1] + (here.id === "boards" ? (location.hash && !/^#\d/.test(location.hash) && /^#[a-z]+$/.test(location.hash) ? location.hash : "") : ""), "", lg === league)); });
@@ -198,12 +233,32 @@
       var d = el("details"); if (s.id === sec) d.open = true;
       d.appendChild(el("summary", "", s.name));
       if (s === HOOPS) d.appendChild(a("Basketball home", "/basketball/", "", path === "/basketball/" || path === "/basketball/index.html"));
-      (s.leagues ? (s.keys || ["cfb", "nfl"]) : [null]).forEach(function (lg) {
-        if (lg) d.appendChild(el("div", "wgb-lg", s.leagues[lg][0]));
-        s.pages.forEach(function (p) { var x = a(p[0], href(s, p, lg), "", false); x._page = p; x._sec = s; x._lg = lg; subLinks.push(x); d.appendChild(x); });
+      var keys = s.leagues ? (s.keys || ["cfb", "nfl"]) : (s.pages.some(byLeague) ? ["cfb", "nfl"] : [null]);
+      var first = s === HOOPS ? (sec === "hoops" && league ? league : hlast) : fb, lists = {}, dsw = null;
+      if (keys[0]) {                                                  // one College / NFL switch, then that league's pages
+        dsw = el("div", "wgb-dsw"); dsw.setAttribute("role", "group"); dsw.setAttribute("aria-label", "League");
+        d.appendChild(dsw);
+      }
+      keys.forEach(function (lg) {
+        var box = el("div", "wgb-dlist"); lists[lg] = box;
+        if (lg) {
+          box.hidden = lg !== first;
+          var b = el("button", "", s.leagues ? s.leagues[lg][0] : (lg === "cfb" ? "College" : "NFL"));
+          b.type = "button"; b.setAttribute("aria-pressed", lg === first ? "true" : "false");
+          b.addEventListener("click", function () {
+            keys.forEach(function (k) { lists[k].hidden = k !== lg; });
+            Array.prototype.forEach.call(dsw.children, function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+          });
+          dsw.appendChild(b);
+        }
+        s.pages.forEach(function (p) { var x = a(p[0], href(s, p, lg), "", false); x._page = p; x._sec = s; x._lg = s.leagues || byLeague(p) ? lg : null; subLinks.push(x); box.appendChild(x); });
+        d.appendChild(box);
       });
       drawer.appendChild(d);
     });
+    var dfoot = el("div", "wgb-dfoot");
+    FOOT.forEach(function (f, i) { if (i) dfoot.appendChild(document.createTextNode(" \u00b7 ")); dfoot.appendChild(a(f[0], f[1], "", false)); });
+    drawer.appendChild(dfoot);
     nav.appendChild(drawer);
     btn.addEventListener("click", function () { var open = !nav.classList.contains("wgb-open"); nav.classList.toggle("wgb-open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); });
     drawer.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a")) { nav.classList.remove("wgb-open"); btn.setAttribute("aria-expanded", "false"); } });
@@ -214,7 +269,27 @@
         if (on) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current");
       });
     }
-    if (here) { mark(); window.addEventListener("hashchange", mark); }
+    if (here) mark();
+    /* A value board changes view by #hash with no reload, and its views sit under two sections
+       (Value Boards; Results for Model record and Past weeks), so there the bar is rebuilt on each
+       change. Everywhere else a hash change only re-marks the current link. */
+    ON_HASH = function () {
+      if (!onBoard) { if (here) mark(); return; }
+      var open = nav.classList.contains("wgb-open");
+      if (nav.parentNode) nav.parentNode.removeChild(nav);
+      if (style.parentNode) style.parentNode.removeChild(style);
+      shell();
+      if (open) { var n = document.getElementById("wgb-bar"); if (n) n.classList.remove("wgb-open"); }
+    };
+    if (!HASH_HOOKED) { HASH_HOOKED = true; window.addEventListener("hashchange", function () { if (ON_HASH) ON_HASH(); }); }
+
+    function foot() {                                                 // Status and What's live, in small print under every page
+      if (document.getElementById("wgb-foot")) return;
+      var f = el("div", "no-print"); f.id = "wgb-foot";
+      FOOT.forEach(function (x, i) { if (i) f.appendChild(document.createTextNode(" \u00b7 ")); var l = el("a", "", x[0]); l.href = x[1]; f.appendChild(l); });
+      document.body.appendChild(f);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", foot); else foot();
 
     function place() {
       document.body.insertBefore(nav, document.body.firstChild);
