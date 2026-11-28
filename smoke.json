@@ -1,9 +1,9 @@
 {
   "base": "/",
   "pages": [
-    {"path": "", "need": {"a.league-main": 7, "#wgb-bar a": 8}},
-    {"path": "basketball/", "need": {"a.league-main": 2}},
-    {"path": "start/", "need": {".term": 60, "ul.pages li": 8}},
+    {"path": "", "need": {".home-task": 4, ".home-task a.wgb-btn": 8, "#wgb-bar a": 8}},
+    {"path": "basketball/", "need": {".home-task": 4, ".home-task a.wgb-btn": 10}},
+    {"path": "start/", "need": {".term": 60, "ul.pages li": 8, ".wgb-h1": 1}},
     {"path": "status/", "optional": true, "need": {"#groups .row": 18}, "wait": 60},
     {"path": "design/", "need": {".wgb-tile": 3, ".wgb-seg button": 2, "#wgb-bar a": 8}}
   ]
