@@ -1,0 +1,92 @@
+/* Weekly Gridiron Board: the shared page styles (step 1 of the one-page-frame plan, Nov 28, 2026).
+   site-bar.js adds this file to every page that loads the bar. Every rule is under a wgb- class,
+   so a page changes only when its markup starts using these classes. The rules are written down
+   in DESIGN.md; /design/ shows every piece. Change a value here and every page that uses it follows. */
+:root {
+  --wgb-bg: #131416; --wgb-bar: #0e0f11; --wgb-panel: #1b1d21; --wgb-hair: #24272c; --wgb-border: #353a42;
+  --wgb-text: #f2f1ee; --wgb-dim: #9da2ab; --wgb-good: #5fd38d; --wgb-good-bg: #173524; --wgb-good-ink: #7be0a3;
+  --wgb-neg: #f87171; --wgb-radius: 6px; --wgb-font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* 1. The frame: content starts on the same line as the bar (1280 wide, 22px sides), on every page. */
+.wgb-page { max-width: 1280px; margin: 0 auto; padding: 40px 22px 64px; box-sizing: border-box;
+  font-family: var(--wgb-font); font-size: 15px; line-height: 1.45; color: var(--wgb-text); }
+.wgb-page *, .wgb-page *::before, .wgb-page *::after { box-sizing: border-box; }
+.wgb-read { max-width: 760px; }                       /* the reading width, for explainers and long text */
+
+/* 2. The title block: section label, page title, one sentence, and the "how to read" link. */
+.wgb-title { display: flex; justify-content: space-between; align-items: flex-end; gap: 4px 16px; flex-wrap: wrap; }
+.wgb-eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--wgb-dim); }
+.wgb-h1 { margin: 6px 0 8px; font-size: 48px; line-height: 1.08; letter-spacing: -.01em; font-weight: 800; color: var(--wgb-text); }
+.wgb-lede { margin: 0; max-width: 640px; color: var(--wgb-dim); }
+.wgb-how { font-size: 14px; padding: 12px 0; color: var(--wgb-text); text-decoration: underline; }
+.wgb-h2 { margin: 36px 0 6px; font-size: 24px; line-height: 1.2; font-weight: 800; color: var(--wgb-text); }
+.wgb-small { font-size: 13px; color: var(--wgb-dim); }
+.wgb-page a.wgb-link { color: var(--wgb-text); text-decoration: underline; }
+
+/* 3. The controls row, under the title. */
+.wgb-controls { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; margin-top: 24px;
+  padding-bottom: 20px; border-bottom: 1px solid var(--wgb-hair); }
+.wgb-spacer { flex: 1; }
+.wgb-label { display: block; font-size: 13px; color: var(--wgb-dim); margin-bottom: 6px; }
+
+/* The three controls: a switch (pick one of a few), tabs (change the view), a button (do something). */
+.wgb-seg { display: inline-flex; border: 1px solid var(--wgb-border); border-radius: var(--wgb-radius); overflow: hidden; }
+.wgb-seg > button, .wgb-seg > a { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; background: none; border: 0;
+  font: inherit; font-weight: 600; color: var(--wgb-text); text-decoration: none; cursor: pointer; }
+.wgb-seg > [aria-pressed="true"], .wgb-seg > [aria-current] { background: var(--wgb-text); color: var(--wgb-bg); font-weight: 700; }
+.wgb-tabs { display: flex; gap: 0 4px; white-space: nowrap; overflow-x: auto; scrollbar-width: none;
+  border-bottom: 1px solid var(--wgb-border); font-weight: 600; }
+.wgb-tabs::-webkit-scrollbar { display: none; }
+.wgb-tabs > a, .wgb-tabs > button { padding: 12px 14px; background: none; border: 0; font: inherit; font-weight: 600;
+  color: var(--wgb-dim); text-decoration: none; cursor: pointer; }
+.wgb-tabs > [aria-current], .wgb-tabs > [aria-selected="true"] { color: var(--wgb-text); box-shadow: inset 0 -2px 0 var(--wgb-text); }
+.wgb-btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px; background: none;
+  border: 1px solid var(--wgb-border); border-radius: var(--wgb-radius); font: inherit; font-weight: 600;
+  color: var(--wgb-text); text-decoration: none; cursor: pointer; }
+.wgb-btn:hover { border-color: var(--wgb-dim); }
+.wgb-btn-primary { height: 44px; padding: 0 20px; background: var(--wgb-text); border-color: var(--wgb-text); color: var(--wgb-bg); font-weight: 700; }
+.wgb-input { height: 40px; padding: 0 12px; background: var(--wgb-panel); border: 1px solid var(--wgb-border);
+  border-radius: var(--wgb-radius); font: inherit; color: var(--wgb-text); }
+.wgb-seg > :focus-visible, .wgb-tabs > :focus-visible, .wgb-btn:focus-visible, .wgb-input:focus-visible, .wgb-how:focus-visible {
+  outline: 2px solid var(--wgb-text); outline-offset: 2px; }
+
+/* 4. Summary first: up to four number tiles, then one sentence. */
+.wgb-tiles { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+.wgb-tile { flex: 1 1 180px; padding: 16px 20px; background: var(--wgb-panel); border: 1px solid var(--wgb-hair); border-radius: var(--wgb-radius); }
+.wgb-tile-label, .wgb-tile-note { font-size: 13px; color: var(--wgb-dim); }
+.wgb-tile-value { font-size: 32px; font-weight: 800; line-height: 1.25; color: var(--wgb-text); }
+.wgb-tile-value.wgb-good { color: var(--wgb-good); }
+.wgb-card { background: var(--wgb-panel); border: 1px solid var(--wgb-hair); border-radius: var(--wgb-radius); padding: 16px; }
+.wgb-pill { display: inline-block; padding: 4px 10px; border-radius: var(--wgb-radius); font-size: 13px; font-weight: 700;
+  background: var(--wgb-good-bg); color: var(--wgb-good-ink); }
+.wgb-pill-plain { background: none; border: 1px solid var(--wgb-dim); color: var(--wgb-text); padding: 3px 10px; }
+
+/* Team blocks: the team's primary colour behind, its secondary colour for the letters (never black).
+   Set the two colours on the element: style="--tc:#203731;--tc-on:#FFB612". Teams whose pair cannot
+   be read take an exception from the list in DESIGN.md. */
+.wgb-chip { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 56px; height: 36px; padding: 0 8px;
+  border-radius: var(--wgb-radius); font-weight: 800; font-size: 15px; background: var(--tc, #3a3f47); color: var(--tc-on, #f2f1ee); }
+
+/* Wide tables scroll inside their own box, never the page. */
+.wgb-scroll { overflow-x: auto; }
+
+/* Phone. */
+@media (max-width: 760px) {
+  .wgb-page { padding: 24px 16px 48px; }
+  .wgb-h1 { font-size: 28px; }
+  .wgb-controls { margin-top: 16px; padding-bottom: 16px; }
+  .wgb-tiles { gap: 8px; }
+  .wgb-tile { padding: 12px; }
+  .wgb-tile-value { font-size: 24px; }
+  .wgb-btn, .wgb-seg > button, .wgb-seg > a, .wgb-input { height: 44px; }
+  .wgb-chip { min-width: 48px; height: 32px; }
+}
+/* Print stays black on white: these pieces carry no colours of their own on paper. */
+@media print {
+  .wgb-page { max-width: none; padding: 0; color: #111318; }
+  .wgb-h1, .wgb-h2, .wgb-tile-value, .wgb-how, .wgb-page a.wgb-link { color: #111318; }
+  .wgb-eyebrow, .wgb-lede, .wgb-small, .wgb-tile-label, .wgb-tile-note { color: #444; }
+  .wgb-tile, .wgb-card { background: none; border-color: #b8bfcc; }
+  .wgb-controls, .wgb-how { display: none; }
+}

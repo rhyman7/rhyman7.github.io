@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<title>Design sample · Weekly Gridiron Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>body{margin:0;background:#131416}</style>
+</head>
+<body>
+<script src="/site-bar.js" data-shell="2"></script>
+<main class="wgb-page">
+  <div class="wgb-title">
+    <div>
+      <div class="wgb-eyebrow">Design sample</div>
+      <h1 class="wgb-h1">Every shared piece, on one page</h1>
+      <p class="wgb-lede">This page is not linked from anywhere. It shows the pieces in site.css so a change can be checked in one place. The rules are in DESIGN.md.</p>
+    </div>
+    <a class="wgb-how" href="/start/">New here? How to read this page</a>
+  </div>
+
+  <div class="wgb-controls">
+    <div>
+      <span class="wgb-label">A switch</span>
+      <div class="wgb-seg" role="group" aria-label="A switch">
+        <button type="button" aria-pressed="true">Week 12</button><button type="button" aria-pressed="false">Week 13</button>
+      </div>
+    </div>
+    <label><span class="wgb-label">A text box</span><input class="wgb-input" placeholder="Find a team"></label>
+    <label><span class="wgb-label">A list</span><select class="wgb-input"><option>All conferences</option></select></label>
+    <span class="wgb-spacer"></span>
+    <button type="button" class="wgb-btn">A button</button>
+    <a class="wgb-btn wgb-btn-primary" href="/start/">The main button</a>
+  </div>
+
+  <div class="wgb-tiles">
+    <div class="wgb-tile"><div class="wgb-tile-label">A number tile</div><div class="wgb-tile-value">4</div><div class="wgb-tile-note">with a short note</div></div>
+    <div class="wgb-tile"><div class="wgb-tile-label">A second tile</div><div class="wgb-tile-value">71-46</div><div class="wgb-tile-note">60.7% of decided picks</div></div>
+    <div class="wgb-tile"><div class="wgb-tile-label">A good number</div><div class="wgb-tile-value wgb-good">+4.7%</div><div class="wgb-tile-note">green is for good news only</div></div>
+  </div>
+  <p class="wgb-read" style="margin:16px 0 0">One sentence under the tiles says what they add up to. <a class="wgb-link" href="/start/">Read more</a></p>
+  <p class="wgb-small" style="margin:8px 0 0">Small print is 13px, never smaller.</p>
+
+  <nav class="wgb-tabs" aria-label="Tabs" style="margin-top:28px">
+    <a href="#tabs" aria-current="true">Tabs</a><a href="#tabs">Change the view</a><a href="#tabs">On this page</a>
+  </nav>
+
+  <h2 class="wgb-h2" id="tabs">A section heading</h2>
+  <p class="wgb-lede">One line under a section heading, in the lighter grey.</p>
+
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px">
+    <span class="wgb-chip" style="--tc:#203731;--tc-on:#FFB612">GB</span>
+    <span class="wgb-chip" style="--tc:#003594;--tc-on:#FFD100">LA</span>
+    <span class="wgb-chip" style="--tc:#101820;--tc-on:#FFB612">PIT</span>
+    <span class="wgb-chip" style="--tc:#E31837;--tc-on:#FFFFFF">KC</span>
+    <span class="wgb-pill">Bet now</span>
+    <span class="wgb-pill wgb-pill-plain">On trial</span>
+  </div>
+
+  <div class="wgb-card" style="margin-top:16px;max-width:420px">A card: one bet, one pick or one game on a phone.</div>
+</main>
+</body>
+</html>
