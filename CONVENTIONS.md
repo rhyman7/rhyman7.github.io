@@ -47,10 +47,11 @@ whenever a convention changes.
 - **The one-site bar (Nov 25, 2026).** `site-bar.js` now holds two bars. A page that loads it as
   `<script src="/site-bar.js" data-shell="2"></script>` gets the new one; a page without the
   attribute keeps the one-row bar above until its site is moved over. The new bar has two rows on
-  a wide screen: the sections, the same on every page (**Matchups, Value Boards, Tools, Record,
-  Help**, with Basketball on the right), then the pages of the section you are in, with a
-  College / NFL switch on Matchups and Value Boards. At 760px and under both rows fold into one
-  menu button. `SECTIONS` in the script is the whole site map: a page added, renamed or moved is
+  a wide screen: the sections, the same on every page (**Matchups, Value Boards, Picks, Results,
+  Learn**, with Basketball on the right; Ryan's call Nov 28, 2026, replacing Matchups, Value Boards,
+  Tools, Record, Help), then the pages of the section you are in, with a College / NFL switch
+  wherever the page differs by league. At 760px and under both rows fold into one menu button:
+  each section opens to one College / NFL switch and that league's pages (not both lists). `SECTIONS` in the script is the whole site map: a page added, renamed or moved is
   changed there and nowhere else. Value Boards' pages are the boards' own `#` views. The hub,
   Start here and the status page use the new bar; the other sites move one at a time, each
   removing its own menu in the same change (plan: Project doc
@@ -96,16 +97,35 @@ whenever a convention changes.
   rule sits under a `wgb-` class, so a page is unchanged until its markup uses them. Each site moves
   over in its own pull request (plan: Project doc `claude/plan-one-page-frame-2026-11-28.md`).
 - **`/design/` is the sample page**: every piece on one page, not linked from anywhere and
-  `noindex`, like the status page. When a piece is added to `site.css`, add it there.
+  `noindex`. When a piece is added to `site.css`, add it there.
 - **After changing `site.css`,** load `/design/` at desktop and phone widths (nothing scrolls
   sideways, no text under 13px), then one page from each site that has adopted the classes.
+
+## The menu (Nov 28, 2026)
+
+- **Sections and pages** are in `DESIGN.md` ("The menu") and in `SECTIONS` in `site-bar.js`; keep
+  the two in step. Menu names are in sentence case ("This week", "Weekly edges").
+- **Results and Learn hold pages from other sites.** Model record and Past weeks are the value
+  boards' own `#model` and `#history` views; How to read matchups, EPA explained and Ratings
+  explained are the dashboards' pages. They are written `{cfb: ..., nfl: ...}` in `SECTIONS` and open
+  on the league last visited. The bar marks Results on a board's `#model` and `#history` views and
+  Learn on the three explainer pages, and shows the College / NFL switch there.
+- **A value board changes view by `#hash` without a reload**, and its views sit under two
+  sections, so on a board the bar is rebuilt on every hash change (`ON_HASH`). Everywhere else a
+  hash change only re-marks the current link.
+- **Footer links.** `site-bar.js` adds a line of small print under every page and at the foot of
+  the phone menu: **Status** and **What's live** (`FOOT`). What's live left the menu for it. The
+  status page is now linked from here (it was unlinked until Nov 28, 2026); it still carries
+  `noindex` and still shows only what the site already publishes.
+- **After a menu change,** check the scheduled tasks' wording, Start here's "Where to go" list, the
+  hub cards and the value boards' manual still name the pages correctly.
 
 ## Start here (`start/index.html`, added Nov 25, 2026)
 
 - `/start/` is the page for someone new: a "Where to go" list of the sections, and a glossary of
   the terms the whole site uses (Typical, rung, closing line value, EPA and so on), grouped by
-  where they appear, with a find box. The hub links to it under its heading. It is not in the
-  site bar.
+  where they appear, with a find box. The hub links to it under its heading, and it is the first
+  page under Learn in the site bar.
 - **Each term says what it means on this site**, in one or two plain sentences, with a number
   where a number helps. Every term has an id from its name (`/start/#typical`), so other pages can
   link straight to it.
@@ -141,7 +161,7 @@ whenever a convention changes.
 ## Status page (`status/index.html`, added Nov 25, 2026)
 
 - `/status/` answers one question: is every page running on current data? It is for Ryan, so it
-  is **not linked** from the hub or the site bar and carries `noindex`. It is still a public
+  carries `noindex`; the only link to it is the small-print footer the site bar adds (Nov 28, 2026). It is still a public
   address (GitHub Pages has no private pages), so it shows only what the site already publishes:
   build times, week numbers and counts. Never put keys, licensed (PFF) data or bets on it.
 - It keeps nothing: on each load the browser reads the small files each site publishes

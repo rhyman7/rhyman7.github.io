@@ -70,8 +70,8 @@ under 3 to 1.
 ## The menu
 
 Sections, the same on every page: **Matchups, Value Boards, Picks, Results, Learn**, with
-Basketball as a side link (Ryan's call, Nov 28, 2026; it replaces Matchups, Value Boards, Tools,
-Record, Help once step 2 of the plan is merged).
+Basketball as a side link (Ryan's call, Nov 28, 2026; it replaced Matchups, Value Boards, Tools,
+Record, Help). On a phone each section opens to one College / NFL switch and that league's pages.
 
 | Section | Pages |
 |---|---|
