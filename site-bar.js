@@ -20,6 +20,16 @@
   }
 
 
+  /* ---- The shared page styles (Nov 28, 2026). site.css holds the page frame, the title block and
+     the controls that every page is moving to (rules: DESIGN.md; sample: /design/). Every rule in it
+     sits under a wgb- class, so a page that has not adopted them is unchanged. Bump the ?v= when the
+     file changes so no one is served an old copy. */
+  if (!document.getElementById("wgb-site-css") && !document.querySelector('link[href^="/site.css"]')) {
+    var sc = document.createElement("link");
+    sc.id = "wgb-site-css"; sc.rel = "stylesheet"; sc.href = "/site.css?v=20261128";
+    document.head.appendChild(sc);
+  }
+
   /* ---- The site as an installed phone app (Nov 26, 2026). manifest.webmanifest at the site's root
      makes the whole of rhyman7.github.io installable as one full-screen app. Every page that loads
      this script gets the manifest link, the bar color and the iPhone tags from here, so a page

@@ -86,6 +86,20 @@ whenever a convention changes.
 - Keep the footer credit for weather data (Open-Meteo).
 - **Favicon:** the RH monogram, as `favicon.ico`, `favicon-192.png` and `apple-touch-icon.png` at the repo root (the same three files in rhyman7/nfl, rhyman7/cfb, rhyman7.github.io and rhyman7/fb-value-board). Every page links all three in `<head>`, right after the viewport meta; a new page gets the same three lines.
 
+## Shared page styles (`site.css`, `DESIGN.md`, `design/`, added Nov 28, 2026)
+
+- **`DESIGN.md` is the design guide for the whole site**, every repo: the page frame, the title
+  block, text sizes, the three controls, the team lettering exceptions and the menu Ryan agreed on
+  Nov 28, 2026. Read it before changing how any page looks.
+- **`site.css` holds the shared pieces** (classes starting `wgb-`). `site-bar.js` adds it to every
+  page that loads the bar, as `/site.css?v=YYYYMMDD`; bump the `v` whenever the file changes. Every
+  rule sits under a `wgb-` class, so a page is unchanged until its markup uses them. Each site moves
+  over in its own pull request (plan: Project doc `claude/plan-one-page-frame-2026-11-28.md`).
+- **`/design/` is the sample page**: every piece on one page, not linked from anywhere and
+  `noindex`, like the status page. When a piece is added to `site.css`, add it there.
+- **After changing `site.css`,** load `/design/` at desktop and phone widths (nothing scrolls
+  sideways, no text under 13px), then one page from each site that has adopted the classes.
+
 ## Start here (`start/index.html`, added Nov 25, 2026)
 
 - `/start/` is the page for someone new: a "Where to go" list of the sections, and a glossary of
