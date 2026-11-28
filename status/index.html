@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="/site.css?v=20261128">
 <style>
   /* Same tokens and type as the hub and the dashboards. */
   :root {
@@ -22,36 +23,40 @@
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; font-family: var(--font); font-size: 0.9375rem; line-height: 1.4; background: var(--bg); color: var(--text); }
-  main { max-width: 1040px; margin: 0 auto; padding: 22px 18px 60px; }
-  h1 { font-size: 1.6rem; font-stretch: 85%; font-weight: 750; margin: 6px 0 4px; }
-  .sub { color: var(--text-dim); margin: 0 0 18px; }
+  /* On the shared page frame (Nov 28, 2026): width, left edge and title block from /site.css;
+     the rows stay 1040px wide inside it. No text under 13px, none in the faint grey. */
+  main > * { max-width: 1040px; }
+  .wgb-title { margin-bottom: 20px; }
   .summary { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--panel); border: 1px solid var(--border);
              border-radius: var(--radius); padding: 14px 16px; margin-bottom: 20px; }
   .summary strong { font-size: 1.15rem; }
   .summary button { margin-left: auto; font: inherit; color: var(--text); background: var(--panel-alt); border: 1px solid var(--border);
-                    border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+                    border-radius: 6px; min-height: 44px; padding: 6px 16px; cursor: pointer; }
   .summary button:hover { border-color: var(--text-dim); }
-  h2 { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); margin: 26px 0 8px; font-weight: 650; }
+  h2 { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); margin: 26px 0 8px; font-weight: 650; }
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
   .row { display: grid; grid-template-columns: 22px minmax(150px, 1.1fr) minmax(0, 2.4fr); gap: 10px; padding: 10px 14px; border-top: 1px solid var(--border); align-items: start; }
   .row:first-child { border-top: 0; }
   .dot { width: 11px; height: 11px; border-radius: 50%; margin-top: 5px; background: var(--mute); }
   .ok .dot { background: var(--ok); } .warn .dot { background: var(--warn); } .bad .dot { background: var(--bad); }
   .what { font-weight: 600; }
-  .what small { display: block; font-weight: 400; color: var(--mute); font-size: 0.78rem; }
+  .what small { display: block; font-weight: 400; color: var(--text-dim); font-size: 13px; }
   .val { color: var(--text); overflow-wrap: anywhere; }
-  .val small { display: block; color: var(--text-dim); font-size: 0.8rem; }
+  .val small { display: block; color: var(--text-dim); font-size: 13px; }
   .bad .val, .warn .val { font-weight: 600; }
-  .note { color: var(--text-dim); font-size: 0.84rem; margin: 8px 2px 0; }
+  .note { color: var(--text-dim); font-size: 13px; margin: 8px 2px 0; }
   a { color: inherit; }
   @media (max-width: 620px) { .row { grid-template-columns: 18px 1fr; } .val { grid-column: 2; } }
 </style>
 </head>
 <body>
 <script src="/site-bar.js" data-shell="2"></script>
-<main>
-  <h1>Site status</h1>
-  <p class="sub">Is every page running on current data? Checked in your browser each time this page loads; nothing here is stored. Not linked from the site.</p>
+<main class="wgb-page">
+  <div class="wgb-title"><div>
+  <div class="wgb-eyebrow">Site</div>
+  <h1 class="wgb-h1">Site status</h1>
+  <p class="wgb-lede">Is every page running on current data? Checked in your browser each time this page loads; nothing here is stored. Linked from the small print under every page.</p>
+  </div></div>
   <div class="summary" id="summary"><strong>Checking…</strong><button id="again" type="button">Check again</button></div>
   <div id="groups"></div>
   <p class="note">Ages are judged for the season (August to February). Out of season, old data is expected.</p>
@@ -237,7 +242,7 @@ function draw(groups) {
   const head = bad ? `${bad} problem${bad > 1 ? "s" : ""}` : warn ? "No problems" : "All current";
   document.getElementById("summary").firstElementChild.outerHTML =
     `<strong style="color:var(--${bad ? "bad" : warn ? "warn" : "ok"})">${head}</strong><span>${n("ok")} fine${warn ? `, ${warn} to watch` : ""}${bad ? `, ${bad} wrong` : ""} · checked ${stamp(new Date())}</span>`;
-  document.title = `${bad ? "⚠ " + head : head} · Site status`;
+  document.title = `${bad ? "⚠ " + head : head} · Site status · Weekly Gridiron Board`;
   document.getElementById("groups").innerHTML = groups.map(([name, rows]) => `<h2>${esc(name)}</h2><div class="card">` + rows.map((r) =>
     `<div class="row ${r.state}"><span class="dot" title="${r.state}"></span><div class="what">${esc(r.what)}<small>${esc(r.hint || "")}</small></div>` +
     `<div class="val">${esc(r.val)}${r.detail ? `<small>${esc(r.detail)}</small>` : ""}</div></div>`).join("") + `</div>`).join("");
