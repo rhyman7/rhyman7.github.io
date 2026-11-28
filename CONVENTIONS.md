@@ -87,6 +87,32 @@ whenever a convention changes.
 - Keep the footer credit for weather data (Open-Meteo).
 - **Favicon:** the RH monogram, as `favicon.ico`, `favicon-192.png` and `apple-touch-icon.png` at the repo root (the same three files in rhyman7/nfl, rhyman7/cfb, rhyman7.github.io and rhyman7/fb-value-board). Every page links all three in `<head>`, right after the viewport meta; a new page gets the same three lines.
 
+## The home pages and Start here on the frame (Nov 28, 2026)
+
+Step 6 of the one-page-frame plan (Project doc `claude/plan-one-page-frame-2026-11-28.md`;
+mockups Hub and HubPhone on the Design canvas "One page frame mockup", approved by Ryan). This
+replaces the older notes above about league logos, league cards and their link lists.
+
+- **The home page (`index.html`)** is `main.wgb-page`: the site name as a 72px title (40px on a
+  phone), one sentence, a "New here? Start here" button, then four task cards (`.home-task`),
+  each a plain-English job with two buttons: see this week's games, see what the model would bet,
+  check a bet before you place it, see how it has done. The long link lists are gone; the menu
+  carries every page. If a section is added or renamed, the cards change with `SECTIONS` in
+  `site-bar.js` and "Where to go" on Start here.
+- **"This week" tiles** are read in the browser from files the other sites already publish, and
+  nothing is worked out beyond counting and adding: each board's week, number of games and build
+  time from `/fb-value-board/docs/feed/{nfl,cfb}.json`; the picks record and open picks summed
+  from `/fb-value-board/docs/recommended/{nfl,cfb}.js` (the same numbers as the Recommended
+  page's "Live record, all tracks"); the latest reviewed weeks from the Weekly Review's
+  `index.json` files. A tile whose file can't be read is left out; with none, the heading stays
+  hidden. The tiles do not show a count of bets, because the feed's `bets` list is not the bet
+  sheet and the board is the only place that works that out.
+- **Basketball's home page (`basketball/index.html`)** has the same shape: title, one sentence,
+  four task cards. No tiles.
+- **Start here (`start/index.html`)** is `main.wgb-page` with the title block (label "Learn");
+  its lists stay 1000px wide inside the frame, left aligned.
+
+
 ## Shared page styles (`site.css`, `DESIGN.md`, `design/`, added Nov 28, 2026)
 
 - **`DESIGN.md` is the design guide for the whole site**, every repo: the page frame, the title

@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="/site.css?v=20261128">
 <style>
   /* Same tokens and type as the hub and the dashboards. */
   :root {
@@ -21,7 +22,10 @@
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
   body { margin: 0; font-family: var(--font); font-size: 0.9375rem; line-height: 1.5; background: var(--bg); color: var(--text); }
-  main { max-width: 1000px; margin: 0 auto; padding: 26px 18px 64px; display: grid; gap: 30px; }
+  /* On the shared page frame (Nov 28, 2026): the site's width and left edge from /site.css
+     (main.wgb-page), the title block first, and the lists kept to 1000px inside it. */
+  main { display: grid; gap: 30px; }
+  main > * { max-width: 1000px; min-width: 0; }
   h1 { font-size: 2rem; font-stretch: 85%; font-weight: 800; margin: 0 0 6px; line-height: 1.1; }
   h2 { font-size: 1.2rem; font-stretch: 90%; font-weight: 750; margin: 0; }
   p { margin: 0; }
@@ -55,10 +59,13 @@
 </head>
 <body>
 <script src="/site-bar.js" data-shell="2"></script>
-<main>
-  <header>
-    <h1>Start here</h1>
-    <p class="lede">Where to find things on the Weekly Gridiron Board, and what its words mean. 72 terms, in plain English, each with the meaning this site uses.</p>
+<main class="wgb-page">
+  <header class="wgb-title">
+    <div>
+    <div class="wgb-eyebrow">Learn</div>
+    <h1 class="wgb-h1">Start here</h1>
+    <p class="wgb-lede">Where to find things on the Weekly Gridiron Board, and what its words mean. 72 terms, in plain English, each with the meaning this site uses.</p>
+    </div>
   </header>
 
   <section aria-labelledby="where">
