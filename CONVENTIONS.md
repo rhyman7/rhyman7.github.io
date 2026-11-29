@@ -325,4 +325,27 @@ describe everything else.
   page is the wordmark, the four sport buttons and the centred small print. Start here
   (`/start/`) still exists and is still first under Learn in the menu on every other page; the
   home page no longer links to it.
+- **Step 7: the home page in the +EDGE look (Nov 29, 2026).** Ryan approved the home page mockup
+  ("+EDGE home page mockup" artifact; copy at `redesign/home-mockup.html` in the project files).
+  `index.html` loads the bar script with `data-look="edge"` as well as `data-bar="off"`. The page
+  is, top to bottom: the wordmark (104px tall, 64px on a phone), one line ("Every game's matchup
+  stats, and what our model thinks each line is worth."), the sport buttons, today's games, four
+  "Find your way" cards and the centred small print. This replaces the notes above where they differ.
+  - **Sport buttons** now read **NFL, College football, NBA, College basketball** (the mockup's
+    wording) and keep the phone slide row. A tap picks the sport for the games strip and the
+    Matchups card; a tap on the sport already picked opens its matchups home. The pick is kept in
+    `localStorage` key `edge-home-sport` (wrapped in try/catch; NFL when empty).
+  - **Today's games** (`#home-strip`, `a.home-game`, up to 12, sliding sideways at every width)
+    shows the first day that has games, counting a game as today for 4 hours after kickoff.
+    Football reads the value board's `/fb-value-board/docs/data.json` (NFL) or `docs/cfb/data.json`
+    (CFB, fetched only when picked): market spread and total, the board's line (`proj.margin`) and
+    win chance (`win.adj`), team colours from `meta.colors`. Basketball reads
+    `/bb-value-board/docs/feed/{nba,cbb}.json` and shows the market line only (the feed's
+    `win_prob` is not shown until the board's numbers are). Nothing is worked out on the page
+    beyond flipping a spread for the other side. Each card opens that game's matchup page. If a
+    file can't be read, the strip says so and links the sport's matchups home.
+  - **Find your way** (`a.home-tool`): Matchups (follows the picked sport), Value boards
+    (`/fb-value-board/docs/`), Picks (`/fb-value-board/docs/parlays.html`), Results
+    (`/fb-value-board/review/`). These bring back the links Step 6 removed.
+  - Team colours on navy follow DESIGN.md: a near-black primary uses its secondary colour in bars.
 
