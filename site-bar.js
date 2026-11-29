@@ -98,7 +98,7 @@
   var SECTIONS = [
     { id: "matchups", name: "Matchups",
       leagues: { cfb: ["College", "/cfb/"], nfl: ["NFL", "/nfl/"] },
-      pages: [["This week", "index.html"], ["EPA", "epa.html"], ["Weekly edges", "edges.html"], ["Compare", { cfb: "dashboard.html", nfl: "compare.html" }]] },
+      pages: [["This week", "index.html"], ["EPA", "epa.html"], ["Weekly edges", "edges.html"]] },
     { id: "boards", name: "Value Boards",
       leagues: { cfb: ["College", "/fb-value-board/docs/cfb/"], nfl: ["NFL", "/fb-value-board/docs/"] },
       pages: [["Games", "#games"], ["Best bets", "#bestbets"], ["Model leans", "#leans"], ["Players", "#players"], ["Props", "#props"], ["Team ratings", "#ratings"]] },

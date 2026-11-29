@@ -93,7 +93,7 @@ Record, Help). On a phone each section opens to one College / NFL switch and tha
 
 | Section | Pages |
 |---|---|
-| Matchups (College / NFL) | This week, EPA, Weekly edges, Compare |
+| Matchups (College / NFL) | This week, EPA, Weekly edges |
 | Value Boards (College / NFL) | Games, Best bets, Model leans, Players, Props, Team ratings |
 | Picks | Recommended, Parlays, Prop Ladder |
 | Results | Weekly Review, Model record, Past weeks |
@@ -188,5 +188,5 @@ instead). No sportsbook names, sportsbook ads or buttons that send people to bet
 labelled "Market". The site's words stay: True prob, Fair odds, EV per $1.
 
 **Order the pages move** (Nov 29, 2026 plan): home, NFL and college matchups and game pages, value
-boards, Compare / EPA / Weekly edges, Picks, Results, basketball, Learn. Each gets a desktop and phone
+boards, EPA / Weekly edges, Picks, Results, basketball, Learn. Each gets a desktop and phone
 mockup Ryan approves before its pull request.

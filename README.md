@@ -12,7 +12,7 @@ dashboard's home page and to every page in that dashboard.
 | NFL: **NFL Matchups** | [rhyman7.github.io/nfl/](https://rhyman7.github.io/nfl/) | [rhyman7/nfl](https://github.com/rhyman7/nfl) |
 
 Each card lists the same pages, with the dashboards' own names: How to Read Matchups, EPA,
-EPA Explained, Ratings Explained, Weekly Edges, and Compare Any Two Teams.
+EPA Explained, Ratings Explained and Weekly Edges.
 
 ## What's in this repo
 
