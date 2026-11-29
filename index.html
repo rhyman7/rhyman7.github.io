@@ -37,6 +37,9 @@
   .home-title { margin: 0 0 32px; line-height: 0; }
   /* The Start here button is a little smaller than the standard main button (Ryan's call, Nov 28, 2026); still 44px tall on a phone. */
   .home-head .wgb-btn-primary { height: 40px; padding: 0 16px; font-size: 14px; }
+  /* The four sports, side by side under Start here (Ryan's call, Nov 28, 2026). Each opens that sport's matchups page. */
+  .home-sports { display: flex; justify-content: center; gap: 12px; margin-top: 28px; }
+  .home-sports .wgb-btn { width: 140px; height: 52px; font-size: 18px; font-weight: 800; }
   .home-title img { display: block; height: 144px; width: auto; max-width: 100%; margin: 0 auto; }
   .home-tasks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
   .home-task { padding: 24px; background: #1b1d21; border: 1px solid #24272c; border-radius: 6px; }
@@ -56,6 +59,8 @@
     .home-title { margin-bottom: 20px; }
     .home-title img { height: 80px; }
     .home-head .wgb-btn-primary { height: 44px; }
+    .home-sports { gap: 8px; margin-top: 24px; }
+    .home-sports .wgb-btn { flex: 1 1 0; width: auto; min-width: 0; padding: 0; height: 48px; font-size: 16px; }
     .home-tasks { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
     .home-week { margin-top: 36px; }
     #week-tiles { gap: 16px; }
@@ -70,6 +75,12 @@
   <div class="home-head">
     <h1 class="home-title"><img src="/img/edge-wordmark.svg" alt="+EDGE" width="509" height="144"></h1>
     <a class="wgb-btn wgb-btn-primary" href="/start/">New here? Start here</a>
+    <nav class="home-sports" aria-label="Sports">
+      <a class="wgb-btn" href="/nfl/index.html">NFL</a>
+      <a class="wgb-btn" href="/cfb/index.html">CFB</a>
+      <a class="wgb-btn" href="/nba/index.html">NBA</a>
+      <a class="wgb-btn" href="/cbb/index.html">CBB</a>
+    </nav>
   </div>
 
   <div class="home-tasks">

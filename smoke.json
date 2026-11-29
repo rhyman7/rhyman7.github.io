@@ -1,7 +1,7 @@
 {
   "base": "/",
   "pages": [
-    {"path": "", "need": {".home-task": 4, ".home-task a.wgb-btn": 8, "#wgb-foot a": 2}},
+    {"path": "", "need": {".home-task": 4, ".home-task a.wgb-btn": 8, ".home-sports a": 4, "#wgb-foot a": 2}},
     {"path": "basketball/", "need": {".home-task": 4, ".home-task a.wgb-btn": 10}},
     {"path": "start/", "need": {".term": 60, "ul.pages li": 8, ".wgb-h1": 1}},
     {"path": "status/", "optional": true, "need": {"#groups .row": 18}, "wait": 60},
