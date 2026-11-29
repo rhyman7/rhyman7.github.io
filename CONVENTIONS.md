@@ -60,6 +60,9 @@ whenever a convention changes.
   removing its own menu in the same change (plan: Project doc
   `claude/plan-one-site-redesign-2026-11-25.md`). It remembers the last league visited
   (`localStorage` `wgb-league`) so Matchups and Value Boards open on it.
+- **Football Matchups' pages are This week, EPA and Weekly edges.** Compare Any Two Teams was
+  removed on Nov 29, 2026 (Ryan's call; NFL `compare.html` and college `dashboard.html` are gone).
+  Basketball's Compare is a separate page and stays.
 - **Installable app (Nov 26, 2026).** The whole site installs to a phone's home screen as one app,
   "Gridiron". `manifest.webmanifest` (scope `/`, opens the hub, no browser chrome) and the icons
   `favicon-192.png`, `icon-512.png` and `icon-maskable-512.png` live in the repo root. The two 512px
