@@ -85,7 +85,7 @@ whenever a convention changes.
 - Logos: `img/ncaa.png` and `img/nfl.png`. The value boards' landing page uses copies of
   these, so keep the file names.
 - Keep the footer credit for weather data (Open-Meteo).
-- **Favicon:** the RH monogram, as `favicon.ico`, `favicon-192.png` and `apple-touch-icon.png` at the repo root (the same three files in rhyman7/nfl, rhyman7/cfb, rhyman7.github.io and rhyman7/fb-value-board). Every page links all three in `<head>`, right after the viewport meta; a new page gets the same three lines.
+- **Favicon:** the +E mark from the +EDGE logo as `favicon.ico` and `favicon-192.png` (browser tabs), and the full +EDGE tile as `apple-touch-icon.png` (the phone home-screen icon), all at the repo root. Ryan's call, Nov 28, 2026; they replaced the RH monogram. The drawings they are rendered from are in rhyman7.github.io `img/` (`edge-icon.svg`, `edge-app-icon*.svg`); redraw from those, never by enlarging a PNG. These are (the same three files in rhyman7/nfl, rhyman7/cfb, rhyman7.github.io and rhyman7/fb-value-board). Every page links all three in `<head>`, right after the viewport meta; a new page gets the same three lines.
 
 ## The home pages and Start here on the frame (Nov 28, 2026)
 
@@ -275,6 +275,17 @@ describe everything else.
   20px tall. On the home page the wordmark and the Start here button are **centred**, with
   no sentence between them, and the button a little smaller than the standard main button (40px
   tall, 14px text; 44px tall on a phone) (Ryan's calls); the bar's wordmark stays at the left. It always carries `alt="+EDGE"`, and the bar's link is labelled "+EDGE home".
-- **Not changed yet** (each waits for Ryan's say): the home page's cards (still football), browser tab titles ("· Weekly Gridiron Board"), the app name "Gridiron" and its RH
-  monogram icons, the manifest, and the move to the new domain.
-
+- **Not changed yet** (each waits for Ryan's say): the home page's cards (still football), browser tab titles ("· Weekly Gridiron Board"), the app name "Gridiron", the manifest's
+  name, and the move to the new domain.
+- **Step 2: the icons (Nov 28, 2026).** Browser tabs show **+E** (the plus and the first E on the
+  logo's navy tile): `favicon.ico` (16, 32, 48px) and `favicon-192.png`, drawn from
+  `img/edge-icon.svg`. The phone home screen shows the **full +EDGE tile** (Ryan's call):
+  `apple-touch-icon.png` from `img/edge-app-icon-square.svg` (square, no transparent corners, since
+  an iPhone rounds them itself); the manifest's `icon-192.png` and `icon-512.png` from
+  `img/edge-app-icon.svg` (Ryan's logo file as he supplied it) and `icon-maskable-512.png` from
+  `img/edge-app-icon-maskable.svg` (wordmark shrunk to sit inside Android's round crop). The
+  manifest no longer lists `favicon-192.png`. The same `favicon.ico`, `favicon-192.png` and
+  `apple-touch-icon.png` are in rhyman7/nfl, rhyman7/cfb and rhyman7/fb-value-board: change all
+  four together. Prop Ladder and the basketball repos have no icon files; their pages fall back to
+  this repo's `/favicon.ico`. `img/rh-monogram.svg` is retired and nothing uses it. This replaces
+  the notes above about the RH monogram and the icons rendered from it.
