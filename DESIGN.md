@@ -14,7 +14,8 @@ or what to do next.
 
 1. **One frame.** Content starts on the same line as the site bar and is the same width on every
    page: `<main class="wgb-page">` (1280px wide, 22px sides; 16px on a phone). Long text and
-   explainers sit in the reading width inside it (`wgb-read`, 760px). Nothing is centred.
+   explainers sit in the reading width inside it (`wgb-read`, 760px). Nothing is centred, except the home page's
+   wordmark, sentence and button (Ryan's call, Nov 28, 2026).
 2. **One title block,** first thing on every page (`wgb-title`):
    - a small section label saying where you are (`wgb-eyebrow`: "Matchups · NFL");
    - the page title (`wgb-h1`, 48px, 28px on a phone), in sentence case, never all capitals, and
@@ -43,6 +44,13 @@ or what to do next.
   page scrolls, unless the row is tall.
 - No label or note under 13px on screen; numbers in dense tables may be 12 to 12.5px. On a phone,
   buttons and controls are 44px tall; names inside table rows are not padded out.
+
+## The name
+
+The site's name is shown as the +EDGE wordmark, `img/edge-wordmark.svg` (Ryan's logo file, Nov 28,
+2026): large and centred as the home page's title, 20px tall at the left of the bar on every page. Never
+retyped in a font, redrawn or recoloured. The rest of the move to +EDGE is step by step; see
+CONVENTIONS.md.
 
 ## Words
 

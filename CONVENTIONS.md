@@ -258,3 +258,23 @@ Basketball stays a side link in the bar's first row, but on its own pages (`/bas
 then Tonight, Team Ratings, Compare, How to Read and Value Board for that league. It is `HOOPS` in
 `site-bar.js`, beside `SECTIONS`, with its own remembered league (`wgb-hoops`). The phone menu lists
 Basketball as a group with both leagues. The basketball dashboards hide their own menus under it.
+
+
+## The +EDGE name and wordmark (Nov 28, 2026)
+
+Ryan is branding the whole project **+EDGE** (domain bought: positiveedgesports.com) and is taking
+the site over to it one step at a time. Until a step says otherwise, the older notes above still
+describe everything else.
+
+- **Step 1 (this change): the name on the home page.** The home page's title and the name at the
+  left of the site bar are the +EDGE wordmark, not the words "Weekly Gridiron Board". The bar is
+  shared, so the small wordmark shows on every page that loads `site-bar.js`.
+- **`img/edge-wordmark.svg`** is the plus and the lettering cut from Ryan's logo file (no navy
+  tile), on a transparent background. Use this file wherever the name is shown; don't redraw it,
+  retype it in a font or recolour it. The home page shows it 92px tall (52px on a phone), the bar
+  20px tall. On the home page the wordmark, the sentence under it and the Start here button are
+  **centred** (Ryan's call); the bar's wordmark stays at the left. It always carries `alt="+EDGE"`, and the bar's link is labelled "+EDGE home".
+- **Not changed yet** (each waits for Ryan's say): the home page's sentence and cards (still
+  football), browser tab titles ("· Weekly Gridiron Board"), the app name "Gridiron" and its RH
+  monogram icons, the manifest, and the move to the new domain.
+

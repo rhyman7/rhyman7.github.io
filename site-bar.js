@@ -162,7 +162,7 @@
       "#wgb-bar a:hover{color:#f2f1ee}#wgb-bar a:focus-visible,#wgb-bar button:focus-visible,#wgb-bar summary:focus-visible{outline:2px solid #f2f1ee;outline-offset:-2px}" +
       "#wgb-bar .wgb-row > a[aria-current]{color:#f2f1ee;border-bottom-color:#f2f1ee}" +
       "#wgb-bar .wgb-two a[aria-current]{color:#f2f1ee;font-weight:700;border-bottom-color:transparent}" +
-      "#wgb-bar a.wgb-brand{color:#f2f1ee;font-weight:800;font-stretch:85%;font-size:15px;letter-spacing:.04em;text-transform:uppercase;padding-left:0;margin-right:14px}" +
+      "#wgb-bar a.wgb-brand{color:#f2f1ee;font-weight:800;font-stretch:85%;font-size:15px;letter-spacing:.04em;text-transform:uppercase;padding-left:0;margin-right:14px}#wgb-bar a.wgb-brand img{display:block;height:20px;width:auto}" +
       "#wgb-bar .wgb-side{margin-left:auto;font-weight:500;font-size:13.5px}" +
       "#wgb-bar .wgb-switch{display:flex;align-self:center;gap:2px;padding:3px;border:1px solid #353a42;border-radius:999px;margin-right:10px}" +
       "#wgb-bar .wgb-switch a{min-height:26px;padding:0 12px;border:0;border-radius:999px;font-size:13px;font-weight:700}" +
@@ -194,13 +194,15 @@
     style.id = "wgb-bar-style"; style.textContent = css + (IN_APP ? APP_CSS : ""); document.head.appendChild(style);
 
     var nav = document.createElement("nav");
-    nav.id = "wgb-bar"; nav.className = "no-print wgb-shell"; nav.setAttribute("aria-label", "Weekly Gridiron Board");
+    nav.id = "wgb-bar"; nav.className = "no-print wgb-shell"; nav.setAttribute("aria-label", "+EDGE");
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
     function a(text, to, cls, cur) { var x = el("a", cls, text); x.href = to; if (cur) x.setAttribute("aria-current", "page"); return x; }
 
     var one = el("div", "wgb-row wgb-one");
     if (IN_APP) one.appendChild(appButton("back"));
-    one.appendChild(a("Weekly Gridiron Board", "/", "wgb-brand", false));
+    /* The site name is the +EDGE wordmark (Nov 28, 2026), the same file the home page shows large. */
+    var brand = a("", "/", "wgb-brand", false); brand.setAttribute("aria-label", "+EDGE home"); brand.innerHTML = '<img src="/img/edge-wordmark.svg" alt="+EDGE" width="71" height="20">';
+    one.appendChild(brand);
     SECTIONS.forEach(function (s) { one.appendChild(a(s.name, href(s, s.pages[0], sec === "hoops" ? last : league || last), "", s.id === sec)); });
     one.appendChild(a("Basketball", "/basketball/", "wgb-side", onBasketball(path)));
     if (IN_APP) one.appendChild(appButton("reload"));
@@ -350,7 +352,7 @@
     "#wgb-bar a:focus-visible{outline:2px solid #f2f1ee;outline-offset:-2px}" +
     "#wgb-bar a[aria-current=page]{color:#f2f1ee;border-bottom-color:#f2f1ee}" +
     "#wgb-bar .wgb-brand{color:#f2f1ee;font-weight:800;font-stretch:62%;font-size:18px;letter-spacing:.02em;" +
-    "text-transform:uppercase;margin-right:10px}" +
+    "text-transform:uppercase;margin-right:10px}#wgb-bar .wgb-brand img{display:block;height:20px;width:auto}" +
     "#wgb-bar .wgb-side{margin-left:auto;padding-left:12px}" +
     "@media (max-width:820px){#wgb-bar{padding-left:16px;padding-right:16px;gap:0 18px}}" +
     "@media print{#wgb-bar{display:none !important}}";
@@ -364,7 +366,7 @@
   var nav = document.createElement("nav");
   nav.id = "wgb-bar";
   nav.className = "no-print";
-  nav.setAttribute("aria-label", "Weekly Gridiron Board");
+  nav.setAttribute("aria-label", "+EDGE");
 
   function link(text, href, cls, current) {
     var a = document.createElement("a");
@@ -377,7 +379,7 @@
   }
 
   if (IN_APP) nav.appendChild(appButton("back"));
-  link("Weekly Gridiron Board", "/", "wgb-brand", false);
+  var brandLink = link("", "/", "wgb-brand", false); brandLink.setAttribute("aria-label", "+EDGE home"); brandLink.innerHTML = '<img src="/img/edge-wordmark.svg" alt="+EDGE" width="71" height="20">';
   var current = null;
   LINKS.forEach(function (l) { var a = link(l[0], l[1], "", l[2] === here); if (l[2] === here) current = a; });
   link("Basketball", "/basketball/", "wgb-side", onBasketball(location.pathname));
