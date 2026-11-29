@@ -30,11 +30,13 @@
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 15px; line-height: 1.45;
     background: #131416; color: #f2f1ee; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
-  .home-head { padding: 24px 0 8px; }
+  /* Centred: the wordmark, the sentence and the button (Ryan's call, Nov 28, 2026). The one
+     exception to the frame's "nothing is centred" rule; the cards below stay on the frame. */
+  .home-head { padding: 24px 0 8px; text-align: center; }
   /* The title is the +EDGE wordmark (img/edge-wordmark.svg), not text (Nov 28, 2026). */
   .home-title { margin: 0 0 24px; line-height: 0; }
-  .home-title img { display: block; height: 92px; width: auto; max-width: 100%; }
-  .home-lede { margin: 0 0 20px; max-width: 640px; font-size: 19px; color: #9da2ab; }
+  .home-title img { display: block; height: 92px; width: auto; max-width: 100%; margin: 0 auto; }
+  .home-lede { margin: 0 auto 20px; max-width: 640px; font-size: 19px; color: #9da2ab; }
   .home-tasks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
   .home-task { padding: 24px; background: #1b1d21; border: 1px solid #24272c; border-radius: 6px; }
   .home-task h2 { margin: 0 0 6px; font-size: 22px; line-height: 1.2; font-weight: 800; }
