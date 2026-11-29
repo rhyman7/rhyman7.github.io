@@ -41,18 +41,7 @@
   .home-sports { display: flex; justify-content: center; gap: 12px; margin-top: 28px; }
   .home-sports .wgb-btn { width: 140px; height: 52px; font-size: 18px; font-weight: 800; }
   .home-title img { display: block; height: 144px; width: auto; max-width: 100%; margin: 0 auto; }
-  .home-tasks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
-  .home-task { padding: 24px; background: #1b1d21; border: 1px solid #24272c; border-radius: 6px; }
-  .home-task h2 { margin: 0 0 6px; font-size: 22px; line-height: 1.2; font-weight: 800; }
-  .home-task p { margin: 0 0 16px; color: #9da2ab; }
-  .home-task div { display: flex; flex-wrap: wrap; gap: 8px; }
-  .home-task .wgb-btn { height: 44px; font-weight: 600; }
-  .home-week { margin: 48px 0 16px; }
-  #week-tiles { margin-top: 0; }
-  #week-tiles a.wgb-tile { color: inherit; text-decoration: none; }
-  #week-tiles a.wgb-tile:hover { border-color: #9da2ab; }
-  #week-tiles .wgb-tile-value { font-size: 24px; }
-  .home-note { margin: 32px 0 0; }
+  .home-note { margin: 56px 0 0; }
   .home-note a { color: #f2f1ee; }
   @media (max-width: 760px) {
     .home-head { padding: 8px 0 0; }
@@ -65,10 +54,6 @@
       scroll-snap-type: x proximity; scroll-padding: 0 16px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
     .home-sports::-webkit-scrollbar { display: none; }
     .home-sports .wgb-btn { flex: none; width: 104px; height: 48px; font-size: 16px; scroll-snap-align: start; }
-    .home-tasks { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
-    .home-week { margin-top: 36px; }
-    #week-tiles { gap: 16px; }
-    #week-tiles .wgb-tile { flex-basis: 100%; padding: 16px 20px; }
   }
 </style>
 </head>
@@ -87,70 +72,7 @@
     </nav>
   </div>
 
-  <div class="home-tasks">
-    <section class="home-task">
-      <h2>Check a bet before you place it</h2>
-      <p>Price a player prop at any number, or build a parlay.</p>
-      <div><a class="wgb-btn" href="/prop-ladder/">Prop Ladder</a><a class="wgb-btn" href="/fb-value-board/docs/parlays.html">Parlays</a></div>
-    </section>
-    <section class="home-task">
-      <h2>See how it has done</h2>
-      <p>Every pick graded, and a look back at every finished game.</p>
-      <div><a class="wgb-btn" href="/fb-value-board/docs/recommended/">Picks record</a><a class="wgb-btn" href="/fb-value-board/review/">Weekly Review</a></div>
-    </section>
-  </div>
-
-  <div id="week" hidden>
-    <h2 class="wgb-h2 home-week">This week</h2>
-    <div class="wgb-tiles" id="week-tiles"></div>
-  </div>
-
   <p class="wgb-small home-note">For research and entertainment. Past results do not predict future results, and nothing here is betting advice. Lines and prices: ESPN when available. <a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a>.</p>
 </main>
-<script src="/fb-value-board/docs/recommended/nfl.js" defer></script>
-<script src="/fb-value-board/docs/recommended/cfb.js" defer></script>
-<script>
-/* "This week": four tiles read from files the other sites already publish. Nothing is worked out
-   here beyond counting and adding; a tile whose file can't be read is left out, and with none the
-   heading stays hidden. */
-(function () {
-  function get(path) { return fetch(path, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
-  function tile(href, label, value, note) {
-    var a = document.createElement("a"); a.className = "wgb-tile"; a.href = href;
-    [["wgb-tile-label", label], ["wgb-tile-value", value], ["wgb-tile-note", note]].forEach(function (p) {
-      var d = document.createElement("div"); d.className = p[0]; d.textContent = p[1]; a.appendChild(d); });
-    return a;
-  }
-  function when(iso) {
-    var d = new Date(iso); if (isNaN(d)) return "";
-    return "Board updated " + d.toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" });
-  }
-  function board(feed, name, href) {
-    if (!feed || !feed.games || !feed.week) return null;
-    var ids = Object.keys(feed.games), wk = "_" + feed.week + "_";
-    var n = ids.filter(function (id) { return id.indexOf("_") < 0 || id.indexOf(wk) > 0; }).length;
-    return tile(href, name + ", Week " + feed.week, n + (n === 1 ? " game" : " games"), when(feed.generated));
-  }
-  function ready(fn) { if (document.readyState === "complete") fn(); else window.addEventListener("load", fn); }
-  Promise.all([get("/fb-value-board/docs/feed/nfl.json"), get("/fb-value-board/docs/feed/cfb.json"),
-               get("/fb-value-board/review/data/nfl/index.json"), get("/fb-value-board/review/data/cfb/index.json")]).then(function (d) {
-    ready(function () {
-      var box = document.getElementById("week-tiles"), tiles = [];
-      tiles.push(board(d[0], "NFL", "/fb-value-board/docs/"));
-      tiles.push(board(d[1], "College", "/fb-value-board/docs/cfb/"));
-      var R = window.RECOMMENDED || {}, rs = [R.nfl, R.cfb].filter(function (x) { return x && x.all; });
-      if (rs.length === 2) {
-        var w = 0, l = 0, p = 0, open = 0; rs.forEach(function (x) { w += x.all.w; l += x.all.l; p += x.all.p || 0; open += x.all.open || 0; });
-        tiles.push(tile("/fb-value-board/docs/recommended/", "Picks record", w + "-" + l + (p ? "-" + p : ""), open + (open === 1 ? " pick" : " picks") + " still open"));
-      }
-      var last = function (i) { return i && i.weeks && i.weeks.length ? i.weeks[i.weeks.length - 1].week : null; }, rn = last(d[2]), rc = last(d[3]);
-      if (rn || rc) tiles.push(tile("/fb-value-board/review/", "Latest look back", rc ? "College Week " + rc : "NFL Week " + rn, rc && rn ? "NFL Week " + rn : ""));
-      tiles = tiles.filter(Boolean);
-      tiles.forEach(function (t) { box.appendChild(t); });
-      if (tiles.length) document.getElementById("week").hidden = false;
-    });
-  });
-})();
-</script>
 </body>
 </html>

@@ -308,3 +308,10 @@ describe everything else.
   what the model would bet" are gone from the home page. Two cards remain, "Check a bet before
   you place it" and "See how it has done". The matchups pages are reached from the sport buttons;
   the home page has no direct link to the value boards until Ryan says where it goes.
+- **Step 6: the last two cards and the "This week" tiles removed (Nov 28, 2026).** Ryan's call.
+  The home page is now the wordmark, Start here, the four sport buttons and the small print. The
+  tiles' script and the two Recommended data files it loaded are gone from the page. This
+  replaces the notes above about task cards and "This week" tiles. Until Ryan adds them back
+  lower on the page, the home page has no link to Prop Ladder, Parlays, the Picks record, the
+  Weekly Review or the value boards.
+
