@@ -184,6 +184,9 @@
       "#wgb-foot{max-width:1280px;margin:0 auto;padding:20px 22px 28px;box-sizing:border-box;font-family:\"Archivo\",\"Helvetica Neue\",Arial,sans-serif;font-size:13px;line-height:1.4;color:#9da2ab}" +
       "#wgb-foot a{color:#f2f1ee;text-decoration:underline}" +
       "@media (max-width:760px){#wgb-foot{padding:16px 16px 24px}}@media print{#wgb-foot{display:none !important}}" +
+      /* Back to top (Nov 28, 2026): shown once the reader is a screen and a half down any page */
+      "#wgb-top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:none;align-items:center;gap:6px;height:44px;padding:0 14px;box-sizing:border-box;border:1px solid #353a42;border-radius:6px;background:#1b1d21;color:#f2f1ee;font:600 14px/1 \"Archivo\",\"Helvetica Neue\",Arial,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45)}" +
+      "#wgb-top.wgb-show{display:inline-flex}#wgb-top:hover{border-color:#9da2ab}#wgb-top:focus-visible{outline:2px solid #f2f1ee;outline-offset:2px}@media print{#wgb-top{display:none !important}}" +
       "@media (max-width:760px){#wgb-bar .wgb-one > a:not(.wgb-brand),#wgb-bar .wgb-two{display:none}#wgb-bar .wgb-menu-btn{display:flex}" +
       "#wgb-bar .wgb-row{padding:0 6px 0 16px}#wgb-bar.wgb-open .wgb-drawer{display:block}}" +
       "@media print{#wgb-bar{display:none !important}}";
@@ -288,6 +291,14 @@
       var f = el("div", "no-print"); f.id = "wgb-foot";
       FOOT.forEach(function (x, i) { if (i) f.appendChild(document.createTextNode(" \u00b7 ")); var l = el("a", "", x[0]); l.href = x[1]; f.appendChild(l); });
       document.body.appendChild(f);
+      var t = el("button", "no-print", "\u2191 Top"); t.id = "wgb-top"; t.type = "button"; t.setAttribute("aria-label", "Back to top");
+      t.onclick = function () {
+        var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+      };
+      document.body.appendChild(t);
+      var show = function () { t.classList.toggle("wgb-show", window.scrollY > window.innerHeight * 1.5); };
+      window.addEventListener("scroll", show, { passive: true }); show();
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", foot); else foot();
 

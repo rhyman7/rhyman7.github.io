@@ -128,6 +128,15 @@ replaces the older notes above about league logos, league cards and their link l
   lighter grey.
 
 
+## Back to top (`site-bar.js`, Nov 28, 2026)
+
+The site bar script adds a "↑ Top" button (`#wgb-top`) to every page that loads the bar: fixed
+to the bottom right corner, 44px tall, shown once the reader is a screen and a half down, hidden
+in print. It scrolls to the top (smoothly, unless the reader's device asks for reduced motion).
+It sits under the pop-ups (z-index 40). A page with its own control in that corner should move
+the control, not the button.
+
+
 ## Shared page styles (`site.css`, `DESIGN.md`, `design/`, added Nov 28, 2026)
 
 - **`DESIGN.md` is the design guide for the whole site**, every repo: the page frame, the title
