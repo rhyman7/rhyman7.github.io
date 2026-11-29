@@ -35,6 +35,15 @@ or what to do next.
    Text boxes and lists use `wgb-input`. Everything a finger taps is at least 44px tall on a
    phone, 40px on a desktop.
 
+## Long pages
+
+- Every page gets a "Back to top" button from `site-bar.js` once the reader has scrolled a screen
+  and a half.
+- On a computer, a page's one controls row (or a long table's filter row) stays in view while the
+  page scrolls, unless the row is tall.
+- No label or note under 13px on screen; numbers in dense tables may be 12 to 12.5px. On a phone,
+  buttons and controls are 44px tall; names inside table rows are not padded out.
+
 ## Words
 
 - **Keep the site's own terms** (True prob, Fair odds, EV per $1, Rung, Anchor, Typical, Floor).
