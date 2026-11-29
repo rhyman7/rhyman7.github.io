@@ -289,3 +289,12 @@ describe everything else.
   four together. Prop Ladder and the basketball repos have no icon files; their pages fall back to
   this repo's `/favicon.ico`. `img/rh-monogram.svg` is retired and nothing uses it. This replaces
   the notes above about the RH monogram and the icons rendered from it.
+- **Step 3: no bar on the home page (Nov 28, 2026).** Ryan's call: the menu's sections
+  (Matchups, Value Boards, Picks, Results) open football pages, which misleads a new visitor now
+  that the site also covers basketball and will cover baseball. `index.html` loads the script as
+  `<script src="/site-bar.js" data-shell="2" data-bar="off"></script>`; with `data-bar="off"` the
+  script builds no bar but still adds `site.css`, the app tags, the glossary, the footer links and
+  Back to top. **Only the home page** has this so far; every other page keeps the bar. Until the
+  links are rebuilt lower on the home page (Ryan's next steps), the home page has no link to
+  Basketball or to the menu's other pages beyond its four cards and Start here, and in the
+  installed app it has no Reload button.
