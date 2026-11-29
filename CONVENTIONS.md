@@ -318,4 +318,8 @@ describe everything else.
   Status and What's live footer links are centred on the home page, at every width. The footer
   comes from `site-bar.js`; the home page centres it with its own `#wgb-foot` rule, so other
   pages' footers stay on the left.
+- **The Start here button is removed from the home page (Nov 28, 2026).** Ryan's call. The home
+  page is the wordmark, the four sport buttons and the centred small print. Start here
+  (`/start/`) still exists and is still first under Learn in the menu on every other page; the
+  home page no longer links to it.
 
