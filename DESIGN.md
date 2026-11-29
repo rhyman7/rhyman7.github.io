@@ -44,6 +44,13 @@ or what to do next.
 - No label or note under 13px on screen; numbers in dense tables may be 12 to 12.5px. On a phone,
   buttons and controls are 44px tall; names inside table rows are not padded out.
 
+## The name
+
+The site's name is shown as the +EDGE wordmark, `img/edge-wordmark.svg` (Ryan's logo file, Nov 28,
+2026): large as the home page's title, 20px tall at the left of the bar on every page. Never
+retyped in a font, redrawn or recoloured. The rest of the move to +EDGE is step by step; see
+CONVENTIONS.md.
+
 ## Words
 
 - **Keep the site's own terms** (True prob, Fair odds, EV per $1, Rung, Anchor, Typical, Floor).
