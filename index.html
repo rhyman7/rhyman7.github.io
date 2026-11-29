@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0e0f11">
+<meta name="theme-color" content="#080c19">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -21,56 +21,262 @@
 <meta property="og:url" content="https://rhyman7.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
-<link rel="stylesheet" href="/site.css?v=20261128">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Archivo+Narrow:wght@500..700&display=swap">
+<link rel="stylesheet" href="/site.css?v=20261129">
 <style>
-  /* The home page (one-page-frame step 6, Nov 28, 2026; mockups Hub and HubPhone on the Design
-     canvas "One page frame mockup"). The frame, type and controls come from /site.css; only what
-     is particular to this page is here. */
+  /* The home page in the +EDGE look (Nov 29, 2026; mockup "+EDGE home page mockup", approved by Ryan
+     Nov 29). Colours and shared pieces come from /site.css under html.edge-look; only what is
+     particular to this page is here. The wordmark and the sport buttons stay centred at the top
+     (Ryan's calls, Nov 28). */
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 15px; line-height: 1.45;
-    background: #131416; color: #f2f1ee; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
-  /* Centred: the wordmark and the sport buttons (Ryan's call, Nov 28, 2026). The one
-     exception to the frame's "nothing is centred" rule; the cards below stay on the frame. */
-  .home-head { padding: 24px 0 8px; text-align: center; }
-  /* The title is the +EDGE wordmark (img/edge-wordmark.svg), not text (Nov 28, 2026). */
-  .home-title { margin: 0 0 32px; line-height: 0; }
-  /* The four sports, side by side under the wordmark (Ryan's call, Nov 28, 2026). Each opens that sport's matchups page. */
-  .home-sports { display: flex; justify-content: center; gap: 12px; margin-top: 8px; }
-  .home-sports .wgb-btn { width: 140px; height: 52px; font-size: 18px; font-weight: 800; }
-  .home-title img { display: block; height: 144px; width: auto; max-width: 100%; margin: 0 auto; }
-  /* The small print and the footer links the site bar script adds are centred here too (Ryan's call, Nov 28, 2026). */
-  .home-note { margin: 56px 0 0; text-align: center; }
+    background: var(--wgb-bg); color: var(--wgb-text); -webkit-font-smoothing: antialiased; }
+  .home { display: grid; gap: 32px; padding-top: 40px; }
+  .home > * { min-width: 0; }
+  .home-head { display: grid; justify-items: center; gap: 16px; text-align: center; }
+  .home-title { margin: 0; line-height: 0; }
+  .home-title img { display: block; height: 104px; width: auto; max-width: 100%; margin: 0 auto; }
+  .home-line { margin: 0; max-width: 46ch; font-size: 17px; color: var(--wgb-dim); }
+  /* The sport buttons: each opens that sport's matchups; with the script running, a tap first shows
+     that sport's games below (a second tap on the chosen sport opens its matchups). */
+  .home-sports { display: flex; justify-content: center; gap: 8px; }
+  .home-sports a { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px;
+    border: 1px solid var(--wgb-border); background: var(--wgb-raised); color: var(--wgb-text); font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; }
+  .home-sports a[aria-current] { background: var(--wgb-accent); border-color: var(--wgb-accent); color: var(--wgb-accent-ink); }
+  .home-sports a:focus-visible { outline: 2px solid var(--wgb-text); outline-offset: 2px; }
+  .home-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 12px; }
+  .home-h h2 { margin: 0; font-size: 22px; font-weight: 800; }
+  .home-h a { color: var(--wgb-text); font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap; }
+  .home-h a:hover { text-decoration: underline; }
+  /* Today's games: a row of small game cards that slides sideways. */
+  .home-strip { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; scroll-snap-type: x proximity; }
+  .home-strip::-webkit-scrollbar { display: none; }
+  .home-game { flex: 0 0 268px; scroll-snap-align: start; display: grid; align-content: start; background: var(--wgb-panel); border: 1px solid var(--wgb-border);
+    border-radius: var(--wgb-radius-card); overflow: hidden; color: var(--wgb-text); text-decoration: none; }
+  .home-game:hover { border-color: #3a4569; }
+  .home-game:focus-visible { outline: 2px solid var(--wgb-text); outline-offset: 2px; }
+  .home-game-top { display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px 4px; font-size: 13px; color: var(--wgb-dim); font-weight: 600; }
+  .home-game-top b { color: var(--wgb-text); font-weight: 600; }
+  .home-team { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 12px;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--tc) 26%, transparent), transparent 60%); }
+  .home-team .wgb-chip { min-width: 34px; width: 34px; height: 34px; border-radius: 10px; font-size: 12.5px; padding: 0; }
+  .home-team b { font-family: var(--wgb-narrow); font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .home-team span { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .home-edge { display: grid; gap: 6px; margin-top: 6px; padding: 10px 12px 12px; border-top: 1px solid var(--wgb-border); font-size: 13px; color: var(--wgb-dim); }
+  .home-edge b { color: var(--wgb-text); }
+  .home-edge .row { display: flex; justify-content: space-between; gap: 8px; }
+  .home-empty { padding: 16px; border: 1px dashed var(--wgb-border); border-radius: var(--wgb-radius-card); color: var(--wgb-dim); font-size: 14px; flex: 1 0 100%; }
+  /* Four ways in: the menu's sections. */
+  .home-tools { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home-tool { display: grid; gap: 8px; align-content: start; padding: 18px; background: var(--wgb-panel); border: 1px solid var(--wgb-border);
+    border-radius: var(--wgb-radius-card); color: var(--wgb-text); text-decoration: none; min-width: 0; }
+  .home-tool:hover { border-color: #3a4569; }
+  .home-tool:focus-visible { outline: 2px solid var(--wgb-text); outline-offset: 2px; }
+  .home-tool svg { width: 30px; height: 30px; }
+  .home-tool b { font-size: 16px; }
+  .home-tool span { font-size: 14px; color: var(--wgb-dim); }
+  .home-tool i { font-style: normal; font-weight: 700; font-size: 14px; }
+  .home-note { margin: 8px 0 0; text-align: center; }
+  .home-note a { color: var(--wgb-text); }
   #wgb-foot { text-align: center; }
-  .home-note a { color: #f2f1ee; }
   @media (max-width: 760px) {
-    .home-head { padding: 8px 0 0; }
-    .home-title { margin-bottom: 20px; }
-    .home-title img { height: 80px; }
-    /* On a phone the sports row slides: swipe it sideways. The buttons keep one size, the row runs to
-       both screen edges, and the next button peeks in from the right so it is clear there is more. */
-    .home-sports { justify-content: flex-start; gap: 8px; margin: 8px -16px 0; padding: 0 16px; overflow-x: auto;
-      scroll-snap-type: x proximity; scroll-padding: 0 16px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .home { gap: 26px; padding-top: 12px; }
+    .home-title img { height: 64px; }
+    .home-line { font-size: 15.5px; max-width: 34ch; }
+    /* On a phone the sports row and the games row slide: they run to both screen edges and the next
+       item peeks in from the right (Ryan's call for the sports row, Nov 28, 2026). */
+    .home-sports, .home-strip { justify-content: flex-start; margin: 0 -16px; padding-left: 16px; padding-right: 16px; overflow-x: auto;
+      scroll-padding: 0 16px; scrollbar-width: none; }
     .home-sports::-webkit-scrollbar { display: none; }
-    .home-sports .wgb-btn { flex: none; width: 104px; height: 48px; font-size: 16px; scroll-snap-align: start; }
+    .home-sports a { min-height: 44px; padding: 0 18px; font-size: 15px; }
+    .home-game { flex-basis: 250px; }
+    .home-tools { grid-template-columns: 1fr 1fr; }
+    .home-tool { padding: 16px; }
+    .home-h h2 { font-size: 20px; }
   }
 </style>
 </head>
 <body>
-<!-- No bar on the home page (data-bar="off", Ryan's call Nov 28, 2026); the script still adds site.css, the footer links and the app tags. -->
-<script src="/site-bar.js" data-shell="2" data-bar="off"></script>
-<main class="wgb-page">
+<!-- No bar on the home page (data-bar="off", Ryan's call Nov 28, 2026); the script still adds site.css, the footer links and the app tags.
+     data-look="edge": the +EDGE look (DESIGN.md). -->
+<script src="/site-bar.js" data-shell="2" data-bar="off" data-look="edge"></script>
+<main class="wgb-page home">
   <div class="home-head">
-    <h1 class="home-title"><img src="/img/edge-wordmark.svg" alt="+EDGE" width="509" height="144"></h1>
-    <nav class="home-sports" aria-label="Sports">
-      <a class="wgb-btn" href="/nfl/index.html">NFL</a>
-      <a class="wgb-btn" href="/cfb/index.html">CFB</a>
-      <a class="wgb-btn" href="/nba/index.html">NBA</a>
-      <a class="wgb-btn" href="/cbb/index.html">CBB</a>
-    </nav>
+    <h1 class="home-title"><img src="/img/edge-wordmark.svg" alt="+EDGE" width="368" height="104"></h1>
+    <p class="home-line">Every game's matchup stats, and what our model thinks each line is worth.</p>
   </div>
+
+  <nav class="home-sports" aria-label="Sports">
+    <a href="/nfl/index.html" data-sport="nfl">NFL</a>
+    <a href="/cfb/index.html" data-sport="cfb">College football</a>
+    <a href="/nba/index.html" data-sport="nba">NBA</a>
+    <a href="/cbb/index.html" data-sport="cbb">College basketball</a>
+  </nav>
+
+  <section aria-labelledby="home-today">
+    <div class="home-h"><h2 id="home-today">This week's games</h2><a id="home-all" href="/nfl/index.html">All games ›</a></div>
+    <div class="home-strip" id="home-strip"><div class="home-empty">Loading games…</div></div>
+  </section>
+
+  <section aria-labelledby="home-ways">
+    <div class="home-h"><h2 id="home-ways">Find your way</h2></div>
+    <div class="home-tools">
+      <a class="home-tool" href="/nfl/index.html" data-tool="matchups"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="6" width="10" height="18" rx="3" fill="#81f393"/><rect x="17" y="6" width="10" height="18" rx="3" fill="#28324f"/></svg><b>Matchups</b><span>Every game, both teams' stats side by side.</span><i>Open ›</i></a>
+      <a class="home-tool" href="/fb-value-board/docs/" data-tool="boards"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="18" width="5" height="8" rx="2" fill="#28324f"/><rect x="11" y="12" width="5" height="14" rx="2" fill="#28324f"/><rect x="19" y="5" width="5" height="21" rx="2" fill="#81f393"/></svg><b>Value boards</b><span>True prob and Fair odds for every line.</span><i>Open ›</i></a>
+      <a class="home-tool" href="/fb-value-board/docs/parlays.html"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="none" stroke="#28324f" stroke-width="4"/><path d="M15 4a11 11 0 0 1 11 11" fill="none" stroke="#81f393" stroke-width="4" stroke-linecap="round"/></svg><b>Picks</b><span>Parlay tools and Prop Ladder.</span><i>Open ›</i></a>
+      <a class="home-tool" href="/fb-value-board/review/"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 22l7-7 5 4 10-11" fill="none" stroke="#81f393" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Results</b><span>Last week's games, looked back on.</span><i>Open ›</i></a>
+    </div>
+  </section>
 
   <p class="wgb-small home-note">For research and entertainment. Past results do not predict future results, and nothing here is betting advice. Lines and prices: ESPN when available. <a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a>.</p>
 </main>
+
+<script>
+/* Today's games (Nov 29, 2026). Read in the browser from files the other sites already publish;
+   nothing is worked out here beyond picking the next day's games and rounding:
+   - NFL and college football: the value boards' data.json (kickoff, names, records, market line,
+     the board's projected margin and win chance) and, for college, the board's feed (ESPN game ids,
+     which the college matchup page uses);
+   - NBA and college basketball: the basketball boards' feeds (tip time, market line). Basketball
+     shows the market line only, since that model doesn't beat the market yet.
+   Lines are home margins: positive means the home team is favoured. */
+(function () {
+  "use strict";
+  var strip = document.getElementById("home-strip"), head = document.getElementById("home-today"), all = document.getElementById("home-all");
+  var SPORTS = {
+    nfl: { name: "NFL", page: "/nfl/", load: football("/fb-value-board/docs/data.json", null, "nfl") },
+    cfb: { name: "College football", page: "/cfb/", load: football("/fb-value-board/docs/cfb/data.json", "/fb-value-board/docs/feed/cfb.json", "cfb") },
+    nba: { name: "NBA", page: "/nba/", load: hoops("/bb-value-board/docs/feed/nba.json", "nba") },
+    cbb: { name: "College basketball", page: "/cbb/", load: hoops("/bb-value-board/docs/feed/cbb.json", "cbb") }
+  };
+  var NBA = { ATL: "Hawks", BKN: "Nets", BOS: "Celtics", CHA: "Hornets", CHI: "Bulls", CLE: "Cavaliers", DAL: "Mavericks", DEN: "Nuggets", DET: "Pistons", GS: "Warriors",
+    HOU: "Rockets", IND: "Pacers", LAC: "Clippers", LAL: "Lakers", MEM: "Grizzlies", MIA: "Heat", MIL: "Bucks", MIN: "Timberwolves", NO: "Pelicans", NY: "Knicks",
+    OKC: "Thunder", ORL: "Magic", PHI: "76ers", PHX: "Suns", POR: "Trail Blazers", SAC: "Kings", SA: "Spurs", TOR: "Raptors", UTAH: "Jazz", WSH: "Wizards" };
+  var NBA_COLORS = { ATL: ["#C8102E", "#FDB927"], BKN: ["#000000", "#FFFFFF"], BOS: ["#008348", "#FFFFFF"], CHA: ["#008CA8", "#1D1060"], CHI: ["#CE1141", "#000000"],
+    CLE: ["#860038", "#BC945C"], DAL: ["#0064B1", "#BBC4CA"], DEN: ["#0E2240", "#FEC524"], DET: ["#C8102E", "#1D42BA"], GS: ["#1D428A", "#FFC72C"], HOU: ["#CE1141", "#000000"],
+    IND: ["#002D62", "#FDBB30"], LAC: ["#12173F", "#C8102E"], LAL: ["#552583", "#FDB927"], MEM: ["#5D76A9", "#12173F"], MIA: ["#98002E", "#000000"], MIL: ["#00471B", "#EEE1C6"],
+    MIN: ["#0C2340", "#78BE20"], NO: ["#0C2340", "#C8102E"], NY: ["#006BB6", "#F58426"], OKC: ["#007AC1", "#EF3B24"], ORL: ["#0150B5", "#9CA0A3"], PHI: ["#1D428A", "#E01234"],
+    PHX: ["#29127A", "#E56020"], POR: ["#E03A3E", "#000000"], SAC: ["#5A2D81", "#6A7A82"], SA: ["#000000", "#C4CED4"], TOR: ["#D91244", "#000000"], UTAH: ["#4E008E", "#79A3DC"],
+    WSH: ["#E31837", "#002B5C"] };
+
+  // ---- colours: a team block uses its primary behind and its secondary for the letters, unless
+  // the pair can't be read (under 3 to 1), then white or black (DESIGN.md, Team blocks).
+  function lum(hex) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(hex || ""); if (!m) return 0.2;
+    var n = parseInt(m[1], 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function colours(pair) {
+    var bg = pair && pair[0] ? pair[0] : "#28324f", fg = pair && pair[1] ? pair[1] : "#f4f5f7";
+    if (ratio(bg, fg) < 3) fg = ratio(bg, "#ffffff") >= ratio(bg, "#0a0f1e") ? "#ffffff" : "#0a0f1e";
+    // on the navy page a near-black primary disappears in a bar, so bars use the secondary there
+    var bar = lum(bg) < 0.03 && pair && pair[1] && lum(pair[1]) > 0.03 ? pair[1] : bg;
+    return { bg: bg, fg: fg, bar: bar };
+  }
+
+  // ---- formatting
+  function line(x) { return x === 0 ? "PK" : (x > 0 ? "+" : "−") + Math.abs(x); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function dayKey(d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function dayName(d) {
+    var now = new Date(), t = new Date(now.getFullYear(), now.getMonth(), now.getDate()), x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var diff = Math.round((x - t) / 864e5);
+    if (diff === 0) return "Today"; if (diff === 1) return "Tomorrow";
+    return d.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
+  }
+  function clock(d) { return d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }); }
+  function getJSON(url) { return fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }); }
+
+  // ---- loaders: each returns a list of {start, away, home, href, edge?}
+  function football(url, feedUrl, lg) {
+    return function () {
+      return Promise.all([getJSON(url), feedUrl ? getJSON(feedUrl).catch(function () { return null; }) : null]).then(function (r) {
+        var d = r[0], feed = r[1], col = (d.meta && d.meta.colors) || {}, espn = {};
+        if (feed && feed.games) Object.keys(feed.games).forEach(function (k) { espn[feed.games[k].id] = k; });
+        return ((d.slate && d.slate.games) || []).map(function (g) {
+          var spread = g.market && g.market.spread, proj = g.proj && g.proj.margin, win = g.win && g.win.adj;
+          var id = lg === "cfb" ? espn[g.id] : g.id;
+          return {
+            start: new Date(g.kickoff), href: id ? "/" + lg + "/matchup.html?game=" + encodeURIComponent(id) : "/" + lg + "/",
+            away: { ab: g.away, name: nick(g.away_name, lg), rec: g.away_record, col: colours(col[g.away]), ln: spread == null ? "" : line(spread) },
+            home: { ab: g.home, name: nick(g.home_name, lg), rec: g.home_record, col: colours(col[g.home]), ln: spread == null ? "" : line(-spread) },
+            edge: win == null || proj == null ? null : { home: win, line: (proj >= 0 ? g.home : g.away) + " " + (Math.abs(proj) < 0.05 ? "PK" : "−" + Math.abs(proj).toFixed(1)) },
+            mline: spread == null ? "" : (spread >= 0 ? g.home : g.away) + " " + (spread === 0 ? "PK" : "−" + Math.abs(spread)),
+            total: g.market && g.market.total
+          };
+        });
+      });
+    };
+  }
+  function nick(full, lg) {
+    if (!full) return "";
+    if (lg === "nfl") return full.split(" ").pop() === "Team" ? full : full.replace(/^.*\s(\S+)$/, "$1");
+    return full;
+  }
+  function hoops(url, lg) {
+    return function () {
+      return getJSON(url).then(function (d) {
+        return (d.games || []).map(function (g) {
+          var s = g.mkt_spread;
+          return {
+            start: new Date(g.tip), href: "/" + lg + "/matchup.html?game=" + encodeURIComponent(g.id),
+            away: { ab: g.away, name: lg === "nba" ? (NBA[g.away] || g.away) : g.away, col: colours(lg === "nba" ? NBA_COLORS[g.away] : null), ln: s == null ? "" : line(s) },
+            home: { ab: g.home, name: lg === "nba" ? (NBA[g.home] || g.home) : g.home, col: colours(lg === "nba" ? NBA_COLORS[g.home] : null), ln: s == null ? "" : line(-s) },
+            edge: null, total: g.mkt_total
+          };
+        });
+      });
+    };
+  }
+
+  // ---- draw: the first day that still has games to come (games under way stay on for 4 hours)
+  function draw(key, games) {
+    var s = SPORTS[key], now = Date.now();
+    var next = games.filter(function (g) { return !isNaN(g.start) && g.start.getTime() > now - 4 * 36e5; }).sort(function (a, b) { return a.start - b.start; });
+    if (!next.length) { head.textContent = s.name + ": no games coming up"; strip.innerHTML = '<div class="home-empty">No ' + esc(s.name) + " games on the schedule right now.</div>"; return; }
+    var day = dayKey(next[0].start), list = next.filter(function (g) { return dayKey(g.start) === day; }).slice(0, 12);
+    head.textContent = s.name + ", " + dayName(next[0].start).replace(/^(Today|Tomorrow)$/, function (m) { return m.toLowerCase(); });
+    strip.innerHTML = list.map(function (g) {
+      var started = g.start.getTime() <= now;
+      function team(t) {
+        return '<div class="home-team" style="--tc:' + t.col.bg + '"><span class="wgb-chip" style="--tc:' + t.col.bg + ";--tc-on:" + t.col.fg + '">' + esc(t.ab) + "</span><b>" + esc(t.name || t.ab) + "</b><span>" + esc(t.ln) + "</span></div>";
+      }
+      var foot = g.edge ?
+        '<div class="home-edge"><div class="row"><span>+EDGE win chance</span><span><b>' + Math.round((1 - g.edge.home) * 100) + "%</b> · <b>" + Math.round(g.edge.home * 100) + "%</b></span></div>" +
+        '<div class="wgb-split"><i style="width:' + ((1 - g.edge.home) * 100).toFixed(1) + "%;background:" + g.away.col.bar + '"></i><i style="flex:1;background:' + g.home.col.bar + '"></i></div>' +
+        '<div class="row"><span>+EDGE line <b>' + esc(g.edge.line) + "</b></span><span>Total <b>" + esc(g.total == null ? "–" : g.total) + "</b></span></div></div>" :
+        '<div class="home-edge"><div class="row"><span>Market line</span><span>Total <b>' + esc(g.total == null ? "–" : g.total) + "</b></span></div></div>";
+      return '<a class="home-game" href="' + esc(g.href) + '"><div class="home-game-top"><b>' + (started ? "Under way" : esc(clock(g.start))) + "</b><span>Matchup ›</span></div>" + team(g.away) + team(g.home) + foot + "</a>";
+    }).join("");
+    strip.scrollLeft = 0;
+  }
+
+  var current = null, cache = {};
+  function show(key) {
+    current = key;
+    var s = SPORTS[key];
+    Array.prototype.forEach.call(document.querySelectorAll(".home-sports a"), function (a) {
+      if (a.getAttribute("data-sport") === key) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+    all.href = s.page; head.textContent = s.name;
+    var m = document.querySelector('[data-tool="matchups"]'); if (m) m.href = s.page;
+    try { localStorage.setItem("edge-home-sport", key); } catch (e) {}
+    if (cache[key]) { draw(key, cache[key]); return; }
+    strip.innerHTML = '<div class="home-empty">Loading games…</div>';
+    s.load().then(function (games) { cache[key] = games; if (current === key) draw(key, games); })
+      .catch(function () { if (current === key) strip.innerHTML = '<div class="home-empty">Couldn\'t load the games just now. <a class="wgb-link" href="' + s.page + '">Open ' + esc(s.name) + " matchups</a>.</div>"; });
+  }
+  document.querySelector(".home-sports").addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-sport]"); if (!a) return;
+    var key = a.getAttribute("data-sport");
+    if (key === current) return;            // a second tap on the chosen sport opens its matchups
+    e.preventDefault(); show(key);
+  });
+  var start = "nfl";
+  try { var saved = localStorage.getItem("edge-home-sport"); if (SPORTS[saved]) start = saved; } catch (e) {}
+  show(start);
+})();
+</script>
 </body>
 </html>
