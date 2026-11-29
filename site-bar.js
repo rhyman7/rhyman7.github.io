@@ -305,6 +305,10 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", foot); else foot();
 
     function place() {
+      /* A page that loads this script with data-bar="off" gets no bar (the home page, Ryan's call
+         Nov 28, 2026). Everything else the script adds stays: site.css, the app tags, the glossary,
+         the footer links and Back to top. */
+      if (SELF && SELF.getAttribute("data-bar") === "off") return;
       document.body.insertBefore(nav, document.body.firstChild);
       document.documentElement.classList.add("wgb-shell-on");
       var cur = rowTwo && rowTwo.querySelector("a[aria-current]:not(.wgb-switch a)");
