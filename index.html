@@ -59,8 +59,12 @@
     .home-title { margin-bottom: 20px; }
     .home-title img { height: 80px; }
     .home-head .wgb-btn-primary { height: 44px; }
-    .home-sports { gap: 8px; margin-top: 24px; }
-    .home-sports .wgb-btn { flex: 1 1 0; width: auto; min-width: 0; padding: 0; height: 48px; font-size: 16px; }
+    /* On a phone the sports row slides: swipe it sideways. The buttons keep one size, the row runs to
+       both screen edges, and the next button peeks in from the right so it is clear there is more. */
+    .home-sports { justify-content: flex-start; gap: 8px; margin: 24px -16px 0; padding: 0 16px; overflow-x: auto;
+      scroll-snap-type: x proximity; scroll-padding: 0 16px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .home-sports::-webkit-scrollbar { display: none; }
+    .home-sports .wgb-btn { flex: none; width: 104px; height: 48px; font-size: 16px; scroll-snap-align: start; }
     .home-tasks { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
     .home-week { margin-top: 36px; }
     #week-tiles { gap: 16px; }
