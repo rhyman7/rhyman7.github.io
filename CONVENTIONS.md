@@ -299,6 +299,8 @@ describe everything else.
   Basketball or to the menu's other pages beyond its four cards and Start here, and in the
   installed app it has no Reload button.
 - **Step 4: the four sport buttons (Nov 28, 2026).** Under Start here the home page has one row
-  of four buttons (`nav.home-sports`), always side by side, a phone included: **NFL, CFB, NBA,
+  of four buttons (`nav.home-sports`): **NFL, CFB, NBA,
   CBB**, each opening that sport's matchups home (`/nfl/index.html`, `/cfb/index.html`,
-  `/nba/index.html`, `/cbb/index.html`). A new sport (baseball is planned) is added here.
+  `/nba/index.html`, `/cbb/index.html`). A new sport (baseball is planned) is added here. On a phone the row is a
+  slide menu (Ryan's call): the buttons keep one size (104px), the row swipes sideways edge to
+  edge and the next button peeks in from the right; it never wraps to a second line.
