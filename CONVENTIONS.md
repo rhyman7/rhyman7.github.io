@@ -304,3 +304,7 @@ describe everything else.
   `/nba/index.html`, `/cbb/index.html`). A new sport (baseball is planned) is added here. On a phone the row is a
   slide menu (Ryan's call): the buttons keep one size (104px), the row swipes sideways edge to
   edge and the next button peeks in from the right; it never wraps to a second line.
+- **Step 5: two cards removed (Nov 28, 2026).** Ryan's call: "See this week's games" and "See
+  what the model would bet" are gone from the home page. Two cards remain, "Check a bet before
+  you place it" and "See how it has done". The matchups pages are reached from the sport buttons;
+  the home page has no direct link to the value boards until Ryan says where it goes.
