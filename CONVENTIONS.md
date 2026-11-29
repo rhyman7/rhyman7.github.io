@@ -271,10 +271,10 @@ describe everything else.
   shared, so the small wordmark shows on every page that loads `site-bar.js`.
 - **`img/edge-wordmark.svg`** is the plus and the lettering cut from Ryan's logo file (no navy
   tile), on a transparent background. Use this file wherever the name is shown; don't redraw it,
-  retype it in a font or recolour it. The home page shows it 92px tall (52px on a phone), the bar
-  20px tall. On the home page the wordmark, the sentence under it and the Start here button are
-  **centred** (Ryan's call); the bar's wordmark stays at the left. It always carries `alt="+EDGE"`, and the bar's link is labelled "+EDGE home".
-- **Not changed yet** (each waits for Ryan's say): the home page's sentence and cards (still
-  football), browser tab titles ("· Weekly Gridiron Board"), the app name "Gridiron" and its RH
+  retype it in a font or recolour it. The home page shows it 144px tall (80px on a phone), the bar
+  20px tall. On the home page the wordmark and the Start here button are **centred**, with
+  no sentence between them, and the button a little smaller than the standard main button (40px
+  tall, 14px text; 44px tall on a phone) (Ryan's calls); the bar's wordmark stays at the left. It always carries `alt="+EDGE"`, and the bar's link is labelled "+EDGE home".
+- **Not changed yet** (each waits for Ryan's say): the home page's cards (still football), browser tab titles ("· Weekly Gridiron Board"), the app name "Gridiron" and its RH
   monogram icons, the manifest, and the move to the new domain.
 

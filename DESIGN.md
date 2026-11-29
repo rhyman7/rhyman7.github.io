@@ -15,7 +15,7 @@ or what to do next.
 1. **One frame.** Content starts on the same line as the site bar and is the same width on every
    page: `<main class="wgb-page">` (1280px wide, 22px sides; 16px on a phone). Long text and
    explainers sit in the reading width inside it (`wgb-read`, 760px). Nothing is centred, except the home page's
-   wordmark, sentence and button (Ryan's call, Nov 28, 2026).
+   wordmark and button (Ryan's call, Nov 28, 2026).
 2. **One title block,** first thing on every page (`wgb-title`):
    - a small section label saying where you are (`wgb-eyebrow`: "Matchups · NFL");
    - the page title (`wgb-h1`, 48px, 28px on a phone), in sentence case, never all capitals, and
