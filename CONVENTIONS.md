@@ -314,4 +314,8 @@ describe everything else.
   replaces the notes above about task cards and "This week" tiles. Until Ryan adds them back
   lower on the page, the home page has no link to Prop Ladder, Parlays, the Picks record, the
   Weekly Review or the value boards.
+- **The home page's small print is centred (Nov 28, 2026).** Ryan's call: the disclaimer and the
+  Status and What's live footer links are centred on the home page, at every width. The footer
+  comes from `site-bar.js`; the home page centres it with its own `#wgb-foot` rule, so other
+  pages' footers stay on the left.
 
