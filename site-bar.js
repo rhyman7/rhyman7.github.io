@@ -9,6 +9,21 @@
   if (document.getElementById("wgb-bar")) return;
   var SELF = document.currentScript;
 
+  /* ---- The +EDGE look (Nov 29, 2026). A page opts in with data-look="edge" on this script tag.
+     The page then gets the class "edge-look" on <html> (site.css turns its pieces navy and green)
+     and the one-site bar below swaps its graphite colours for the logo's navy (EDGE_LOOK). A page
+     without the attribute is unchanged. Rules: DESIGN.md, "The +EDGE look". */
+  var EDGE = !!(SELF && SELF.getAttribute("data-look") === "edge");
+  if (EDGE) document.documentElement.classList.add("edge-look");
+  var EDGE_LOOK = [["#0e0f11", "#080c19"], ["#131416", "#0a0f1e"], ["#353a42", "#28324f"], ["#24272c", "#1f2945"], ["#1b1d21", "#111830"],
+                   ["#9da2ab", "#9ba3b8"], ["#6b717c", "#9ba3b8"], ["#f2f1ee", "#f4f5f7"]];
+  function look(css) {
+    if (!EDGE) return css;
+    EDGE_LOOK.forEach(function (p) { css = css.split(p[0]).join(p[1]); });
+    return css + "#wgb-bar .wgb-row > a[aria-current]{border-bottom-color:#81f393}" +
+      "#wgb-bar .wgb-switch a[aria-current],#wgb-bar .wgb-dsw button[aria-pressed=true]{background:#81f393;color:#0a0f1e}";
+  }
+
   /* Glossary hints (glossary.js): terms in headings and column headers get a dotted underline and
      show their Start here definition on hover or tap. Set to false to switch it off everywhere. */
   var GLOSSARY = true;
@@ -26,7 +41,7 @@
      file changes so no one is served an old copy. */
   if (!document.getElementById("wgb-site-css") && !document.querySelector('link[href^="/site.css"]')) {
     var sc = document.createElement("link");
-    sc.id = "wgb-site-css"; sc.rel = "stylesheet"; sc.href = "/site.css?v=20261128";
+    sc.id = "wgb-site-css"; sc.rel = "stylesheet"; sc.href = "/site.css?v=20261129";
     document.head.appendChild(sc);
   }
 
@@ -45,7 +60,7 @@
       head.appendChild(e);
     }
     tag("link", { rel: "manifest", href: "/manifest.webmanifest" }, 'link[rel="manifest"]');
-    tag("meta", { name: "theme-color", content: "#0e0f11" }, 'meta[name="theme-color"]');
+    tag("meta", { name: "theme-color", content: EDGE ? "#080c19" : "#0e0f11" }, 'meta[name="theme-color"]');
     tag("meta", { name: "mobile-web-app-capable", content: "yes" }, 'meta[name="mobile-web-app-capable"]');
     tag("meta", { name: "apple-mobile-web-app-capable", content: "yes" }, 'meta[name="apple-mobile-web-app-capable"]');
     tag("meta", { name: "apple-mobile-web-app-status-bar-style", content: "black" }, 'meta[name="apple-mobile-web-app-status-bar-style"]');
@@ -191,7 +206,7 @@
       "#wgb-bar .wgb-row{padding:0 6px 0 16px}#wgb-bar.wgb-open .wgb-drawer{display:block}}" +
       "@media print{#wgb-bar{display:none !important}}";
     var style = document.createElement("style");
-    style.id = "wgb-bar-style"; style.textContent = css + (IN_APP ? APP_CSS : ""); document.head.appendChild(style);
+    style.id = "wgb-bar-style"; style.textContent = look(css + (IN_APP ? APP_CSS : "")); document.head.appendChild(style);
 
     var nav = document.createElement("nav");
     nav.id = "wgb-bar"; nav.className = "no-print wgb-shell"; nav.setAttribute("aria-label", "+EDGE");

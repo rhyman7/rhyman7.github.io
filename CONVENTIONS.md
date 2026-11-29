@@ -32,6 +32,9 @@ whenever a convention changes.
 
 ## Page
 
+- **The +EDGE look (Nov 29, 2026).** Pages are moving from graphite to the logo's navy and green one
+  at a time: a page opts in with `data-look="edge"` on its `site-bar.js` script tag (DESIGN.md, "The
+  +EDGE look"). Until a page moves, the next rule applies to it.
 - **Stay styled like the dashboards:** the same graphite palette (CSS custom properties on
   `:root`), Archivo from Google Fonts, and the dashboards' page names. If the dashboards'
   look or page names change, update this page in the same change.

@@ -1,11 +1,12 @@
-# Design guide: Weekly Gridiron Board
+# Design guide: +EDGE
 
 What a page on this site looks like. One guide for every repo that serves a page on
 rhyman7.github.io (this hub, rhyman7/nfl, rhyman7/cfb, rhyman7/fb-value-board, rhyman7/prop-ladder
 and the basketball repos). The styles are in `/site.css`, which `site-bar.js` adds to every page;
 `/design/` shows every piece. Agreed with Ryan on Nov 28, 2026 (review and plan: Project docs
 `claude/design-review-whole-site-2026-11-28.md`, `claude/plan-one-page-frame-2026-11-28.md`;
-mockups: Design canvas "One page frame mockup").
+mockups: Design canvas "One page frame mockup"). The +EDGE look (navy and green, the stat pieces) was
+added on Nov 29, 2026 from the mockup Ryan approved that day; see "The +EDGE look" below.
 
 The aim: a first-time visitor should never have to work out where they are, what a page is for,
 or what to do next.
@@ -62,7 +63,7 @@ CONVENTIONS.md.
 
 ## Colours
 
-The dashboards' graphite palette, as `--wgb-*` variables in `site.css`: background #131416, bar
+Until a page moves to the +EDGE look (below), it keeps the dashboards' graphite palette, as `--wgb-*` variables in `site.css`: background #131416, bar
 #0e0f11, panel #1b1d21, hairline #24272c, border #353a42, text #f2f1ee, lighter grey #9da2ab,
 green #5fd38d (good news only). Print views and PDFs stay black on white.
 
@@ -129,3 +130,63 @@ Record, Help). On a phone each section opens to one College / NFL switch and tha
 - Change `site.css`, bump the `?v=` on its address in `site-bar.js`, and check `/design/` at
   desktop and phone widths. A change here reaches every page that has adopted the classes.
 - If a rule changes, change this file in the same pull request.
+
+## The +EDGE look (Nov 29, 2026)
+
+The site is moving from graphite grey to the logo's own colours, page by page, with a small set of
+stat pieces taken from the hofapp.com screens Ryan pointed to (mockup approved Nov 29, 2026: Claude
+artifact "+EDGE look and feel"). The six rules above still hold.
+
+**How a page moves.** Add `data-look="edge"` to its bar script:
+`<script src="/site-bar.js" data-shell="2" data-look="edge"></script>`. The script puts the class
+`edge-look` on `<html>`; site.css then redefines the `--wgb-*` colours as navy and green and restyles
+the existing pieces, and the bar turns navy to match. A page without the attribute is unchanged, so
+pages move one pull request at a time, each with before and after screenshots at desktop and phone
+widths. The page's own stylesheet should take its colours from the `--wgb-*` variables, not literals.
+
+**Colours (from the logo).**
+
+| Role | Colour | Variable |
+|---|---|---|
+| Page | #0a0f1e | `--wgb-bg` |
+| Bar | #080c19 | `--wgb-bar` |
+| Card | #111830 | `--wgb-panel` |
+| Control, raised | #1a2340 | `--wgb-raised` |
+| Line, border | #28324f | `--wgb-border` |
+| Text | #f4f5f7 | `--wgb-text` |
+| Label | #9ba3b8 | `--wgb-dim` |
+| Green (the logo's plus): good news, selected, the one main button | #81f393 | `--wgb-good`, `--wgb-accent` |
+| Red: bad news | #ff6b6b | `--wgb-neg` |
+
+**Rank colours.** One scale for every ranked stat in every sport: 1st to 6th green, 7th to 12th light
+green, 13th to 20th grey, 21st to 26th amber, 27th and below red (`--wgb-r1` to `--wgb-r5`).
+`<span class="wgb-rank" data-rank="12">12th</span>` colours itself. For a pool that isn't 32 teams,
+or where a high rank is good for the reader (a defense seen from a player's card: "21st vs RBs" is a
+good matchup), set `--rc` yourself.
+
+**Type.** Archivo for text; Archivo Narrow (`--wgb-narrow`) for team names, scores and big numbers.
+Numbers use tabular figures. Sizes stay 13, 15, 18, 24, 32 and 48.
+
+**Shape.** Cards have 16px corners; text boxes 10px; switches, buttons and chips are pills; team
+blocks 12px. (Under the +EDGE look this replaces rule 6's single 6px radius.)
+
+**Stat pieces** (all in site.css; `/design/` shows each one):
+
+| Piece | Class | Use |
+|---|---|---|
+| Rank badge | `wgb-rank` | Next to every ranked number |
+| Jump chips | `wgb-jump` | Sticky row of section links at the top of a long page |
+| Section card | `wgb-panel`, `wgb-panel-h` | One block of a page, heading with a note on the right |
+| Offense vs defense | `wgb-ovd` | Value and rank each side, the stat in the middle, bars under; the better-ranked side lights up |
+| +EDGE price | `wgb-pair`, `wgb-price`, `wgb-prob`, `wgb-kv` | One side of one market: True prob with a bar, Fair odds, market price, EV per $1 |
+| Game card | `wgb-game` | Two team rows with market boxes, a +EDGE strip (win chance split, model line), a footer |
+| Player initials | `wgb-av` | A player, in team colour |
+| More headers | `wgb-more` | Extra sections closed until tapped, so a page shows the main things first |
+
+**What stays out.** No league or team logos and no player headshots (team colour blocks and initials
+instead). No sportsbook names, sportsbook ads or buttons that send people to bet. Market prices are
+labelled "Market". The site's words stay: True prob, Fair odds, EV per $1.
+
+**Order the pages move** (Nov 29, 2026 plan): home, NFL and college matchups and game pages, value
+boards, Compare / EPA / Weekly edges, Picks, Results, basketball, Learn. Each gets a desktop and phone
+mockup Ryan approves before its pull request.

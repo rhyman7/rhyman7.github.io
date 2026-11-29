@@ -90,3 +90,129 @@
   .wgb-tile, .wgb-card { background: none; border-color: #b8bfcc; }
   .wgb-controls, .wgb-how { display: none; }
 }
+
+/* ==== The +EDGE look (Nov 29, 2026; mockup approved by Ryan, Nov 29). =============================
+   A page opts in with <script src="/site-bar.js" data-shell="2" data-look="edge"></script>.
+   site-bar.js then puts the class "edge-look" on <html>: the tokens below turn the graphite pieces
+   above into the logo's navy and green, and the bar follows. A page without data-look is unchanged.
+   The new stat pieces (rank badge, offense vs defense rows, price cards, game cards, jump chips,
+   "more" headers) work in either look; /design/ shows them all. Rules: DESIGN.md, "The +EDGE look". */
+:root {
+  --wgb-raised: #24272c; --wgb-accent: #f2f1ee; --wgb-accent-ink: #131416; --wgb-warn: #f2b45a;
+  --wgb-radius-card: 6px; --wgb-radius-ctl: 6px;
+  /* rank scale, 1st to 32nd (or 1st to N): the same on every ranked stat in every sport */
+  --wgb-r1: #81f393; --wgb-r2: #c3ea8a; --wgb-r3: #9ba3b8; --wgb-r4: #f2b45a; --wgb-r5: #ff6b6b;
+  --wgb-narrow: "Archivo Narrow", "Arial Narrow", "Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+html.edge-look {
+  --wgb-bg: #0a0f1e; --wgb-bar: #080c19; --wgb-panel: #111830; --wgb-raised: #1a2340; --wgb-hair: #1f2945; --wgb-border: #28324f;
+  --wgb-text: #f4f5f7; --wgb-dim: #9ba3b8; --wgb-good: #81f393; --wgb-good-bg: #173a2a; --wgb-good-ink: #81f393;
+  --wgb-neg: #ff6b6b; --wgb-accent: #81f393; --wgb-accent-ink: #0a0f1e;
+  --wgb-radius-card: 16px; --wgb-radius-ctl: 10px;
+  background: var(--wgb-bg); color-scheme: dark;
+}
+html.edge-look body { background: var(--wgb-bg); }
+/* the existing pieces, restyled under the +EDGE look */
+html.edge-look .wgb-tile, html.edge-look .wgb-card { border-radius: var(--wgb-radius-card); border-color: var(--wgb-border); }
+html.edge-look .wgb-seg { border-radius: 999px; padding: 3px; gap: 2px; background: var(--wgb-bg); }
+html.edge-look .wgb-seg > button, html.edge-look .wgb-seg > a { height: 36px; border-radius: 999px; color: var(--wgb-dim); }
+html.edge-look .wgb-seg > [aria-pressed="true"], html.edge-look .wgb-seg > [aria-current] { background: var(--wgb-raised); color: var(--wgb-text); box-shadow: inset 0 0 0 1px var(--wgb-border); }
+html.edge-look .wgb-tabs > [aria-current], html.edge-look .wgb-tabs > [aria-selected="true"] { box-shadow: inset 0 -2px 0 var(--wgb-accent); }
+html.edge-look .wgb-btn, html.edge-look .wgb-input { border-radius: var(--wgb-radius-ctl); border-color: var(--wgb-border); }
+html.edge-look .wgb-btn { border-radius: 999px; background: var(--wgb-raised); }
+html.edge-look .wgb-btn-primary { background: var(--wgb-accent); border-color: var(--wgb-accent); color: var(--wgb-accent-ink); }
+html.edge-look .wgb-chip { border-radius: 12px; font-family: var(--wgb-narrow); font-weight: 700; }
+html.edge-look .wgb-pill { border-radius: 999px; }
+html.edge-look .wgb-page a.wgb-link, html.edge-look .wgb-how { text-decoration-color: var(--wgb-accent); text-underline-offset: 3px; }
+
+/* Rank badge: <span class="wgb-rank" data-rank="12">12th</span>; site.css colours it from the rank
+   (1 to 6 green, 7 to 12 light green, 13 to 20 grey, 21 to 26 amber, 27 and up red). For a pool that
+   isn't 32 teams, or a stat where a high rank is good for the reader (a defense seen from a player's
+   card), set the colour yourself: style="--rc:var(--wgb-r2)". */
+.wgb-rank { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+  font-variant-numeric: tabular-nums; background: var(--rc, var(--wgb-r3)); color: #0a0f1e; white-space: nowrap; }
+.wgb-rank[data-rank="1"], .wgb-rank[data-rank="2"], .wgb-rank[data-rank="3"], .wgb-rank[data-rank="4"], .wgb-rank[data-rank="5"], .wgb-rank[data-rank="6"] { --rc: var(--wgb-r1); }
+.wgb-rank[data-rank="7"], .wgb-rank[data-rank="8"], .wgb-rank[data-rank="9"], .wgb-rank[data-rank="10"], .wgb-rank[data-rank="11"], .wgb-rank[data-rank="12"] { --rc: var(--wgb-r2); }
+.wgb-rank[data-rank="21"], .wgb-rank[data-rank="22"], .wgb-rank[data-rank="23"], .wgb-rank[data-rank="24"], .wgb-rank[data-rank="25"], .wgb-rank[data-rank="26"] { --rc: var(--wgb-r4); }
+.wgb-rank[data-rank="27"], .wgb-rank[data-rank="28"], .wgb-rank[data-rank="29"], .wgb-rank[data-rank="30"], .wgb-rank[data-rank="31"], .wgb-rank[data-rank="32"] { --rc: var(--wgb-r5); }
+
+/* Jump chips: a sticky row of section links at the top of a long page (a game, a board). */
+.wgb-jump { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 10px 0;
+  background: color-mix(in srgb, var(--wgb-bg) 92%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--wgb-hair); }
+.wgb-jump::-webkit-scrollbar { display: none; }
+.wgb-jump > a, .wgb-jump > button { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--wgb-border);
+  background: var(--wgb-raised); color: var(--wgb-text); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.wgb-jump > [aria-current] { background: var(--wgb-accent); border-color: var(--wgb-accent); color: var(--wgb-accent-ink); }
+
+/* Section card with a heading and a small note on the right. */
+.wgb-panel { background: var(--wgb-panel); border: 1px solid var(--wgb-border); border-radius: var(--wgb-radius-card); padding: 18px; min-width: 0; }
+.wgb-panel-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 12px; font-size: 18px; font-weight: 700; color: var(--wgb-text); }
+.wgb-panel-h small { font-size: 13px; font-weight: 500; color: var(--wgb-dim); }
+
+/* Offense vs defense rows: value and rank each side, the stat in the middle, a bar under each side.
+   <div class="wgb-ovd"><div class="wgb-ovd-l">…</div><div class="wgb-ovd-lab">Rush yds / game</div><div class="wgb-ovd-r">…</div>
+   <div class="wgb-ovd-bars"><i style="--w:62%" class="wgb-on"></i><i style="--w:47%"></i></div></div>
+   The side with the better rank gets wgb-on: green on the offense side, red on the defense side. */
+.wgb-ovd { display: grid; grid-template-columns: 1fr auto 1fr; gap: 4px 8px; align-items: center; padding-top: 10px; font-variant-numeric: tabular-nums; }
+.wgb-ovd-l, .wgb-ovd-r { display: flex; gap: 6px; align-items: center; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.wgb-ovd-r { justify-content: flex-end; }
+.wgb-ovd-lab { font-size: 13px; font-weight: 600; text-align: center; line-height: 1.2; }
+.wgb-ovd-bars { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.wgb-ovd-bars i { display: block; height: 4px; border-radius: 3px; background: linear-gradient(to left, #4a5578 var(--w, 50%), var(--wgb-border) 0); }
+.wgb-ovd-bars i + i { background: linear-gradient(to right, #4a5578 var(--w, 50%), var(--wgb-border) 0); }
+.wgb-ovd-bars i.wgb-on { background: linear-gradient(to left, var(--wgb-good) var(--w, 50%), var(--wgb-border) 0); }
+.wgb-ovd-bars i + i.wgb-on { background: linear-gradient(to right, var(--wgb-neg) var(--w, 50%), var(--wgb-border) 0); }
+
+/* +EDGE price card: one side of one market. True prob (with a bar), Fair odds, the market price and
+   EV per $1. Two of them sit side by side in wgb-pair. */
+.wgb-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wgb-price { border: 1px solid var(--wgb-border); border-radius: 14px; padding: 10px 12px; display: grid; gap: 8px; background: var(--wgb-bg); min-width: 0; }
+.wgb-price-who { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--wgb-text); }
+.wgb-prob { height: 6px; border-radius: 99px; background: var(--wgb-border); overflow: hidden; }
+.wgb-prob > i { display: block; height: 100%; width: var(--p, 50%); background: var(--wgb-good); border-radius: 99px; }
+.wgb-kv { display: grid; grid-template-columns: 1fr auto; gap: 2px 6px; font-size: 12.5px; color: var(--wgb-dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wgb-kv b { color: var(--wgb-text); font-weight: 700; text-align: right; font-size: 14px; }
+.wgb-kv b.wgb-good { color: var(--wgb-good); } .wgb-kv b.wgb-bad { color: var(--wgb-neg); }
+
+/* Game card: two team rows (chip, name, record, then up to three market boxes), a +EDGE strip and a footer. */
+.wgb-game { background: var(--wgb-panel); border: 1px solid var(--wgb-border); border-radius: var(--wgb-radius-card); overflow: hidden; color: var(--wgb-text); text-decoration: none; display: block; }
+.wgb-game:hover { border-color: #3a4569; }
+.wgb-game-row { display: grid; grid-template-columns: 38px minmax(0, 1fr) repeat(3, 48px); gap: 6px 5px; align-items: center; padding: 10px 12px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--tc, transparent) 30%, transparent), transparent 55%); }
+.wgb-game-row + .wgb-game-row { border-top: 1px solid var(--wgb-border); }
+.wgb-game-row .wgb-chip { min-width: 38px; width: 38px; height: 38px; font-size: 13px; }
+.wgb-game-name { min-width: 0; }
+.wgb-game-name b { display: block; font-family: var(--wgb-narrow); font-size: 16px; font-weight: 700; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wgb-game-name span { font-size: 13px; color: var(--wgb-dim); }
+.wgb-mk { height: 46px; border: 1px solid var(--wgb-border); border-radius: 10px; background: rgba(10, 15, 30, .55); display: grid; place-content: center; text-align: center;
+  font-size: 12.5px; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.wgb-mk small { display: block; color: var(--wgb-dim); font-weight: 500; font-size: 12px; }
+.wgb-game-strip { display: grid; gap: 8px; padding: 12px; border-top: 1px solid var(--wgb-border); font-size: 13px; color: var(--wgb-dim); }
+.wgb-game-strip b { color: var(--wgb-text); }
+.wgb-split { display: flex; gap: 2px; height: 8px; border-radius: 99px; overflow: hidden; }
+.wgb-split > i { display: block; height: 100%; }
+.wgb-game-foot { display: flex; justify-content: space-between; gap: 10px; padding: 12px; border-top: 1px solid var(--wgb-border); font-size: 14px; }
+@media (min-width: 761px) {
+  .wgb-game-row { grid-template-columns: 44px minmax(0, 1fr) repeat(3, 64px); gap: 6px 10px; padding: 10px 14px; }
+  .wgb-game-row .wgb-chip { min-width: 44px; width: 44px; height: 44px; font-size: 15px; }
+  .wgb-game-name b { font-size: 18px; } .wgb-mk { font-size: 13.5px; }
+  .wgb-game-strip, .wgb-game-foot { padding: 12px 14px; }
+}
+
+/* Player row: initials in team colour (never a headshot), name, a matchup line coloured by tier. */
+.wgb-av { display: inline-grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 50%; font-weight: 800; font-size: 15px;
+  background: var(--tc, var(--wgb-raised)); color: var(--tc-on, var(--wgb-text)); }
+
+/* "More" headers: extra sections closed by default, opened with a tap.
+   <details class="wgb-more"><summary>Luck check <small>one line</small></summary><div>…</div></details> */
+.wgb-more { border-top: 1px solid var(--wgb-hair); }
+.wgb-more:first-of-type { border-top: 0; }
+.wgb-more > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 700; color: var(--wgb-text); }
+.wgb-more > summary::-webkit-details-marker { display: none; }
+.wgb-more > summary small { margin-left: auto; font-weight: 500; font-size: 13px; color: var(--wgb-dim); }
+.wgb-more > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px 0 6px; border-right: 2px solid var(--wgb-dim); border-bottom: 2px solid var(--wgb-dim); transform: rotate(45deg); }
+.wgb-more[open] > summary::after { transform: rotate(-135deg); }
+.wgb-more > summary:not(:has(small))::after { margin-left: auto; }
+.wgb-more > summary:focus-visible { outline: 2px solid var(--wgb-text); outline-offset: 2px; }
+.wgb-more > :not(summary) { padding-bottom: 14px; }
+@media print { .wgb-jump { display: none; } .wgb-more > :not(summary) { display: block; } }
