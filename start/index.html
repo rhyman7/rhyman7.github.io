@@ -55,10 +55,74 @@
   footer { color: var(--text-dim); font-size: 13px; border-top: 1px solid var(--border); padding-top: 14px; }
   [hidden] { display: none !important; }
   @media (max-width: 640px) { ul.pages li, .term { grid-template-columns: 1fr; } }
+  /* ---- The +EDGE look (Nov 30, 2026; Learn mockup approved by Ryan). Screen only: print never sees
+     any of it, and the page without edge-look is as before. The three steps, the "Where to go" cards
+     (built from the list above by its data-when) and the glossary topic chips are screen only; the
+     list and the jump links stay for print. */
+  .ls-screen { display: none; }
+  @media screen {
+    html.edge-look body { background: var(--wgb-bg); color: var(--wgb-text); }
+    html.edge-look { --panel: var(--wgb-panel); --panel-alt: var(--wgb-raised); --border: var(--wgb-border); --text: var(--wgb-text); --text-dim: var(--wgb-dim); }
+    html.edge-look main > * { max-width: 1240px; }
+    html.edge-look main { gap: 34px; }
+    html.edge-look .ls-screen { display: grid; }
+    html.edge-look .label { font-size: 20px; letter-spacing: 0; text-transform: none; color: var(--wgb-text); font-weight: 800; font-stretch: 90%; margin-bottom: 12px; }
+    html.edge-look h2 { font-size: 20px; font-weight: 800; }
+    html.edge-look .lk { display: flex; flex-wrap: wrap; gap: 6px; }
+    html.edge-look .lk a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 13px; border-radius: 999px; background: var(--wgb-raised); border: 1px solid var(--wgb-border); text-decoration: none; font-size: 13.5px; font-weight: 650; color: var(--wgb-text); }
+    html.edge-look .lk a::after { content: "\203A"; margin-left: 6px; color: var(--wgb-dim); }
+    html.edge-look .lk a:hover { border-color: var(--wgb-dim); }
+    .ls-steps { gap: 12px; }
+    .ls-steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+    .ls-steps li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; padding: 16px; background: var(--wgb-panel); border: 1px solid var(--wgb-border); border-radius: var(--wgb-radius-card); align-items: start; }
+    .ls-steps .n { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--wgb-accent); color: var(--wgb-accent-ink); font-weight: 800; }
+    .ls-steps b { font-size: 16px; }
+    .ls-steps p { color: var(--wgb-dim); font-size: 14px; margin: 4px 0 10px; }
+    html.edge-look ul.pages { display: none; }
+    .ls-where { gap: 18px; }
+    .ls-where h3 { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--wgb-dim); }
+    .ls-where .cards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+    .ls-where .card { display: grid; gap: 6px; align-content: start; padding: 14px 16px; background: var(--wgb-panel); border: 1px solid var(--wgb-border); border-radius: var(--wgb-radius-card); }
+    .ls-where .card b { font-size: 15.5px; }
+    .ls-where .card p { color: var(--wgb-dim); font-size: 13.5px; margin-bottom: 4px; }
+    html.edge-look .tools { padding: 18px 18px 6px; background: var(--wgb-panel); border: 1px solid var(--wgb-border); border-radius: var(--wgb-radius-card) var(--wgb-radius-card) 0 0; border-bottom: 0; gap: 12px; }
+    html.edge-look .tools .label { margin-bottom: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    html.edge-look .tools .label small { font-size: 13px; font-weight: 500; color: var(--wgb-dim); }
+    html.edge-look .find input { height: 46px; border-radius: var(--wgb-radius-ctl); background: var(--wgb-bg); font-size: 16px; }
+    html.edge-look .find span { display: none; }
+    html.edge-look .jump { display: none; }
+    .ls-chips { display: flex !important; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+    html:not(.edge-look) .ls-chips { display: none !important; }
+    .ls-chips::-webkit-scrollbar { display: none; }
+    .ls-chips button { flex: none; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--wgb-border); background: var(--wgb-raised); color: var(--wgb-text); font: inherit; font-size: 13.5px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .ls-chips button[aria-pressed="true"] { background: var(--wgb-accent); border-color: var(--wgb-accent); color: var(--wgb-accent-ink); }
+    .ls-chips button small { font-size: 12px; opacity: .75; margin-left: 4px; }
+    html.edge-look main { row-gap: 34px; }
+    html.edge-look .tools + .group, html.edge-look .group { padding: 4px 18px 18px; background: var(--wgb-panel); border: 1px solid var(--wgb-border); border-top: 0; border-bottom: 0; margin-top: -34px; }
+    html.edge-look .group.ls-last { border-bottom: 1px solid var(--wgb-border); border-radius: 0 0 var(--wgb-radius-card) var(--wgb-radius-card); }
+    html.edge-look .group.ls-off { display: none; }
+    html.edge-look .group h2 { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--wgb-dim); margin-top: 8px; }
+    html.edge-look .gsub { font-size: 13px; margin-bottom: 6px; }
+    html.edge-look .group dl { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); background: none; border: 0; overflow: visible; }
+    html.edge-look .term { display: block; padding: 12px 14px; border: 1px solid var(--wgb-border); border-radius: 12px; background: var(--wgb-bg); }
+    html.edge-look .term:first-child { border-top: 1px solid var(--wgb-border); }
+    html.edge-look .term:target { border-color: var(--wgb-accent); background: var(--wgb-bg); }
+    html.edge-look dt { font-size: 14.5px; }
+    html.edge-look dd { margin-top: 4px; font-size: 13.5px; color: var(--wgb-dim); line-height: 1.45; }
+    html.edge-look .none { padding: 0 18px 18px; margin-top: -34px; background: var(--wgb-panel); border: 1px solid var(--wgb-border); border-top: 0; border-radius: 0 0 var(--wgb-radius-card) var(--wgb-radius-card); }
+    html.edge-look footer { border-top-color: var(--wgb-border); }
+  }
+  /* print stays as before the look: graphite page, no topic count */
+  @media print {
+    html.edge-look { background: none; color-scheme: normal; }
+    html.edge-look body { background: var(--bg); }
+    #gl small { display: none; }
+  }
 </style>
 </head>
 <body>
-<script src="/site-bar.js" data-shell="2"></script>
+<!-- data-look="edge": the +EDGE look (DESIGN.md; Learn mockup approved by Ryan Nov 30, 2026) -->
+<script src="/site-bar.js" data-shell="2" data-look="edge"></script>
 <main class="wgb-page">
   <header class="wgb-title">
     <div>
@@ -68,14 +132,26 @@
     </div>
   </header>
 
+  <!-- +EDGE look, screen only: three steps for someone new (print keeps the page as before) -->
+  <section class="ls-screen ls-steps" aria-labelledby="ls-new">
+    <h2 id="ls-new">New here? Three steps</h2>
+    <ol>
+      <li><span class="n">1</span><div><b>Pick a game</b><p>Every game this week, with each team&#x27;s stats, injuries and the line.</p><span class="lk"><a href="/cfb/index.html">College matchups</a><a href="/nfl/index.html">NFL matchups</a></span></div></li>
+      <li><span class="n">2</span><div><b>Learn to read it</b><p>One real game, section by section, so every number on the page makes sense.</p><span class="lk"><a href="/nfl/how-to-read.html">How to read matchups</a></span></div></li>
+      <li><span class="n">3</span><div><b>See what the model thinks</b><p>The model&#x27;s numbers against the market, and the bets it would make.</p><span class="lk"><a href="/fb-value-board/docs/cfb/">College value board</a><a href="/fb-value-board/docs/">NFL value board</a></span></div></li>
+    </ol>
+  </section>
+
   <section aria-labelledby="where">
     <p class="label" id="where">Where to go</p>
-    <ul class="pages"><li><span class="want">See this week&#x27;s games and stats</span><span class="go"><a href="/cfb/index.html">College matchups</a> · <a href="/nfl/index.html">NFL matchups</a></span><span class="what">Every game, with each team&#x27;s stats, injuries and line.</span></li><li><span class="want">Learn to read a matchup page</span><span class="go"><a href="/nfl/how-to-read.html">How to read matchups</a></span><span class="what">One real game, section by section.</span></li><li><span class="want">Understand the EPA and rating numbers</span><span class="go"><a href="/nfl/epa-explained.html">EPA explained</a> · <a href="/nfl/ratings.html">Ratings explained</a></span><span class="what">What EPA, SRS and SoS mean and how to use them.</span></li><li><span class="want">See what the model would bet</span><span class="go"><a href="/fb-value-board/docs/cfb/">College value board</a> · <a href="/fb-value-board/docs/">NFL value board</a></span><span class="what">The model&#x27;s numbers against the market, and the Bet sheet.</span></li><li><span class="want">Read the boards properly</span><span class="go"><a href="/fb-value-board/docs/manual/">The manual</a></span><span class="what">The long guide to every section of the value boards.</span></li><li><span class="want">Build or check a parlay</span><span class="go"><a href="/fb-value-board/docs/parlays.html">Parlays</a></span><span class="what">Leg finder, boost finder and builder.</span></li><li><span class="want">Price a prop at any number</span><span class="go"><a href="/prop-ladder/">Prop Ladder</a></span><span class="what">True probability for every rung against DraftKings, FanDuel and Kalshi.</span></li><li><span class="want">See how last week went</span><span class="go"><a href="/fb-value-board/review/">Weekly Review</a></span><span class="what">Every finished game looked back on.</span></li><li><span class="want">See the record of picks</span><span class="go"><a href="/fb-value-board/docs/recommended/">Recommended</a></span><span class="what">Picks under fixed rules and how each rule has done.</span></li></ul>
+    <div class="ls-screen ls-where" id="ls-where"></div>
+    <ul class="pages"><li data-when="Before kickoff"><span class="want">See this week&#x27;s games and stats</span><span class="go"><a href="/cfb/index.html">College matchups</a> · <a href="/nfl/index.html">NFL matchups</a></span><span class="what">Every game, with each team&#x27;s stats, injuries and line.</span></li><li data-when="Before kickoff"><span class="want">Learn to read a matchup page</span><span class="go"><a href="/nfl/how-to-read.html">How to read matchups</a></span><span class="what">One real game, section by section.</span></li><li data-when="Before kickoff"><span class="want">Understand the EPA and rating numbers</span><span class="go"><a href="/nfl/epa-explained.html">EPA explained</a> · <a href="/nfl/ratings.html">Ratings explained</a></span><span class="what">What EPA, SRS and SoS mean and how to use them.</span></li><li data-when="Betting"><span class="want">See what the model would bet</span><span class="go"><a href="/fb-value-board/docs/cfb/">College value board</a> · <a href="/fb-value-board/docs/">NFL value board</a></span><span class="what">The model&#x27;s numbers against the market, and the Bet sheet.</span></li><li data-when="Betting"><span class="want">Read the boards properly</span><span class="go"><a href="/fb-value-board/docs/manual/">The manual</a></span><span class="what">The long guide to every section of the value boards.</span></li><li data-when="Betting"><span class="want">Build or check a parlay</span><span class="go"><a href="/fb-value-board/docs/parlays.html">Parlays</a></span><span class="what">Leg finder, boost finder and builder.</span></li><li data-when="Betting"><span class="want">Price a prop at any number</span><span class="go"><a href="/prop-ladder/">Prop Ladder</a></span><span class="what">True probability for every rung against DraftKings, FanDuel and Kalshi.</span></li><li data-when="After the games"><span class="want">See how last week went</span><span class="go"><a href="/fb-value-board/review/">Weekly Review</a></span><span class="what">Every finished game looked back on.</span></li><li data-when="After the games"><span class="want">See the record of picks</span><span class="go"><a href="/fb-value-board/docs/recommended/">Recommended</a></span><span class="what">Picks under fixed rules and how each rule has done.</span></li></ul>
   </section>
 
   <section class="tools" aria-labelledby="gl">
     <p class="label" id="gl">Glossary</p>
     <div class="find"><input type="search" id="q" placeholder="Find a term: Typical, rung, CLV…" aria-label="Find a term" autocomplete="off"><span id="hits"></span></div>
+    <div class="ls-screen ls-chips" id="ls-chips" role="group" aria-label="Glossary topics"></div>
     <nav class="jump" aria-label="Glossary sections"><a href="#betting-basics">Betting basics</a><a href="#on-the-value-boards">On the value boards</a><a href="#players-and-props">Players and props</a><a href="#stats-on-the-matchup-pages">Stats on the matchup pages</a><a href="#records-and-how-results-are-judged">Records and how results are judged</a></nav>
   </section>
 
@@ -97,6 +173,57 @@ function filter() {
   document.getElementById("hits").textContent = s ? n + (n === 1 ? " term" : " terms") : "";
 }
 q.addEventListener("input", filter);
+
+// The +EDGE look, screen only: the "Where to go" cards (from the list's data-when) and glossary topic
+// chips. Print keeps the list and the whole glossary.
+(function () {
+  if (!document.documentElement.classList.contains("edge-look")) return;
+  const where = document.getElementById("ls-where"), byWhen = new Map();
+  for (const li of document.querySelectorAll("ul.pages li")) {
+    const w = li.dataset.when || "";
+    if (!byWhen.has(w)) byWhen.set(w, []);
+    byWhen.get(w).push(li);
+  }
+  for (const [w, lis] of byWhen) {
+    const g = document.createElement("div");
+    if (w) { const h = document.createElement("h3"); h.textContent = w; g.append(h); }
+    const cards = document.createElement("div"); cards.className = "cards";
+    for (const li of lis) {
+      const c = document.createElement("div"); c.className = "card";
+      const b = document.createElement("b"); b.textContent = li.querySelector(".want").textContent;
+      const p = document.createElement("p"); p.textContent = li.querySelector(".what").textContent;
+      const lk = document.createElement("span"); lk.className = "lk";
+      for (const a of li.querySelectorAll(".go a")) lk.append(a.cloneNode(true));
+      c.append(b, p, lk); cards.append(c);
+    }
+    g.append(cards); where.append(g);
+  }
+  // topic chips: one topic at a time (the first by default), All, and typing a search shows all topics
+  groups[groups.length - 1].classList.add("ls-last");
+  const chips = document.getElementById("ls-chips"), label = document.getElementById("gl");
+  const count = document.createElement("small"); label.append(" ", count);
+  let topic = groups[0].id;
+  const hit = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (hit && hit.closest(".group")) topic = hit.closest(".group").id;
+  const mk = (id, name, n) => { const b = document.createElement("button"); b.type = "button"; b.dataset.g = id; b.textContent = name; const sm = document.createElement("small"); sm.textContent = n; b.append(sm); chips.append(b); };
+  mk("", "All", terms.length);
+  for (const g of groups) mk(g.id, g.querySelector("h2").textContent, g.querySelectorAll(".term").length);
+  function show() {
+    for (const b of chips.children) b.setAttribute("aria-pressed", String(b.dataset.g === topic));
+    let n = 0, last = null;
+    for (const g of groups) {
+      const off = !!topic && g.id !== topic;
+      g.classList.toggle("ls-off", off); g.classList.remove("ls-last");
+      if (!off && !g.hidden) { n += g.querySelectorAll(".term:not([hidden])").length; last = g; }
+    }
+    if (last) last.classList.add("ls-last");
+    count.textContent = n + " of " + terms.length + " terms";
+  }
+  chips.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; topic = b.dataset.g; show(); });
+  q.addEventListener("input", () => { if (q.value.trim()) topic = ""; show(); });
+  addEventListener("hashchange", () => { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && t.closest(".group") && topic && t.closest(".group").id !== topic) { topic = t.closest(".group").id; show(); t.scrollIntoView(); } });
+  show();
+})();
 </script>
 </body>
 </html>
