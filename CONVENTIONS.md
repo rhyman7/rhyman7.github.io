@@ -241,6 +241,11 @@ the control, not the button.
   `currentWeek`, `generated`, `built`, `lines_as_of`, `fetched`, `checked`, `updatedAt`) or a job's
   schedule changes in any of the repos, update the row here in the same change. A new job that
   writes a file the pages depend on gets a row.
+- **In the +EDGE look (Nov 30, 2026; mockup approved by Ryan).** The page loads the bar with
+  `data-look="edge"`. On screen only: the summary gets a ring and a bar of the counts, every row
+  that isn't fine is repeated in a "Needs a look" card at the top, and the groups sit two to a row
+  on a wide screen. Those pieces carry the class `st-x`, which is hidden in print, so print is the
+  page as before (checked pixel for pixel against `main`).
 
 ## Testing a change
 
