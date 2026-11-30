@@ -58,7 +58,7 @@ CONVENTIONS.md.
 - **Keep the site's own terms** (True prob, Fair odds, EV per $1, Rung, Anchor, Typical, Floor).
   Ryan's call, Nov 28, 2026. `/start/` defines them and `glossary.js` marks them.
 - Sentence case for titles, headings, menu items and buttons ("Weekly edges", "Team ratings").
-- Browser tab titles: "Page · Weekly Gridiron Board".
+- Browser tab titles: "Page · +EDGE".
 - A page's one sentence is written for someone who has never seen the site.
 
 ## Colours

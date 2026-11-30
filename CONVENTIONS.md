@@ -1,4 +1,4 @@
-# Conventions: Weekly Gridiron Board
+# Conventions: +EDGE
 
 Read this before changing anything in this repo, and update it in the same pull request
 whenever a convention changes.
@@ -39,7 +39,7 @@ whenever a convention changes.
   `:root`), Archivo from Google Fonts, and the dashboards' page names. If the dashboards'
   look or page names change, update this page in the same change.
 - **Site bar (`site-bar.js`).** One script that writes the strip across the top of every football
-  page: Weekly Gridiron Board (home) | CFB Matchups | NFL Matchups | College Value Board | NFL Value
+  page: +EDGE (home) | CFB Matchups | NFL Matchups | College Value Board | NFL Value
   Board | Parlays | Weekly Review | Recommended (added Nov 20, 2026), with Basketball as a side link on the right. Every page in this
   repo's hub, rhyman7/nfl, rhyman7/cfb and rhyman7/fb-value-board loads it as the first thing in
   `<body>` (`<script src="/site-bar.js"></script>`), so a change here reaches every page at once.
@@ -64,7 +64,7 @@ whenever a convention changes.
   removed on Nov 29, 2026 (Ryan's call; NFL `compare.html` and college `dashboard.html` are gone).
   Basketball's Compare is a separate page and stays.
 - **Installable app (Nov 26, 2026).** The whole site installs to a phone's home screen as one app,
-  "Gridiron". `manifest.webmanifest` (scope `/`, opens the hub, no browser chrome) and the icons
+  "+EDGE". `manifest.webmanifest` (scope `/`, opens the hub, no browser chrome) and the icons
   `favicon-192.png`, `icon-512.png` and `icon-maskable-512.png` live in the repo root. The two 512px
   icons are rendered from `img/rh-monogram.svg`, an outline traced from the 192px art (Nov 26, 2026), so
   they are sharp at full size; redraw them from that file, not by enlarging a PNG. `site-bar.js`
@@ -138,14 +138,14 @@ replaces the older notes above about league logos, league cards and their link l
 
 ## The sweep (step 7, Nov 28, 2026)
 
-- **Browser tab titles: "Page · Weekly Gridiron Board"** on every football page in every repo,
+- **Browser tab titles: "Page · +EDGE"** on every football page in every repo,
   sentence case, with the league before the site name where a page differs by league
-  ("EPA · NFL · Weekly Gridiron Board"). Basketball pages end "· Nightly Hardwood Slate", the
+  ("EPA · NFL · +EDGE"). Basketball pages end "· Nightly Hardwood Slate", the
   name in the basketball home page's heading (its tab used to say "Nightly Hardwood Board").
 - **The status page is on the frame**: `main.wgb-page`, the title block (label "Site"), rows
   kept to 1040px, no text under 13px, nothing in the faint grey (`--mute` is now only the grey
   dot of a row that has not been checked). Its tab title keeps the count first
-  ("No problems · Site status · Weekly Gridiron Board").
+  ("No problems · Site status · +EDGE").
 - **Start here's "Where to go"** uses the menu's names in sentence case ("College matchups",
   "How to read matchups", "NFL value board"); its small labels and footer are 13px in the
   lighter grey.
@@ -300,7 +300,7 @@ the site over to it one step at a time. Until a step says otherwise, the older n
 describe everything else.
 
 - **Step 1 (this change): the name on the home page.** The home page's title and the name at the
-  left of the site bar are the +EDGE wordmark, not the words "Weekly Gridiron Board". The bar is
+  left of the site bar are the +EDGE wordmark, not the old name typed out. The bar is
   shared, so the small wordmark shows on every page that loads `site-bar.js`.
 - **`img/edge-wordmark.svg`** is the plus and the lettering cut from Ryan's logo file (no navy
   tile), on a transparent background. Use this file wherever the name is shown; don't redraw it,
@@ -308,8 +308,8 @@ describe everything else.
   20px tall. On the home page the wordmark and the Start here button are **centred**, with
   no sentence between them, and the button a little smaller than the standard main button (40px
   tall, 14px text; 44px tall on a phone) (Ryan's calls); the bar's wordmark stays at the left. It always carries `alt="+EDGE"`, and the bar's link is labelled "+EDGE home".
-- **Not changed yet** (each waits for Ryan's say): the home page's cards (still football), browser tab titles ("· Weekly Gridiron Board"), the app name "Gridiron", the manifest's
-  name, and the move to the new domain.
+- **Name everywhere (Nov 30, 2026):** browser tab titles, the installed app's name and the manifest's name and short name are now +EDGE; the old name is gone from every repo.
+- **Not changed yet** (waits for Ryan's say): the move to the new domain.
 - **Step 2: the icons (Nov 28, 2026).** Browser tabs show **+E** (the plus and the first E on the
   logo's navy tile): `favicon.ico` (16, 32, 48px) and `favicon-192.png`, drawn from
   `img/edge-icon.svg`. The phone home screen shows the **full +EDGE tile** (Ryan's call):

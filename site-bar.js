@@ -1,4 +1,4 @@
-/* Weekly Gridiron Board site bar: one strip across the top of every page
+/* +EDGE site bar: one strip across the top of every page
    (the hub, both matchup dashboards, both value boards, Parlays, the Weekly Review, Recommended, the
    manual, Prop Ladder and the basketball pages).
    Each page loads it with <script src="/site-bar.js"></script> as the first thing in <body>.
@@ -64,7 +64,7 @@
     tag("meta", { name: "mobile-web-app-capable", content: "yes" }, 'meta[name="mobile-web-app-capable"]');
     tag("meta", { name: "apple-mobile-web-app-capable", content: "yes" }, 'meta[name="apple-mobile-web-app-capable"]');
     tag("meta", { name: "apple-mobile-web-app-status-bar-style", content: "black" }, 'meta[name="apple-mobile-web-app-status-bar-style"]');
-    tag("meta", { name: "apple-mobile-web-app-title", content: "Gridiron" }, 'meta[name="apple-mobile-web-app-title"]');
+    tag("meta", { name: "apple-mobile-web-app-title", content: "+EDGE" }, 'meta[name="apple-mobile-web-app-title"]');
   })();
   var IN_APP = false;
   try { IN_APP = navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches); } catch (e) {}

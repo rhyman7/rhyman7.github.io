@@ -1,4 +1,4 @@
-# Weekly Gridiron Board
+# +EDGE
 
 The landing page for Ryan's two football matchup dashboards, live at
 **https://rhyman7.github.io/**.

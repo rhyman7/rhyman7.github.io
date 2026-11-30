@@ -1,4 +1,4 @@
-/* Weekly Gridiron Board glossary hints. Loaded by site-bar.js on every football page.
+/* +EDGE glossary hints. Loaded by site-bar.js on every football page.
    Where one of the site's own terms (Typical, CLV, Rung, EPA / play, SRS ...) appears in a heading,
    a column header or a label, it gets a dotted underline; hovering, focusing or tapping it shows the
    term's definition from the Start here page (/start/), with a link to the full glossary.
