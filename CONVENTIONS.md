@@ -352,3 +352,13 @@ describe everything else.
     (`/fb-value-board/review/`). These bring back the links Step 6 removed.
   - Team colours on navy follow DESIGN.md: a near-black primary uses its secondary colour in bars.
 
+- **Step 8: basketball home in the +EDGE look (Nov 30, 2026).** Ryan approved the basketball
+  mockup ("Basketball, in the +EDGE look" artifact; copy at `redesign/basketball/mockup.html` in
+  the project files). `basketball/index.html` loads the bar script with `data-look="edge"`. On
+  screen in that look, above the four task cards, tiles (`#bb-tiles`) show tonight's NBA and
+  college game counts (with how many have a market line), the next tip, and the King of the Court
+  favourite when `/bb-value-board/docs/nba/kotc.json` is for tonight. Below the cards, "What the
+  board is watching" (`#bb-watch`) lists the three NBA games where the board's line (`margin`) is
+  furthest from the market (`mkt_spread`), each linking to its matchup page, labelled as a
+  question, not a bet. "Tonight" is the first feed date with a game less than 4 hours past tip.
+  Both are hidden in print and when their files can't be read. This replaces "No tiles" above.
