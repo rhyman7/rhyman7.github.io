@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://rhyman7.github.io/basketball/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Archivo+Narrow:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/site.css?v=20261129">
 <style>
   /* Basketball's home page, in the same shape as the football home page (one-page-frame step 6,
@@ -34,7 +34,35 @@
   .home-task .wgb-btn { height: 44px; font-weight: 600; }
   .home-note { margin: 32px 0 0; }
   .home-note a { color: #f2f1ee; }
+  /* +EDGE look (Nov 30, 2026): tonight's tiles and the "where the model and market differ" card, drawn
+     from the files the basketball pages already publish. Without edge-look the page is as before. */
+  .bb-tiles, .bb-watch { display: none; }
+  html.edge-look body { background: var(--wgb-bg); color: var(--wgb-text); }
+  html.edge-look .home-lede { color: var(--wgb-dim); }
+  html.edge-look .home-tasks { margin-top: 20px; }
+  html.edge-look .home-task { background: var(--wgb-panel); border-color: var(--wgb-border); border-radius: 16px; padding: 18px; display: grid; align-content: start; }
+  html.edge-look .home-task h2 { font-size: 18px; }
+  html.edge-look .home-task p { font-size: 14px; color: var(--wgb-dim); }
+  html.edge-look .home-task .wgb-btn { border-radius: 999px; background: var(--wgb-raised); border-color: var(--wgb-border); color: var(--wgb-text); }
+  html.edge-look .home-note a { color: var(--wgb-text); }
+  html.edge-look .bb-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; margin-top: 28px; }
+  .bb-tile { background: var(--wgb-panel); border: 1px solid var(--wgb-border); border-radius: 14px; padding: 12px 14px; min-width: 0; color: var(--wgb-text); text-decoration: none; }
+  a.bb-tile:hover { border-color: #3a4569; }
+  .bb-tile span { display: block; font-size: 13px; color: var(--wgb-dim); }
+  .bb-tile b { display: block; font: 700 28px/1.1 var(--wgb-narrow, "Archivo Narrow", Arial, sans-serif); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bb-tile small { display: block; font-size: 13px; color: var(--wgb-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html.edge-look .bb-watch { display: grid; gap: 10px; margin-top: 16px; padding: 18px; background: var(--wgb-panel); border: 1px solid var(--wgb-border); border-radius: 16px; }
+  .bb-watch h2 { margin: 0; font-size: 20px; font-weight: 800; }
+  .bb-watch p { margin: 0; font-size: 14px; color: var(--wgb-dim); }
+  .bb-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; color: var(--wgb-text); text-decoration: none; padding: 6px 0; border-top: 1px solid var(--wgb-border); }
+  .bb-row:hover b { text-decoration: underline; }
+  .bb-row small { display: block; font-size: 13px; color: var(--wgb-dim); }
+  .bb-row .n { font: 700 18px var(--wgb-narrow, "Archivo Narrow", Arial, sans-serif); white-space: nowrap; }
+  .bb-chip { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; font: 700 12px "Archivo Narrow", Arial, sans-serif; background: var(--tc); color: var(--tc-on); overflow: hidden; }
+  @media print { .bb-tiles, .bb-watch { display: none !important; } }
   @media (max-width: 760px) {
+    html.edge-look .bb-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
+    .bb-tile b { font-size: 23px; }
     .home-head { padding: 8px 0 0; }
     .home-title { font-size: 40px; }
     .home-lede { font-size: 17px; }
@@ -43,12 +71,15 @@
 </style>
 </head>
 <body>
-<script src="/site-bar.js" data-shell="2"></script>
+<!-- data-look="edge": the +EDGE look (DESIGN.md; basketball mockup approved by Ryan Nov 30, 2026) -->
+<script src="/site-bar.js" data-shell="2" data-look="edge"></script>
 <main class="wgb-page">
   <div class="home-head">
     <h1 class="home-title">Nightly Hardwood Slate</h1>
     <p class="home-lede">Every college and NBA game tonight: spreads, totals, rest and adjusted ratings, a full offense-against-defense breakdown of each matchup, and what a prediction model makes of the line.</p>
   </div>
+
+  <div class="bb-tiles" id="bb-tiles" aria-live="polite"></div>
 
   <div class="home-tasks">
     <section class="home-task">
@@ -73,7 +104,64 @@
     </section>
   </div>
 
+  <section class="bb-watch" id="bb-watch" aria-labelledby="bb-watch-h" hidden></section>
+
   <p class="wgb-small home-note">For research and entertainment. Past results do not predict future results, and nothing here is betting advice. Lines and injuries: ESPN when available. Stats: <a href="https://github.com/sportsdataverse" rel="noopener">sportsdataverse hoopR</a>. <a href="/">Weekly Gridiron Board (football)</a></p>
 </main>
+<script>
+/* +EDGE look (Nov 30, 2026): tonight at a glance and the three games where the model and the market
+   differ most, read from the files the basketball pages already publish (the value board's feeds
+   and King of the Court). Nothing is worked out here beyond counting, sorting and rounding. Lines
+   are home margins: positive means the home team is favoured. Screen only; without edge-look it does nothing. */
+(function () {
+  "use strict";
+  if (!document.documentElement.classList.contains("edge-look")) return;
+  var tiles = document.getElementById("bb-tiles"), watch = document.getElementById("bb-watch");
+  var COL = { ATL: ["#C8102E", "#FDB927"], BKN: ["#000000", "#FFFFFF"], BOS: ["#008348", "#FFFFFF"], CHA: ["#008CA8", "#1D1060"], CHI: ["#CE1141", "#000000"],
+    CLE: ["#860038", "#BC945C"], DAL: ["#0064B1", "#BBC4CA"], DEN: ["#0E2240", "#FEC524"], DET: ["#C8102E", "#1D42BA"], GS: ["#1D428A", "#FFC72C"], HOU: ["#CE1141", "#000000"],
+    IND: ["#002D62", "#FDBB30"], LAC: ["#12173F", "#C8102E"], LAL: ["#552583", "#FDB927"], MEM: ["#5D76A9", "#12173F"], MIA: ["#98002E", "#000000"], MIL: ["#00471B", "#EEE1C6"],
+    MIN: ["#0C2340", "#78BE20"], NO: ["#0C2340", "#C8102E"], NY: ["#006BB6", "#F58426"], OKC: ["#007AC1", "#EF3B24"], ORL: ["#0150B5", "#9CA0A3"], PHI: ["#1D428A", "#E01234"],
+    PHX: ["#29127A", "#E56020"], POR: ["#E03A3E", "#000000"], SAC: ["#5A2D81", "#6A7A82"], SA: ["#000000", "#C4CED4"], TOR: ["#D91244", "#000000"], UTAH: ["#4E008E", "#79A3DC"],
+    WSH: ["#E31837", "#002B5C"] };
+  function lum(hex) { var n = parseInt(hex.slice(1), 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function chip(ab) {
+    var p = COL[ab] || ["#28324f", "#f4f5f7"], bg = p[0], fg = p[1];
+    if (ratio(bg, fg) < 3) fg = ratio(bg, "#ffffff") >= ratio(bg, "#0a0f1e") ? "#ffffff" : "#0a0f1e";
+    return '<span class="bb-chip" style="--tc:' + bg + ";--tc-on:" + fg + '">' + esc(ab) + "</span>";
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function getJSON(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
+  function ln(m, g) { return Math.abs(m) < 0.05 ? "Pick" : (m > 0 ? g.home : g.away) + " −" + Math.abs(m).toFixed(1).replace(/\.0$/, ""); }
+  // the first day in the feed that still has a game to come (a game counts for 4 hours after tip)
+  function tonight(d) {
+    var now = Date.now(), gs = (d.games || []).filter(function (g) { return Date.parse(g.tip) > now - 4 * 36e5; });
+    if (!gs.length) return { day: null, games: [] };
+    var day = gs.map(function (g) { return g.date; }).sort()[0];
+    return { day: day, games: (d.games || []).filter(function (g) { return g.date === day; }) };
+  }
+  function tile(label, big, small, href) { return '<' + (href ? 'a href="' + href + '"' : "div") + ' class="bb-tile"><span>' + label + "</span><b>" + big + "</b><small>" + small + "</small></" + (href ? "a" : "div") + ">"; }
+  Promise.all([getJSON("/bb-value-board/docs/feed/nba.json").catch(function () { return null; }), getJSON("/bb-value-board/docs/feed/cbb.json").catch(function () { return null; }),
+    getJSON("/bb-value-board/docs/nba/kotc.json").catch(function () { return null; })]).then(function (r) {
+    var n = r[0] ? tonight(r[0]) : null, c = r[1] ? tonight(r[1]) : null, k = r[2], html = "";
+    var when = function (t) { return t.day ? new Date(t.day + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : ""; };
+    if (n) html += tile("NBA, " + when(n), n.games.length + (n.games.length === 1 ? " game" : " games"), n.games.filter(function (g) { return g.mkt_spread != null; }).length + " with a market line", "/nba/index.html");
+    if (c) html += tile("College, " + when(c), c.games.length + (c.games.length === 1 ? " game" : " games"), c.games.filter(function (g) { return g.mkt_spread != null; }).length + " with a market line", "/cbb/index.html");
+    var all = [].concat(n ? n.games : [], c ? c.games : []).filter(function (g) { return Date.parse(g.tip) > Date.now(); }).sort(function (a, b) { return Date.parse(a.tip) - Date.parse(b.tip); });
+    if (all.length) { var f = all[0]; html += tile("Next tip", new Date(f.tip).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }), esc(f.away + " at " + f.home)); }
+    var kp = k && k.players && k.players[0];
+    if (kp && n && k.date === n.day) html += tile("King of the Court favorite", Math.round(kp.chance * 100) + "%", esc(kp.name) + ", " + kp.proj.toFixed(1) + " projected", "/bb-value-board/docs/nba/#kotc");
+    tiles.innerHTML = html;
+    var gap = (n ? n.games : []).filter(function (g) { return g.mkt_spread != null && g.margin != null; })
+      .sort(function (a, b) { return Math.abs(b.margin - b.mkt_spread) - Math.abs(a.margin - a.mkt_spread); }).slice(0, 3);
+    if (gap.length) {
+      watch.innerHTML = '<h2 id="bb-watch-h">Where the model and the market differ most, NBA</h2><p>The model has not beaten the closing line yet, so these are questions, not bets.</p>' +
+        gap.map(function (g) { var d = g.margin - g.mkt_spread;
+          return '<a class="bb-row" href="/nba/matchup.html?game=' + encodeURIComponent(g.id) + '">' + chip(d > 0 ? g.home : g.away) + "<span><b>" + esc(g.away + " at " + g.home) + "</b><small>Market " + esc(ln(g.mkt_spread, g)) + " · model " + esc(ln(g.margin, g)) + '</small></span><span class="n">' + Math.abs(d).toFixed(1) + " pts</span></a>"; }).join("");
+      watch.hidden = false;
+    }
+  });
+})();
+</script>
 </body>
 </html>
