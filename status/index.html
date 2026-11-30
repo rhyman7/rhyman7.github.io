@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Site status · Weekly Gridiron Board</title>
+<title>Site status · +EDGE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
@@ -277,7 +277,7 @@ function draw(groups) {
   const head = bad ? `${bad} problem${bad > 1 ? "s" : ""}` : warn ? "No problems" : "All current";
   document.getElementById("summary").firstElementChild.outerHTML =
     `<strong style="color:var(--${bad ? "bad" : warn ? "warn" : "ok"})">${head}</strong><span>${n("ok")} fine${warn ? `, ${warn} to watch` : ""}${bad ? `, ${bad} wrong` : ""} · checked ${stamp(new Date())}</span>`;
-  document.title = `${bad ? "⚠ " + head : head} · Site status · Weekly Gridiron Board`;
+  document.title = `${bad ? "⚠ " + head : head} · Site status · +EDGE`;
   const edge = document.documentElement.classList.contains("edge-look");
   if (edge) {
     // screen only (.st-x): a ring and a bar of the counts, and anything not fine again at the top

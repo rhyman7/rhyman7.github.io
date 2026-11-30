@@ -1,4 +1,4 @@
-/* Weekly Gridiron Board: the shared page styles (step 1 of the one-page-frame plan, Nov 28, 2026).
+/* +EDGE: the shared page styles (step 1 of the one-page-frame plan, Nov 28, 2026).
    site-bar.js adds this file to every page that loads the bar. Every rule is under a wgb- class,
    so a page changes only when its markup starts using these classes. The rules are written down
    in DESIGN.md; /design/ shows every piece. Change a value here and every page that uses it follows. */
