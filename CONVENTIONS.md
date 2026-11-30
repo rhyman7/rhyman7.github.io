@@ -93,6 +93,16 @@ whenever a convention changes.
 - Keep the footer credit for weather data (Open-Meteo).
 - **Favicon:** the +E mark from the +EDGE logo as `favicon.ico` and `favicon-192.png` (browser tabs), and the full +EDGE tile as `apple-touch-icon.png` (the phone home-screen icon), all at the repo root. Ryan's call, Nov 28, 2026; they replaced the RH monogram. The drawings they are rendered from are in rhyman7.github.io `img/` (`edge-icon.svg`, `edge-app-icon*.svg`); redraw from those, never by enlarging a PNG. These are (the same three files in rhyman7/nfl, rhyman7/cfb, rhyman7.github.io and rhyman7/fb-value-board). Every page links all three in `<head>`, right after the viewport meta; a new page gets the same three lines.
 
+## Design tokens for the phone app (Nov 30, 2026)
+
+- `design/tokens.json` is the site's `--wgb-*` values (graphite and +EDGE looks), written from
+  `site.css` by `scripts/tokens.py`. Never edit it by hand. The Smoke test runs
+  `python scripts/tokens.py --check` and fails when the file no longer matches `site.css`: a pull
+  request that changes a `--wgb-*` value runs the script and commits the file with it.
+- rhyman7/gridiron-app (the native app) reads it from https://rhyman7.github.io/design/tokens.json,
+  so its address and its `looks` / names are an interface: rename or move them only together with
+  the app's `scripts/sync-theme.mjs` (DESIGN.md, "The phone app").
+
 ## The home pages and Start here on the frame (Nov 28, 2026)
 
 Step 6 of the one-page-frame plan (Project doc `claude/plan-one-page-frame-2026-11-28.md`;

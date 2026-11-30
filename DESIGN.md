@@ -130,6 +130,18 @@ Record, Help). On a phone each section opens to one College / NFL switch and tha
 - Change `site.css`, bump the `?v=` on its address in `site-bar.js`, and check `/design/` at
   desktop and phone widths. A change here reaches every page that has adopted the classes.
 - If a rule changes, change this file in the same pull request.
+- After changing a `--wgb-*` value in `site.css`, run `python scripts/tokens.py` and commit
+  `design/tokens.json` in the same pull request (the Smoke test fails until you do).
+
+## The phone app (Nov 30, 2026)
+
+Ryan is building +EDGE as a native app (rhyman7/gridiron-app, Expo), every screen native. The app
+can't load `site.css`, so it takes the site's values from `design/tokens.json`
+(https://rhyman7.github.io/design/tokens.json), which `scripts/tokens.py` writes from `site.css`, and
+its team colours from the NFL dashboard's `teamcolors.js`. Its `npm run sync-theme` turns both into
+the app's theme; no colour is typed into an app screen. So `site.css` stays the one source: change a
+value there and the app follows at its next sync. Every rule in this file applies to the app's
+screens too; the app's own additions (layout on a phone, Expo details) are in its CONVENTIONS.md.
 
 ## The +EDGE look (Nov 29, 2026)
 

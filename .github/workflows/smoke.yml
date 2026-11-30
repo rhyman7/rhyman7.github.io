@@ -2,7 +2,8 @@ name: Smoke test
 
 # Loads this repo's main pages in headless Chromium (scripts/smoke.py, pages listed in
 # smoke.json) and fails on a script error, a missing script or stylesheet, an empty table or
-# "undefined"/"NaN" showing on a page. Runs on every pull request, and again on main when a
+# "undefined"/"NaN" showing on a page. It also fails if design/tokens.json (the phone app's
+# copy of site.css's values, scripts/tokens.py) no longer matches site.css. Runs on every pull request, and again on main when a
 # merge changes page code. Data-only commits (the daily tasks and the build Actions) don't
 # start it; those are watched by https://rhyman7.github.io/status/.
 on:
@@ -14,6 +15,8 @@ on:
       - "*.js"
       - "*.css"
       - "smoke.json"
+      - "design/**"
+      - "scripts/tokens.py"
       - "scripts/smoke.py"
       - ".github/workflows/smoke.yml"
       - "status/**"
@@ -36,6 +39,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Design tokens match site.css
+        run: python scripts/tokens.py --check
       - name: Install Chromium
         run: |
           pip install playwright
