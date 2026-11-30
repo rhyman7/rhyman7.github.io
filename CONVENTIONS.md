@@ -117,6 +117,13 @@ replaces the older notes above about league logos, league cards and their link l
   four task cards. No tiles.
 - **Start here (`start/index.html`)** is `main.wgb-page` with the title block (label "Learn");
   its lists stay 1000px wide inside the frame, left aligned.
+  Since Nov 30, 2026 it is in the +EDGE look (`data-look="edge"`; Learn mockup approved by Ryan).
+  On screen it adds "New here? Three steps" (three numbered cards with links), turns "Where to go"
+  into cards grouped by each list row's `data-when` (Before kickoff, Betting, After the games; a new
+  row needs one), and shows the glossary one topic at a time with chips (the first topic by default;
+  All; typing a search, or a link to a term such as `/start/#typical`, picks the right topic). The
+  list, the jump links and every term stay in the page, and print is unchanged: all of the new
+  styles are inside `@media screen`, and an `@media print` block puts the graphite page back.
 
 
 ## The sweep (step 7, Nov 28, 2026)
