@@ -277,6 +277,11 @@ then Tonight, Team Ratings, Compare, How to Read and Value Board for that league
 `site-bar.js`, beside `SECTIONS`, with its own remembered league (`wgb-hoops`). The phone menu lists
 Basketball as a group with both leagues. The basketball dashboards hide their own menus under it.
 
+**Matchup grades (Nov 30, 2026)** sits between How to Read and Value Board, NBA only
+(`/bb-value-board/docs/nba/matchups.html`). A `HOOPS` page given as `{ league: address }` without one
+league is left out of that league's row and phone-menu group. Where one page's address sits inside
+another's folder (the matchup grades page inside the NBA board's), the exact match is marked current.
+
 
 ## The +EDGE name and wordmark (Nov 28, 2026)
 

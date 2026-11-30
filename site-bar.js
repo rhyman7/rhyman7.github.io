@@ -122,6 +122,7 @@
   var HOOPS = { id: "hoops", name: "Basketball", keys: ["cbb", "nba"],
     leagues: { cbb: ["College", "/cbb/"], nba: ["NBA", "/nba/"] },
     pages: [["Tonight", "index.html"], ["Team Ratings", "ratings.html"], ["Compare", "compare.html"], ["How to Read", "how-to-read.html"],
+            ["Matchup grades", { nba: "/bb-value-board/docs/nba/matchups.html" }],
             ["Value Board", { cbb: "/bb-value-board/docs/cbb/", nba: "/bb-value-board/docs/nba/" }]] };
 
   function shell() {
@@ -150,13 +151,14 @@
 
     function href(s, page, lg) {
       var h = typeof page[1] === "string" ? page[1] : page[1][s.leagues ? lg : (lg === "cfb" || lg === "nfl" ? lg : fb)];
+      if (h == null) return null;                                        // a page one league doesn't have (NBA-only Matchup grades)
       return s.leagues && h.charAt(0) !== "/" ? s.leagues[lg][1] + h : h;
     }
     function isCurrent(s, page) {
       if ((s.leagues || byLeague(page)) && !league) return false;
       var h = typeof page[1] === "string" ? page[1] : page[1][league];
       if (h == null) return false;
-      if (s === HOOPS) { if (h.charAt(0) === "/") return path.indexOf(h) === 0; var f = path.slice(s.leagues[league][1].length) || "index.html"; return starts(s.leagues[league][1]) && (f === h || (h === "index.html" && f === "matchup.html")); }
+      if (s === HOOPS) { if (h.charAt(0) === "/") return path.indexOf(h) === 0 && !HOOPS.pages.some(function (q) { var k = typeof q[1] === "string" ? null : q[1][league]; return k && k !== h && path === k; }); var f = path.slice(s.leagues[league][1].length) || "index.html"; return starts(s.leagues[league][1]) && (f === h || (h === "index.html" && f === "matchup.html")); }
       if (!s.leagues && h.indexOf("#") > 0) { var cut = h.indexOf("#"), base = h.slice(0, cut); return (path === base || path === base + "index.html") && (location.hash || "").indexOf(h.slice(cut)) === 0; }
       if (h.charAt(0) === "#") { var now = location.hash || "#games"; return now === h || (h === "#games" && !/^#(bestbets|leans|players|props|history|ratings|model|matchups|manual)/.test(now)); }
       if (s.leagues) { var file = path.slice(s.leagues[league][1].length) || "index.html"; return file === h; }
@@ -244,7 +246,7 @@
         (here.keys || ["cfb", "nfl"]).forEach(function (lg) { sw.appendChild(a(here.leagues[lg][0], here === HOOPS ? (starts("/bb-value-board/docs/") ? "/bb-value-board/docs/" + lg + "/" : here.leagues[lg][1]) : here.leagues[lg][1] + (here.id === "boards" ? (location.hash && !/^#\d/.test(location.hash) && /^#[a-z]+$/.test(location.hash) ? location.hash : "") : ""), "", lg === league)); });
         rowTwo.appendChild(sw);
       }
-      here.pages.forEach(function (p) { var x = a(p[0], href(here, p, shown), "", false); x._page = p; subLinks.push(x); rowTwo.appendChild(x); });
+      here.pages.forEach(function (p) { if (href(here, p, shown) == null) return; var x = a(p[0], href(here, p, shown), "", false); x._page = p; subLinks.push(x); rowTwo.appendChild(x); });
       two.appendChild(rowTwo); nav.appendChild(two);
     }
 
@@ -271,7 +273,7 @@
           });
           dsw.appendChild(b);
         }
-        s.pages.forEach(function (p) { var x = a(p[0], href(s, p, lg), "", false); x._page = p; x._sec = s; x._lg = s.leagues || byLeague(p) ? lg : null; subLinks.push(x); box.appendChild(x); });
+        s.pages.forEach(function (p) { if (href(s, p, lg) == null) return; var x = a(p[0], href(s, p, lg), "", false); x._page = p; x._sec = s; x._lg = s.leagues || byLeague(p) ? lg : null; subLinks.push(x); box.appendChild(x); });
         d.appendChild(box);
       });
       drawer.appendChild(d);
