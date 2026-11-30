@@ -47,10 +47,45 @@
   .note { color: var(--text-dim); font-size: 13px; margin: 8px 2px 0; }
   a { color: inherit; }
   @media (max-width: 620px) { .row { grid-template-columns: 18px 1fr; } .val { grid-column: 2; } }
+  /* The +EDGE look (Nov 30, 2026; mockup approved by Ryan): screen only. The summary gets a ring and a
+     bar, anything not fine is repeated in "Needs a look" at the top, and the groups sit two to a row
+     on a wide screen. Print is the page as before (.st-x pieces are screen only). */
+  .st-x { display: none; }
+  @media screen {
+    html.edge-look { --bg: var(--wgb-bg); --panel: var(--wgb-panel); --panel-alt: var(--wgb-raised); --border: var(--wgb-border); --text: var(--wgb-text);
+      --text-dim: var(--wgb-dim); --ok: #81f393; --warn: #f2b45a; --bad: #ff6b6b; --radius: 16px; }
+    html.edge-look main > * { max-width: 1240px; }
+    html.edge-look .st-x { display: block; }
+    html.edge-look .summary { display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; padding: 18px; }
+    html.edge-look .summary .st-ring { grid-row: span 2; width: 64px; height: 64px; display: block; }
+    html.edge-look .summary strong { font-size: 24px; font-weight: 800; align-self: end; }
+    html.edge-look .summary > span { color: var(--text-dim); font-size: 13.5px; align-self: start; }
+    html.edge-look .summary .st-bar { grid-column: 1 / -1; display: flex; gap: 2px; height: 10px; border-radius: 99px; overflow: hidden; }
+    html.edge-look .summary .st-bar i { display: block; }
+    html.edge-look .summary button { grid-column: 1 / -1; margin: 0; justify-self: start; border-radius: 999px; background: var(--wgb-raised); min-height: 40px; font-weight: 650; }
+    html.edge-look .st-groups { display: grid; gap: 0 16px; align-items: start; }
+    html.edge-look h2 { margin: 22px 0 8px; }
+    html.edge-look .st-look h2 { font-size: 20px; letter-spacing: 0; text-transform: none; color: var(--text); font-weight: 800; }
+    html.edge-look .st-look .card { border-color: rgba(242,180,90,.45); }
+    html.edge-look .card { border-radius: 16px; }
+    html.edge-look .row { padding: 11px 16px; }
+    html.edge-look .warn { background: rgba(242,180,90,.06); } html.edge-look .bad { background: rgba(255,107,107,.07); }
+    html.edge-look .st-look .warn, html.edge-look .st-look .bad { background: none; }
+    html.edge-look .row .dot { width: 10px; height: 10px; }
+    @media (min-width: 760px) {
+      html.edge-look .summary { grid-template-columns: auto auto 1fr auto; align-items: center; }
+      html.edge-look .summary .st-ring { grid-row: span 2; }
+      html.edge-look .summary .st-bar { grid-column: 3; grid-row: 1 / span 2; }
+      html.edge-look .summary button { grid-column: 4; grid-row: 1 / span 2; }
+      html.edge-look .summary strong { grid-column: 2; } html.edge-look .summary > span { grid-column: 2; }
+      html.edge-look .st-groups { grid-template-columns: 1fr 1fr; }
+    }
+  }
+  @media print { html.edge-look { background: none; color-scheme: normal; } html.edge-look body { background: var(--bg); } }
 </style>
 </head>
 <body>
-<script src="/site-bar.js" data-shell="2"></script>
+<script src="/site-bar.js" data-shell="2" data-look="edge"></script>
 <main class="wgb-page">
   <div class="wgb-title"><div>
   <div class="wgb-eyebrow">Site</div>
@@ -243,6 +278,20 @@ function draw(groups) {
   document.getElementById("summary").firstElementChild.outerHTML =
     `<strong style="color:var(--${bad ? "bad" : warn ? "warn" : "ok"})">${head}</strong><span>${n("ok")} fine${warn ? `, ${warn} to watch` : ""}${bad ? `, ${bad} wrong` : ""} · checked ${stamp(new Date())}</span>`;
   document.title = `${bad ? "⚠ " + head : head} · Site status · Weekly Gridiron Board`;
+  const edge = document.documentElement.classList.contains("edge-look");
+  if (edge) {
+    // screen only (.st-x): a ring and a bar of the counts, and anything not fine again at the top
+    const ok = n("ok"), tot = all.length || 1, C = 2 * Math.PI * 26; let off = 0;
+    const ring = `<svg class="st-x st-ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--panel-alt)" stroke-width="8"/>` +
+      [["ok", ok], ["warn", warn], ["bad", bad]].map(([k, v]) => { if (!v) return ""; const L = C * v / tot, d = Math.max(L - 2, 1), out = `<circle cx="32" cy="32" r="26" fill="none" stroke="var(--${k})" stroke-width="8" stroke-dasharray="${d} ${C - d}" stroke-dashoffset="${-off}" transform="rotate(-90 32 32)"/>`; off += L; return out; }).join("") + `</svg>`;
+    const bar = `<div class="st-x st-bar" aria-hidden="true">` + [["ok", ok], ["warn", warn], ["bad", bad]].filter(([, v]) => v).map(([k, v]) => `<i style="flex:${v};background:var(--${k})"></i>`).join("") + `</div>`;
+    const s = document.getElementById("summary"); s.insertAdjacentHTML("afterbegin", ring); s.querySelector("button").insertAdjacentHTML("beforebegin", bar);
+  }
+  const rowHtml = (r, grp) => `<div class="row ${r.state}"><span class="dot" title="${r.state}"></span><div class="what">${esc(r.what)}${grp ? ` <span class="st-x" style="display:inline;color:var(--text-dim);font-weight:500;font-size:13px">· ${esc(grp)}</span>` : ""}<small>${esc(r.hint || "")}</small></div>` +
+    `<div class="val">${esc(r.val)}${r.detail ? `<small>${esc(r.detail)}</small>` : ""}</div></div>`;
+  const look = groups.flatMap(([name, rows]) => rows.filter((r) => r.state !== "ok").map((r) => rowHtml(r, name)));
+  const lookHtml = edge && look.length ? `<div class="st-x st-look"><h2>Needs a look</h2><div class="card">${look.join("")}</div></div>` : "";
+  if (edge) { document.getElementById("groups").innerHTML = lookHtml + `<div class="st-groups">` + groups.map(([name, rows]) => `<div><h2>${esc(name)}</h2><div class="card">` + rows.map((r) => rowHtml(r)).join("") + `</div></div>`).join("") + `</div>`; return; }
   document.getElementById("groups").innerHTML = groups.map(([name, rows]) => `<h2>${esc(name)}</h2><div class="card">` + rows.map((r) =>
     `<div class="row ${r.state}"><span class="dot" title="${r.state}"></span><div class="what">${esc(r.what)}<small>${esc(r.hint || "")}</small></div>` +
     `<div class="val">${esc(r.val)}${r.detail ? `<small>${esc(r.detail)}</small>` : ""}</div></div>`).join("") + `</div>`).join("");
