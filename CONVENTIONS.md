@@ -247,6 +247,13 @@ the control, not the button.
   often its job runs, and week numbers that must agree (the board feed's `week` against the
   dashboard's, the EPA file's against the stats, the quarterback list's against the stats). The
   Claude scheduled tasks can't be read from a web page, so each shows through the file it writes.
+- **NFL strength ratings and referees (Dec 3, 2026, fix C6).** Two rows read `sources` in the NFL
+  dashboard's `data.json` (written by its build): *Strength ratings* is green when SoS/SRS came
+  from PFR's standings page and amber when the build computed them from scores (`sources.ratings`
+  = `computed`); *Referees* is red when a game this week has kicked off with no referee, amber
+  when any finished game still has none, green otherwise. Before the first build with `sources`,
+  the ratings row says "Not recorded yet". The college dashboard has neither (it computes SRS
+  itself and shows no referees).
 - **Keep it in step:** if a data file, a field it reads (`generatedAt`, `week`, `throughWeek`,
   `currentWeek`, `generated`, `built`, `lines_as_of`, `fetched`, `checked`, `updatedAt`) or a job's
   schedule changes in any of the repos, update the row here in the same change. A new job that
