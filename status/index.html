@@ -191,6 +191,21 @@ function build(d) {
                same ? `Week ${d.nflEpa.week}, matches the stats` : `Week ${d.nflEpa.week} through ${d.nflEpa.throughWeek}, but the stats are Week ${nflWeek} through ${d.nfl.throughWeek}`,
                qbs ? `${d.nflEpa.teamCount} teams, every team's passers listed` : "the passer list is missing, so the quarterback line shows the season leader"));
   } else g.push(missing("EPA page data", "data/epa.json", d.nflEpa));
+  if (ok(d.nfl)) {
+    // sources: written by the build since fix C6 (Dec 2026): where SoS/SRS and the referees came from
+    const s = d.nfl.sources;
+    if (!s) g.push(row("warn", "Strength ratings (SoS, SRS)", "PFR's standings page, or computed from scores", "Not recorded yet", "the next daily update records it"));
+    else g.push(row(s.ratings === "pfr" ? "ok" : "warn", "Strength ratings (SoS, SRS)", "PFR's standings page, or computed from scores when it can't be fetched",
+                    s.ratings === "pfr" ? `From PFR, through Week ${s.ratingsThroughWeek}` : `Computed from scores, through Week ${s.ratingsThroughWeek}`,
+                    s.ratings === "pfr" ? "" : "PFR couldn't be fetched on the last update; computed ratings match PFR's within about 0.3"));
+    const r = s && s.referees;
+    if (r) {
+      const missFin = r.finishedGames - r.finishedWithReferee, missStarted = r.weekStarted - r.weekStartedAssigned;
+      g.push(row(missStarted > 0 ? "bad" : missFin > 0 ? "warn" : "ok", "Referees", "nflverse, or ESPN through the Fetch officials Action",
+                 `Week ${nflWeek}: ${r.weekAssigned} of ${r.weekGames} games assigned`,
+                 `${r.finishedWithReferee} of ${r.finishedGames} finished games have one (${r.fromEspn} from ESPN)` + (missStarted > 0 ? ` · ${missStarted} started this week with none` : "")));
+    }
+  }
   g.push(ok(d.nflInj) ? timed("Injury tags", "the Fetch injuries Action, every 3 hours; the page falls back after 2 days", when(d.nflInj.generatedAt), 12, 48,
                               `${d.nflInj.teamCount} teams`) : missing("Injury tags", "data/injuries.json", d.nflInj));
   g.push(feedRow("NFL", d.feedNfl, d.feedNflPrev, nflWeek));
