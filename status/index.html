@@ -47,6 +47,15 @@
   .note { color: var(--text-dim); font-size: 13px; margin: 8px 2px 0; }
   a { color: inherit; }
   @media (max-width: 620px) { .row { grid-template-columns: 18px 1fr; } .val { grid-column: 2; } }
+  /* Player props game tables (fix C3, Dec 4, 2026): closed unless a game in them is red */
+  details.games { min-width: 0; max-width: 100%; overflow: hidden; margin-top: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px; }
+  details.games summary { cursor: pointer; font-weight: 650; min-height: 32px; display: flex; align-items: center; }
+  details.games .scroll { overflow-x: auto; max-width: 100%; margin-top: 6px; }
+  .st-groups > div { min-width: 0; }
+  details.games table { border-collapse: collapse; width: 100%; }
+  details.games th, details.games td { padding: 6px 10px; border-top: 1px solid var(--border); text-align: left; font-size: 13.5px; white-space: nowrap; }
+  details.games th { color: var(--text-dim); font-weight: 600; font-size: 13px; border-top: 0; }
+  details.games .c-ok { color: var(--ok); } details.games .c-warn { color: var(--warn); font-weight: 600; } details.games .c-bad { color: var(--bad); font-weight: 600; } details.games .c-dim { color: var(--text-dim); }
   /* The +EDGE look (Nov 30, 2026; mockup approved by Ryan): screen only. The summary gets a ring and a
      bar, anything not fine is repeated in "Needs a look" at the top, and the groups sit two to a row
      on a wide screen. Print is the page as before (.st-x pieces are screen only). */
@@ -169,6 +178,7 @@ async function load() {
     recNfl: get("/fb-value-board/docs/recommended/nfl.js", "js"), recCfb: get("/fb-value-board/docs/recommended/cfb.js", "js"),
     revNfl: get("/fb-value-board/review/data/nfl/index.json"), revCfb: get("/fb-value-board/review/data/cfb/index.json"),
     ladder: get("/prop-ladder/results.json"),
+    cov: get("/fb-value-board/docs/props/coverage.json"), nbaCov: get("/bb-value-board/docs/nba/props_coverage.json"),
   };
   const out = {};
   await Promise.all(Object.keys(p).map(async (k) => { out[k] = await p[k]; }));
@@ -260,7 +270,108 @@ function build(d) {
   }
   g.push(ok(d.ladder) ? timed("Prop Ladder results", "the Prop Ladder refresh Action", when(d.ladder.updatedAt), 60, 120, `${d.ladder.pending} pending`) : missing("Prop Ladder results", "prop-ladder/results.json", d.ladder));
   groups.push(["Weekly Review and Prop Ladder", g]);
+  groups.push(propsGroup(d));
   return groups;
+}
+
+// ---- Player props (fix C3, Dec 4, 2026). The rules repeat judge() in fb-value-board
+// scripts/props_coverage.py and bb-value-board scripts/props_coverage.py: change them together.
+let propsDaily = null;          // the latest "Player props (all)" run, filled in by actions()
+const M = 60e3;
+function lastDaily(now, hm, grace) {               // the latest daily run whose grace period is over
+  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), hm[0], hm[1]));
+  while (d.getTime() + grace * H > now.getTime()) d.setUTCDate(d.getUTCDate() - 1);
+  return d;
+}
+function judgeProp(lg, g, rules, now) {
+  const r = rules[lg], ko = when(g.kickoff), pr = when(g.pricing), cl = when(g.close);
+  const slot = lastDaily(now, r.daily_utc, rules.grace_hours);
+  const due = !!ko && (ko <= now || ko - slot <= r.pricing_hours * H);
+  if (lg === "cfb" && !g.posted && due) return { pricing: "none_posted", close: "none_posted" };
+  const pricing = pr ? "ok" : due ? "missing" : "pending";
+  let close;
+  if (!ko || ko > now) close = cl ? "ok" : "pending";
+  else if (lg === "nfl") close = !cl ? "missed" : (ko - cl > r.close_minutes * M ? "early" : "ok");
+  else close = cl ? "ok" : "no_close";
+  return { pricing, close };
+}
+const et = (d, o) => d ? new Intl.DateTimeFormat("en-US", Object.assign({ timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "2-digit" }, o || {})).format(d) : "";
+const gap = (a, b) => { const m = Math.round(Math.abs(a - b) / M); return m < 60 ? `${m} min` : m < 48 * 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${Math.round(m / 1440)} days`; };
+function propsGroup(d) {
+  const g = [], now = new Date(), ok = (x) => x && !x.err, tables = [];
+  const cov = d.cov, names = { nfl: "NFL", cfb: "College" };
+  if (!ok(cov)) g.push(missing("Prop coverage, NFL and college", "fb-value-board docs/props/coverage.json, written after every props run and board build", cov));
+  else for (const lg of ["nfl", "cfb"]) {
+    const b = cov[lg] || {}, rules = cov.rules, games = b.games || [], nm = names[lg];
+    const st = games.map((x) => [x, judgeProp(lg, x, rules, now)]);
+    const wk = b.board_week, inWeek = st.filter(([x]) => x.week === wk);
+    const dueP = inWeek.filter(([, s]) => s.pricing !== "pending" && s.pricing !== "none_posted");
+    const priced = dueP.filter(([, s]) => s.pricing === "ok").length;
+    const started = inWeek.filter(([x, s]) => when(x.kickoff) <= now && s.close !== "none_posted");
+    const closed = started.filter(([, s]) => s.close === "ok" || s.close === "early").length;
+    const missP = dueP.filter(([, s]) => s.pricing === "missing"), missed = st.filter(([, s]) => s.close === "missed");
+    const early = st.filter(([, s]) => s.close === "early"), noClose = st.filter(([, s]) => s.close === "no_close");
+    const none = inWeek.filter(([, s]) => s.pricing === "none_posted").length;
+    const state = missP.length || missed.length ? "bad" : (early.length || noClose.length) ? "warn" : "ok";
+    const lst = (a) => a.slice(0, 4).map(([x]) => x.label).join(", ") + (a.length > 4 ? ` and ${a.length - 4} more` : "");
+    const detail = [missP.length ? `no pricing: ${lst(missP)}` : "", missed.length ? `kicked off with no close: ${lst(missed)}` : "",
+                    early.length ? `closed more than ${rules.nfl.close_minutes} min early: ${lst(early)}` : "",
+                    noClose.length ? `no snapshot in the last ${rules.cfb.close_hours} h: ${lst(noClose)}` : "",
+                    none ? `${none} game${none > 1 ? "s" : ""} had no props posted` : ""].filter(Boolean).join(" · ");
+    g.push(row(state, `${nm} props: snapshots by game`,
+               lg === "nfl" ? "Player props Action: pricing on the daily run (games inside 3 days), close 30 to 8 minutes before kickoff from the Watchdog"
+                            : "College props Action: daily (next 40 h) and Saturday kickoff-wave runs (next 5 h)",
+               `Week ${wk}: ${priced} of ${dueP.length} games due are priced · ${closed} of ${started.length} kicked-off games closed`, detail));
+    const built = when(b.board_built), newest = when(b.newest_price);
+    const active = games.some((x) => { const k = when(x.kickoff); return k && k > now && k - now <= rules[lg].pricing_hours * H; });
+    const staleP = active && built && (!newest || built - newest > rules.stale_hours * H);
+    g.push(row(staleP ? "warn" : "ok", `${nm} props: newest price`, `compared with the ${lg === "nfl" ? "NFL" : "College"} Value Board's last build`,
+               newest ? `${age(newest)} · ${built ? gap(built, newest) + (newest <= built ? " before" : " after") + " the board build" : "board build time unknown"}` : "No prop price on file",
+               `newest snapshot ${stamp(newest)}${built ? `; board built ${stamp(built)}` : ""}`));
+    g.push(row(b.props_week === wk ? "ok" : "bad", `${nm} Props section week`, "the Props section's latest week against the board",
+               b.props_week === wk ? `Week ${wk}, matches the board` : `Props section on Week ${b.props_week}, board on Week ${wk}`));
+    // the game-by-game table: closed unless a game in it is red (Ryan's choice A, Dec 4, 2026)
+    const cls = { ok: "c-ok", pending: "c-dim", missing: "c-bad", missed: "c-bad", early: "c-warn", no_close: "c-warn", none_posted: "c-dim" };
+    const cell = (s, t, word) => `<td class="${cls[s]}">${esc(t ? et(t) : word)}</td>`;
+    const red = st.some(([, s]) => s.pricing === "missing" || s.close === "missed");
+    const rowsH = st.filter(([x]) => x.week === wk).map(([x, s]) => {
+      const ko = when(x.kickoff);
+      const pw = s.pricing === "pending" ? "due later" : s.pricing === "none_posted" ? "none posted" : "missing";
+      const cw = s.close === "pending" ? (lg === "nfl" && ko ? `due ${et(new Date(ko - 30 * M), { weekday: undefined })}-${et(new Date(ko - 8 * M), { weekday: undefined })}` : "due before kickoff")
+               : s.close === "missed" ? "missed" : s.close === "no_close" ? "none in last 5 h" : s.close === "none_posted" ? "none posted" : "";
+      return `<tr><td>${esc(x.label)}</td><td>${esc(et(ko))}</td>${lg === "nfl" ? `<td class="c-dim">${esc(x.open ? et(when(x.open)) : "none")}</td>` : ""}` +
+             cell(s.pricing, s.pricing === "ok" ? when(x.pricing) : null, pw) + cell(s.close, s.close === "ok" || s.close === "early" ? when(x.close) : null, cw) + `</tr>`;
+    }).join("");
+    tables.push(`<details class="games"${red ? " open" : ""}><summary>${nm} Week ${esc(wk)}, game by game${red ? " (a game needs a look)" : ""}</summary><div class="scroll"><table>` +
+      `<thead><tr><th>Game</th><th>Kickoff (ET)</th>${lg === "nfl" ? "<th>Opening</th>" : ""}<th>Pricing</th><th>Closing</th></tr></thead><tbody>${rowsH}</tbody></table></div></details>`);
+  }
+  // NBA (bb-value-board): lines by game; no closing prices until fix B6
+  const n = d.nbaCov;
+  if (!ok(n)) g.push(missing("NBA props: lines by game", "bb-value-board docs/nba/props_coverage.json", n));
+  else {
+    const games = n.games || [], built = when(n.board_built);
+    const st = games.map((x) => { const tip = when(x.tip); return [x, x.players_with_lines ? "ok" : tip && tip - now <= ((n.rules || {}).missing_minutes_before_tip || 90) * M ? "missing" : "pending", tip]; });
+    const soon = st.filter(([, , tip]) => tip && tip - now <= 18 * H && now - tip <= 6 * H);
+    const have = soon.filter(([, s]) => s === "ok").length, miss = soon.filter(([, s]) => s === "missing");
+    const reads = soon.filter(([x]) => x.pretip_read).length;
+    g.push(row(miss.length ? "bad" : "ok", "NBA props: lines by game", "board build (late afternoon) and the pre-tip loop",
+               soon.length ? `Tonight: ${have} of ${soon.length} games have prop lines` : "No NBA games tonight",
+               (miss.length ? `no lines near tip: ${miss.map(([x]) => x.label).join(", ")} · ` : "") + `${reads} read by the pre-tip loop · newest ${stamp(when(n.newest_price))}${built ? `, board built ${stamp(built)}` : ""}`));
+    g.push(row("warn", "NBA props: closing snapshot", "not recorded until fix B6", "No closing prices are kept yet",
+               "pricing is read at each board build and by the pre-tip loop for games with none"));
+    if (soon.length) tables.push(`<details class="games"${miss.length ? " open" : ""}><summary>NBA tonight, game by game</summary><div class="scroll"><table><thead><tr><th>Game</th><th>Tip (ET)</th><th>Players with lines</th><th>Pre-tip read</th></tr></thead><tbody>` +
+      soon.map(([x, s, tip]) => `<tr><td>${esc(x.label)}</td><td>${esc(et(tip))}</td><td class="${s === "ok" ? "c-ok" : s === "missing" ? "c-bad" : "c-dim"}">${s === "pending" ? "due later" : esc(x.players_with_lines)}</td><td class="c-dim">${esc(x.pretip_read ? et(when(x.pretip_read)) : "none")}</td></tr>`).join("") + `</tbody></table></div></details>`);
+  }
+  // the Watchdog backs up the daily Player props run (12:47 UTC)
+  if (propsDaily) {
+    const t = new Date(propsDaily.created_at), by = propsDaily.event === "schedule" ? "GitHub's own schedule"
+      : (propsDaily.actor && /\[bot\]/.test(propsDaily.actor.login)) ? "started by the Watchdog" : "started by hand";
+    const failed = propsDaily.status === "completed" && !["success", "skipped", "cancelled"].includes(propsDaily.conclusion);
+    g.push(row(failed ? "bad" : fresh(t, 30, 54), "Watchdog: Player props daily run", "the Watchdog starts it when GitHub skips the 12:47 UTC run",
+               `Ran ${stamp(t)} (${by})${failed ? `, ${propsDaily.conclusion}` : ""}`, "it starts nothing if a daily run has succeeded or is running"));
+  } else g.push(row("warn", "Watchdog: Player props daily run", "the Watchdog starts it when GitHub skips the 12:47 UTC run",
+                    "No run named \"Player props (all)\" seen yet", "runs carry that name from fix C3 (Dec 4, 2026), or GitHub's list could not be read"));
+  return ["Player props", g, tables.join("")];
 }
 
 // The latest run of every workflow in each repo, from GitHub's public API.
@@ -272,7 +383,10 @@ async function actions() {
       if (r.status === 403 || r.status === 429) { rows.push(row("warn", repo, "GitHub Actions", "GitHub's hourly limit for anonymous requests is used up", "reload in a while")); return; }
       if (!r.ok) { rows.push(row("warn", repo, "GitHub Actions", `Could not be read (HTTP ${r.status})`)); return; }
       const seen = new Map();
-      for (const x of (await r.json()).workflow_runs || []) if (!seen.has(x.name)) seen.set(x.name, x);
+      for (const x of (await r.json()).workflow_runs || []) {
+        if (!seen.has(x.name)) seen.set(x.name, x);
+        if (repo === "fb-value-board" && !propsDaily && x.display_title === "Player props (all)") propsDaily = x;   // fix C3
+      }
       const failed = [], names = [];
       for (const [name, x] of seen) {
         names.push(name);
@@ -306,16 +420,17 @@ function draw(groups) {
     `<div class="val">${esc(r.val)}${r.detail ? `<small>${esc(r.detail)}</small>` : ""}</div></div>`;
   const look = groups.flatMap(([name, rows]) => rows.filter((r) => r.state !== "ok").map((r) => rowHtml(r, name)));
   const lookHtml = edge && look.length ? `<div class="st-x st-look"><h2>Needs a look</h2><div class="card">${look.join("")}</div></div>` : "";
-  if (edge) { document.getElementById("groups").innerHTML = lookHtml + `<div class="st-groups">` + groups.map(([name, rows]) => `<div><h2>${esc(name)}</h2><div class="card">` + rows.map((r) => rowHtml(r)).join("") + `</div></div>`).join("") + `</div>`; return; }
-  document.getElementById("groups").innerHTML = groups.map(([name, rows]) => `<h2>${esc(name)}</h2><div class="card">` + rows.map((r) =>
+  if (edge) { document.getElementById("groups").innerHTML = lookHtml + `<div class="st-groups">` + groups.map(([name, rows, extra]) => `<div${extra ? ' style="grid-column:1/-1"' : ""}><h2>${esc(name)}</h2><div class="card">` + rows.map((r) => rowHtml(r)).join("") + `</div>${extra || ""}</div>`).join("") + `</div>`; return; }
+  document.getElementById("groups").innerHTML = groups.map(([name, rows, extra]) => `<h2>${esc(name)}</h2><div class="card">` + rows.map((r) =>
     `<div class="row ${r.state}"><span class="dot" title="${r.state}"></span><div class="what">${esc(r.what)}<small>${esc(r.hint || "")}</small></div>` +
-    `<div class="val">${esc(r.val)}${r.detail ? `<small>${esc(r.detail)}</small>` : ""}</div></div>`).join("") + `</div>`).join("");
+    `<div class="val">${esc(r.val)}${r.detail ? `<small>${esc(r.detail)}</small>` : ""}</div></div>`).join("") + `</div>${extra || ""}`).join("");
 }
 
 async function run() {
   const s = document.getElementById("summary");
   s.innerHTML = `<strong>Checking…</strong><button id="again" type="button">Check again</button>`;
   document.getElementById("again").onclick = run;
+  propsDaily = null;
   const [data, acts] = await Promise.all([load(), actions()]);
   const groups = build(data);
   groups.push(["GitHub Actions", acts]);

@@ -146,6 +146,13 @@ replaces the older notes above about league logos, league cards and their link l
   kept to 1040px, no text under 13px, nothing in the faint grey (`--mute` is now only the grey
   dot of a row that has not been checked). Its tab title keeps the count first
   ("No problems · Site status · +EDGE").
+- **Player props group (fix C3, Dec 4, 2026; mockup approved by Ryan).** Reads
+  `/fb-value-board/docs/props/coverage.json` (NFL and college) and
+  `/bb-value-board/docs/nba/props_coverage.json` (NBA): per league, snapshots by game, the newest
+  prop price against the board's build, and the Props section's week against the board's; plus the
+  latest "Player props (all)" run from the GitHub Actions list (the Watchdog starts it when GitHub
+  skips it). `judgeProp()` repeats `judge()` in each repo's `scripts/props_coverage.py`: change them
+  together. Each league's game-by-game table is closed unless a game in it is red (Ryan's choice A).
 - **Start here's "Where to go"** uses the menu's names in sentence case ("College matchups",
   "How to read matchups", "NFL value board"); its small labels and footer are 13px in the
   lighter grey.
