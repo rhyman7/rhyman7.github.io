@@ -261,6 +261,17 @@ the control, not the button.
   when any finished game still has none, green otherwise. Before the first build with `sources`,
   the ratings row says "Not recorded yet". The college dashboard has neither (it computes SRS
   itself and shows no referees).
+- **Injury-file gaps (Dec 4, 2026, fix C7).** The NFL *Injury tags*, college *Injury tags* and
+  *Conference availability reports* rows show when each file was last **refreshed**: the newer of
+  the file's own time and the writing Action's last successful run (Fetch injuries in rhyman7/nfl,
+  Fetch availability in rhyman7/cfb, read from the GitHub Actions list the page already loads),
+  because those Actions commit only when something changed. In a game week (a game on that
+  dashboard's week kicks off within 7 days either way) a row is red after 24 hours without a
+  refresh; the college injury tags get 26 (written once a day by the CFB daily update, which lands
+  9:40-9:55 am ET; amber from 24 to 26), and the availability row counts only Wednesday 00:00 to
+  Sunday 06:00 ET, when the reports are posted. Outside a game week they are never worse than
+  amber. The Watchdog in rhyman7/fb-value-board (`scripts/watchdog.py`, `INJURY_FILES`) raises the
+  same gaps by email: change both together. (The college tags once went 55 hours, Nov 29 - Dec 1.)
 - **Keep it in step:** if a data file, a field it reads (`generatedAt`, `week`, `throughWeek`,
   `currentWeek`, `generated`, `built`, `lines_as_of`, `fetched`, `checked`, `updatedAt`) or a job's
   schedule changes in any of the repos, update the row here in the same change. A new job that

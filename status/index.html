@@ -155,6 +155,27 @@ function timed(what, hint, d, warnH, badH, extra) {
   return row(fresh(d, warnH, badH), what, hint, `${age(d)}${extra ? " · " + extra : ""}`, stamp(d));
 }
 
+// Fix C7 (Dec 4, 2026): an injury file left more than 24 hours without a refresh in a game week is
+// red. Same rules as the Watchdog (fb-value-board scripts/watchdog.py, INJURY_FILES): change both
+// together. "Refreshed" is the newer of the file's own time and the writing Action's last successful
+// run (filled in by actions()), since those Actions commit only when something changed.
+const lastOk = {};               // workflow name -> time of its latest successful run seen
+const gameWeek = (kicks) => kicks.some((k) => k && Math.abs(k - Date.now()) <= 7 * 24 * H);
+function reportDays(t) {         // Wednesday 00:00 to Sunday 06:00 ET, when conference reports are posted
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", hourCycle: "h23" }).formatToParts(t).map((x) => [x.type, x.value]));
+  return ["Wed", "Thu", "Fri", "Sat"].includes(p.weekday) || (p.weekday === "Sun" && +p.hour < 6);
+}
+function injuryRow(what, hint, fileT, runName, limitH, inScope, extra) {
+  const run = runName ? lastOk[runName] : null;
+  const t = run && (!fileT || run > fileT) ? run : fileT;
+  const h = t ? (Date.now() - t) / H : Infinity;
+  const state = !inScope ? (h <= limitH ? "ok" : "warn")                 // outside a game week: never worse than a warning
+              : h <= 24 ? "ok" : h <= limitH ? "warn" : "bad";
+  const detail = [stamp(t), runName && fileT && run && run - fileT > H ? `content last changed ${age(fileT)}` : "",
+                  state === "bad" ? `over ${limitH} h without a refresh in a game week` : ""].filter(Boolean).join(" · ");
+  return row(state, what, hint, `refreshed ${age(t)}${extra ? " · " + extra : ""}`, detail);
+}
+
 // The feed the value board writes for a dashboard: it must be for the week the dashboard is showing.
 function feedRow(name, feed, prev, week) {
   const hint = "Typical, prop lines, ladders and the header quarterback come from this";
@@ -216,8 +237,9 @@ function build(d) {
                  `${r.finishedWithReferee} of ${r.finishedGames} finished games have one (${r.fromEspn} from ESPN)` + (missStarted > 0 ? ` · ${missStarted} started this week with none` : "")));
     }
   }
-  g.push(ok(d.nflInj) ? timed("Injury tags", "the Fetch injuries Action, every 3 hours; the page falls back after 2 days", when(d.nflInj.generatedAt), 12, 48,
-                              `${d.nflInj.teamCount} teams`) : missing("Injury tags", "data/injuries.json", d.nflInj));
+  const nflKicks = ok(d.nfl) ? (d.nfl.schedule.games || []).map((x) => when(`${x.gameday} ${x.gametime || "13:00"}`)) : [];
+  g.push(ok(d.nflInj) ? injuryRow("Injury tags", "the Fetch injuries Action, every 3 hours; red after 24 h without a refresh in a game week", when(d.nflInj.generatedAt),
+                                  "Fetch injuries", 24, gameWeek(nflKicks), `${d.nflInj.teamCount} teams`) : missing("Injury tags", "data/injuries.json", d.nflInj));
   g.push(feedRow("NFL", d.feedNfl, d.feedNflPrev, nflWeek));
   groups.push(["NFL Matchups", g]);
 
@@ -230,12 +252,14 @@ function build(d) {
     const same = d.cfbEpa.week === cfbWeek;
     g.push(row(same ? "ok" : "bad", "EPA page data", "data/epa.json", same ? `Week ${d.cfbEpa.week}, matches the stats` : `Week ${d.cfbEpa.week}, but the stats show Week ${cfbWeek}`, `${d.cfbEpa.teamCount} teams`));
   } else g.push(missing("EPA page data", "data/epa.json", d.cfbEpa));
-  g.push(ok(d.cfbInj) ? timed("Injury tags", "written by the daily update", when(d.cfbInj.generatedAt), 30, 54,
-                              `${Object.keys(d.cfbInj.players || {}).length} players tagged`) : missing("Injury tags", "data/injuries.json", d.cfbInj));
-  if (ok(d.cfbAvail)) {
-    const t = when(d.cfbAvail.fetched), st = fresh(t, 36, 1e9);       // never worse than a warning: quiet in non-conference weeks
-    g.push(row(st, "Conference availability reports", "the Fetch availability Action", `${age(t)} · ${Object.keys(d.cfbAvail.teams || {}).length} teams with a live report`, stamp(t)));
-  } else g.push(missing("Conference availability reports", "data/availability.json", d.cfbAvail));
+  const cfbGW = gameWeek(ok(d.cfb) ? (d.cfb.weekGames || []).map((x) => when(x.start)) : []);
+  // the daily update writes it once a day (lands 9:40-9:55 am ET): 24 h plus 2 h for its run time
+  g.push(ok(d.cfbInj) ? injuryRow("Injury tags", "the daily update and the Fetch availability Action; red after 26 h without a refresh in a game week", when(d.cfbInj.generatedAt),
+                                  null, 26, cfbGW, `${Object.keys(d.cfbInj.players || {}).length} players tagged`) : missing("Injury tags", "data/injuries.json", d.cfbInj));
+  // reports are posted Wednesday to Saturday; the Action doesn't run Saturday night to Monday evening
+  g.push(ok(d.cfbAvail) ? injuryRow("Conference availability reports", "the Fetch availability Action; red after 24 h without a refresh, Wednesday to Saturday in a game week",
+                                    when(d.cfbAvail.fetched), "Fetch availability", 24, cfbGW && reportDays(new Date()),
+                                    `${Object.keys(d.cfbAvail.teams || {}).length} teams with a live report`) : missing("Conference availability reports", "data/availability.json", d.cfbAvail));
   if (ok(d.cfbQb)) {
     const same = d.cfbQb.week === cfbWeek, t = when(d.cfbQb.checked);
     g.push(row(!same ? "warn" : fresh(t, 48, 96), "Starting quarterbacks", "checked on every daily update",
@@ -385,6 +409,8 @@ async function actions() {
       const seen = new Map();
       for (const x of (await r.json()).workflow_runs || []) {
         if (!seen.has(x.name)) seen.set(x.name, x);
+        if (((repo === "nfl" && x.name === "Fetch injuries") || (repo === "cfb" && x.name === "Fetch availability"))   // fix C7
+            && x.conclusion === "success" && !lastOk[x.name]) lastOk[x.name] = new Date(x.updated_at || x.created_at);
         if (repo === "fb-value-board" && !propsDaily && x.display_title === "Player props (all)") propsDaily = x;   // fix C3
       }
       const failed = [], names = [];
@@ -431,6 +457,7 @@ async function run() {
   s.innerHTML = `<strong>Checking…</strong><button id="again" type="button">Check again</button>`;
   document.getElementById("again").onclick = run;
   propsDaily = null;
+  for (const k of Object.keys(lastOk)) delete lastOk[k];
   const [data, acts] = await Promise.all([load(), actions()]);
   const groups = build(data);
   groups.push(["GitHub Actions", acts]);
