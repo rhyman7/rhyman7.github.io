@@ -261,6 +261,13 @@ the control, not the button.
   when any finished game still has none, green otherwise. Before the first build with `sources`,
   the ratings row says "Not recorded yet". The college dashboard has neither (it computes SRS
   itself and shows no referees).
+- **Results graded (Dec 7, 2026).** Two rows under Value boards, *Results graded, NFL* and *College*, read
+  `games_through` and each game's kickoff (`ko`) from the value board's feed (`docs/feed/<league>.json`;
+  fb-value-board adds them from the Dec 7 PR). Red when a game on the board kicked off more than 48 hours
+  ago and is after the graded-through date (the end of that day, US Eastern); green otherwise, with a
+  count of finished games still inside 48 hours. "Not recorded yet" (amber) until the feed carries the
+  fields. Same rule as the Watchdog (fb-value-board `scripts/watchdog.py`, `RESULTS_LIMIT_H`); change
+  both together. College week 14 sat ungraded from Dec 5 to at least Dec 7 with no alert anywhere.
 - **Injury-file gaps (Dec 4, 2026, fix C7).** The NFL *Injury tags*, college *Injury tags* and
   *Conference availability reports* rows show when each file was last **refreshed**: the newer of
   the file's own time and the writing Action's last successful run (Fetch injuries in rhyman7/nfl,

@@ -176,6 +176,26 @@ function injuryRow(what, hint, fileT, runName, limitH, inScope, extra) {
   return row(state, what, hint, `refreshed ${age(t)}${extra ? " · " + extra : ""}`, detail);
 }
 
+// Dec 7, 2026: finished games still ungraded. Red when a game on the board kicked off more than 48 hours
+// ago and the board is graded only through an earlier date (meta.games_through, carried in the feed).
+// Same rule as the Watchdog (fb-value-board scripts/watchdog.py, RESULTS_LIMIT_H): change both together.
+function throughEnd(s) {          // "Dec 6, 2026" -> the end of that day, US Eastern (05:00 UTC the next day)
+  const d = s ? new Date(`${s} 00:00:00 UTC`) : null;
+  return d && !isNaN(d) ? new Date(d.getTime() + 29 * H) : null;
+}
+function resultsRow(name, feed) {
+  const what = `Results graded, ${name}`, hint = "red 48 h after a kickoff still ungraded";
+  if (!feed || feed.err) return missing(what, hint, feed);
+  if (!feed.games_through) return row("warn", what, hint, "Not recorded yet", "the next board build records it");
+  const end = throughEnd(feed.games_through);
+  const kicks = Object.values(feed.games || {}).map((g) => when(g.ko)).filter(Boolean);
+  const late = kicks.filter((k) => (!end || k >= end) && Date.now() - k > 48 * H);
+  const waiting = kicks.filter((k) => (!end || k >= end) && k < Date.now()).length;
+  return row(late.length ? "bad" : "ok", what, hint, `Graded through ${feed.games_through}`,
+             late.length ? `${late.length} game(s) that kicked off over 48 h ago are ungraded; usually the results source hasn't published them yet`
+                         : waiting ? `${waiting} finished game(s) waiting to be graded (normal within 48 h)` : "every finished game on the board is graded");
+}
+
 // The feed the value board writes for a dashboard: it must be for the week the dashboard is showing.
 function feedRow(name, feed, prev, week) {
   const hint = "Typical, prop lines, ladders and the header quarterback come from this";
@@ -273,6 +293,8 @@ function build(d) {
   g = [];
   g.push(ok(d.feedNfl) ? timed("NFL Value Board, last build", "the Update board Action", when(d.feedNfl.generated), 14, 30, `Week ${d.feedNfl.week}`) : missing("NFL Value Board, last build", "docs/feed/nfl.json", d.feedNfl));
   g.push(ok(d.feedCfb) ? timed("College Value Board, last build", "the Update college board Action", when(d.feedCfb.generated), 26, 50, `Week ${d.feedCfb.week}`) : missing("College Value Board, last build", "docs/feed/cfb.json", d.feedCfb));
+  g.push(resultsRow("NFL", d.feedNfl));
+  g.push(resultsRow("College", d.feedCfb));
   g.push(ok(d.moves) ? timed("Market lines", "the Market lines Action and its backup task; bets are priced off these", when(d.moves.lines_as_of || d.moves.at), 10, 26) : missing("Market lines", "docs/moves.json", d.moves));
   for (const [nm, r, feed] of [["NFL", d.recNfl, d.feedNfl], ["College", d.recCfb, d.feedCfb]]) {
     if (!ok(r)) { g.push(missing(`Recommended list, ${nm}`, "docs/recommended", r)); continue; }
