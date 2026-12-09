@@ -254,6 +254,12 @@ the control, not the button.
   often its job runs, and week numbers that must agree (the board feed's `week` against the
   dashboard's, the EPA file's against the stats, the quarterback list's against the stats). The
   Claude scheduled tasks can't be read from a web page, so each shows through the file it writes.
+- **NBA injury list (Dec 9, 2026).** One row in the Player props group reads the basketball feed
+  (`/bb-value-board/docs/feed/nba.json`: `injuryReport`, `injurySource`, `injuryAsOf`) and
+  `/bb-value-board/docs/nba/injuries_last.json` (its `misses` count). Green when the last NBA
+  board build read a list (ESPN, or the NBA's official report); amber when it carried the last
+  list read; red when it had none and built on full rosters. The count file does not exist until
+  the first build after bb-value-board #90, and its absence is not an error.
 - **NFL strength ratings and referees (Dec 3, 2026, fix C6).** Two rows read `sources` in the NFL
   dashboard's `data.json` (written by its build): *Strength ratings* is green when SoS/SRS came
   from PFR's standings page and amber when the build computed them from scores (`sources.ratings`

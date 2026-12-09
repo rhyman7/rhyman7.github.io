@@ -220,6 +220,7 @@ async function load() {
     revNfl: get("/fb-value-board/review/data/nfl/index.json"), revCfb: get("/fb-value-board/review/data/cfb/index.json"),
     ladder: get("/prop-ladder/results.json"),
     cov: get("/fb-value-board/docs/props/coverage.json"), nbaCov: get("/bb-value-board/docs/nba/props_coverage.json"),
+    nbaFeed: get("/bb-value-board/docs/feed/nba.json"), nbaInjLast: get("/bb-value-board/docs/nba/injuries_last.json"),
   };
   const out = {};
   await Promise.all(Object.keys(p).map(async (k) => { out[k] = await p[k]; }));
@@ -341,6 +342,24 @@ function judgeProp(lg, g, rules, now) {
   else close = cl ? "ok" : "no_close";
   return { pricing, close };
 }
+// NBA injury list (Dec 9, 2026; bb-value-board nbamodel/injuryreport.for_build). Every NBA board build
+// reads ESPN's list, then the NBA's official report. When neither can be read it carries the last list
+// read if that is under 18 hours old (amber here), or builds on full rosters (red); either way that
+// build logs no prop picks. injuries_last.json counts every build that had no fresh list; it does
+// not exist until the first build after the change, and a missing file is not an error.
+function nbaInjuryRow(feed, last) {
+  const what = "NBA injury list", hint = "read at every NBA board build: ESPN, then the NBA's official report";
+  if (!feed || feed.err) return missing(what, hint, feed);
+  const built = when(feed.generatedAt), asOf = when(feed.injuryAsOf);
+  const misses = last && !last.err ? (last.misses || []) : null, n = misses ? misses.length : 0;
+  const count = misses == null ? "no count of missed reads kept yet"
+    : n ? `${n} build${n === 1 ? "" : "s"} without a fresh list on record, last ${stamp(when(misses[n - 1].at))}` : "no build without a fresh list on record";
+  const tail = `board built ${stamp(built)} · no prop picks from that build · ${count}`;
+  if (!feed.injuryReport) return row("bad", what, hint, "Not read at the last build: full rosters assumed", tail);
+  if (feed.injurySource === "carried") return row("warn", what, hint, `Carried from ${stamp(asOf)}: it could not be re-read`, tail);
+  const from = feed.injurySource === "nba official report" ? "the NBA's official report (ESPN could not be read)" : "ESPN";
+  return row("ok", what, hint, `Read at the last build, from ${from}`, `board built ${stamp(built)} · ${count}`);
+}
 const et = (d, o) => d ? new Intl.DateTimeFormat("en-US", Object.assign({ timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "2-digit" }, o || {})).format(d) : "";
 const gap = (a, b) => { const m = Math.round(Math.abs(a - b) / M); return m < 60 ? `${m} min` : m < 48 * 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${Math.round(m / 1440)} days`; };
 function propsGroup(d) {
@@ -391,6 +410,7 @@ function propsGroup(d) {
     tables.push(`<details class="games"${red ? " open" : ""}><summary>${nm} Week ${esc(wk)}, game by game${red ? " (a game needs a look)" : ""}</summary><div class="scroll"><table>` +
       `<thead><tr><th>Game</th><th>Kickoff (ET)</th>${lg === "nfl" ? "<th>Opening</th>" : ""}<th>Pricing</th><th>Closing</th></tr></thead><tbody>${rowsH}</tbody></table></div></details>`);
   }
+  g.push(nbaInjuryRow(d.nbaFeed, d.nbaInjLast));
   // NBA (bb-value-board): lines by game; no closing prices until fix B6
   const n = d.nbaCov;
   if (!ok(n)) g.push(missing("NBA props: lines by game", "bb-value-board docs/nba/props_coverage.json", n));
