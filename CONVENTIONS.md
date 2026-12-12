@@ -397,14 +397,21 @@ describe everything else.
   ("+EDGE home page mockup" artifact; copy at `redesign/home-mockup.html` in the project files).
   `index.html` loads the bar script with `data-look="edge"` as well as `data-bar="off"`. The page
   is, top to bottom: the wordmark (104px tall, 64px on a phone), one line ("Every game's matchup
-  stats, and what our model thinks each line is worth."), the sport buttons, today's games, four
-  "Find your way" cards and the centred small print. This replaces the notes above where they differ.
+  stats, and what our model thinks each line is worth."), the sport buttons, the games strip and
+  the centred small print (the four "Find your way" cards were removed Dec 12, 2026, Ryan's call). This replaces the notes above where they differ.
   - **Sport buttons** now read **NFL, College football, NBA, College basketball** (the mockup's
     wording) and keep the phone slide row. A tap picks the sport for the games strip and the
     Matchups card; a tap on the sport already picked opens its matchups home. The pick is kept in
     `localStorage` key `edge-home-sport` (wrapped in try/catch; NFL when empty).
-  - **Today's games** (`#home-strip`, `a.home-game`, up to 12, sliding sideways at every width)
-    shows the first day that has games, counting a game as today for 4 hours after kickoff.
+  - **The games strip** (`#home-strip`, Ryan's call Dec 12, 2026) shows the picked sport's **next four
+    games**, then a **More card** (`a.home-more`: how many more games, "More ›") that opens that
+    sport's matchups page (`/nfl/`, `/cfb/`, `/nba/`, `/cbb/`). Football ("NFL, this week") takes the
+    rest of the current week: games with the first upcoming game's `week` and within 7 days of it
+    (the board's slate can hold next week too; the 7 days keep college bowl weeks short), with the
+    weekday on each card when they span days. Basketball ("NBA, today") takes the first day that
+    has games. A game counts as upcoming for 4 hours after it starts. On a computer the four cards
+    and the More card fill one row; on a phone they slide sideways. The heading has no link of its
+    own; the More card is the way to the full list.
     Football reads the value board's `/fb-value-board/docs/data.json` (NFL) or `docs/cfb/data.json`
     (CFB, fetched only when picked): market spread and total, the board's line (`proj.margin`) and
     win chance (`win.adj`), team colours from `meta.colors`. The spread and total shown are then
@@ -416,9 +423,6 @@ describe everything else.
     `win_prob` is not shown until the board's numbers are). Nothing is worked out on the page
     beyond flipping a spread for the other side. Each card opens that game's matchup page. If a
     file can't be read, the strip says so and links the sport's matchups home.
-  - **Find your way** (`a.home-tool`): Matchups (follows the picked sport), Value boards
-    (`/fb-value-board/docs/`), Picks (`/fb-value-board/docs/parlays.html`), Results
-    (`/fb-value-board/review/`). These bring back the links Step 6 removed.
   - Team colours on navy follow DESIGN.md: a near-black primary uses its secondary colour in bars.
 
 - **Step 8: basketball home in the +EDGE look (Nov 30, 2026).** Ryan approved the basketball
