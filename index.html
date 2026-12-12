@@ -194,7 +194,7 @@
       return Promise.all([getJSON(url), feedUrl ? getJSON(feedUrl).catch(function () { return null; }) : null]).then(function (r) {
         var d = r[0], feed = r[1], col = (d.meta && d.meta.colors) || {}, espn = {};
         if (feed && feed.games) Object.keys(feed.games).forEach(function (k) { espn[feed.games[k].id] = k; });
-        return ((d.slate && d.slate.games) || []).map(function (g) {
+        var games = ((d.slate && d.slate.games) || []).map(function (g) {
           var spread = g.market && g.market.spread, proj = g.proj && g.proj.margin, win = g.win && g.win.adj;
           var id = lg === "cfb" ? espn[g.id] : g.id;
           return {
@@ -203,11 +203,55 @@
             home: { ab: g.home, name: nick(g.home_name, lg), rec: g.home_record, col: colours(col[g.home]), ln: spread == null ? "" : line(-spread) },
             edge: win == null || proj == null ? null : { home: win, line: (proj >= 0 ? g.home : g.away) + " " + (Math.abs(proj) < 0.05 ? "PK" : "−" + Math.abs(proj).toFixed(1)) },
             mline: spread == null ? "" : (spread >= 0 ? g.home : g.away) + " " + (spread === 0 ? "PK" : "−" + Math.abs(spread)),
-            total: g.market && g.market.total
+            total: g.market && g.market.total, espnId: lg === "cfb" ? id : null
           };
         });
+        return liveLines(lg, games);
       });
     };
+  }
+
+  /* ---- ESPN's current line (Dec 12, 2026). The board's data.json holds the line from the board's
+     last build, while the matchup dashboards show ESPN's current line, so the two disagreed whenever
+     the line moved in between. Like the dashboards (refreshLines in nfl/live.js and cfb/live.js),
+     the home page now asks ESPN's scoreboard for the current spread and total and shows those,
+     keeping the board's line for any game ESPN has no odds for, or if ESPN can't be reached.
+     The +EDGE line and win chance still come from the board. Football only. */
+  var ESPN_SB = { nfl: "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
+                  cfb: "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&limit=400" };
+  var ESPN_ABBR = { LA: "LAR", WAS: "WSH" };            // the board's abbreviation -> ESPN's (as in nfl/common.js)
+  function liveLines(lg, games) {
+    if (!games.length) return games;
+    return fetch(ESPN_SB[lg], { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (sb) {
+      ((sb && sb.events) || []).forEach(function (ev) {
+        var comp = (ev.competitions || [])[0] || {}, side = {};
+        (comp.competitors || []).forEach(function (c) { side[c.homeAway] = ((c.team && c.team.abbreviation) || "").toUpperCase(); });
+        var g = null;
+        games.forEach(function (x) {
+          if (g) return;
+          if (lg === "cfb") { if (x.espnId && String(x.espnId) === String(ev.id)) g = x; }
+          else if ((ESPN_ABBR[x.away.ab] || x.away.ab).toUpperCase() === side.away && (ESPN_ABBR[x.home.ab] || x.home.ab).toUpperCase() === side.home) g = x;
+        });
+        var odds = (comp.odds || [])[0];
+        if (!g || !odds) return;
+        var total = typeof odds.overUnder === "number" ? odds.overUnder : parseFloat(odds.overUnder);
+        var det = typeof odds.details === "string" ? odds.details.trim() : "", spread = null;
+        if (/^(even|pk|pick)/i.test(det)) spread = 0;
+        else {
+          var m = det.match(/^(.+?)\s+-(\d+(?:\.\d+)?)$/);
+          if (m) {
+            var fav = m[1].trim().toUpperCase(), n = parseFloat(m[2]);
+            if (fav === side.home) spread = n; else if (fav === side.away) spread = -n;
+          }
+        }
+        if (spread != null) {                                  // home margin: positive means the home team is favoured
+          g.away.ln = line(spread); g.home.ln = line(-spread);
+          g.mline = (spread >= 0 ? g.home.ab : g.away.ab) + " " + (spread === 0 ? "PK" : "−" + Math.abs(spread));
+        }
+        if (isFinite(total)) g.total = total;
+      });
+      return games;
+    }).catch(function () { return games; });
   }
   function nick(full, lg) {
     if (!full) return "";
