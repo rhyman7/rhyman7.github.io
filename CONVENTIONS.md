@@ -407,7 +407,11 @@ describe everything else.
     shows the first day that has games, counting a game as today for 4 hours after kickoff.
     Football reads the value board's `/fb-value-board/docs/data.json` (NFL) or `docs/cfb/data.json`
     (CFB, fetched only when picked): market spread and total, the board's line (`proj.margin`) and
-    win chance (`win.adj`), team colours from `meta.colors`. Basketball reads
+    win chance (`win.adj`), team colours from `meta.colors`. The spread and total shown are then
+    replaced by ESPN's current line from its scoreboard (`liveLines`, Dec 12, 2026, Ryan's OK), the
+    same source the matchup dashboards use, so the home page and the matchups page agree; a game ESPN
+    has no odds for, or an ESPN failure, keeps the board's line. NFL games are matched by team
+    abbreviation (LA→LAR, WAS→WSH), college games by ESPN id from the board's feed. Basketball reads
     `/bb-value-board/docs/feed/{nba,cbb}.json` and shows the market line only (the feed's
     `win_prob` is not shown until the board's numbers are). Nothing is worked out on the page
     beyond flipping a spread for the other side. Each card opens that game's matchup page. If a
