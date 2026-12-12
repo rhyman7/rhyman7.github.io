@@ -410,7 +410,8 @@ describe everything else.
     (the board's slate can hold next week too; the 7 days keep college bowl weeks short), with the
     weekday on each card when they span days. Basketball ("NBA, today") takes the first day that
     has games. A game counts as upcoming for 4 hours after it starts. On a computer the four cards
-    and the More card fill one row; on a phone they slide sideways. The heading has no link of its
+    and the More card fill one row; on a phone they stack one above another, the More card last as one
+    short row (Ryan's call, Dec 12, 2026). The heading has no link of its
     own; the More card is the way to the full list.
     Football reads the value board's `/fb-value-board/docs/data.json` (NFL) or `docs/cfb/data.json`
     (CFB, fetched only when picked): market spread and total, the board's line (`proj.margin`) and

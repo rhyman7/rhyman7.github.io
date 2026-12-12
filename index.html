@@ -85,11 +85,15 @@
     .home-line { font-size: 15.5px; max-width: 34ch; }
     /* On a phone the sports row and the games row slide: they run to both screen edges and the next
        item peeks in from the right (Ryan's call for the sports row, Nov 28, 2026). */
-    .home-sports, .home-strip { justify-content: flex-start; margin: 0 -16px; padding-left: 16px; padding-right: 16px; overflow-x: auto;
+    .home-sports { justify-content: flex-start; margin: 0 -16px; padding-left: 16px; padding-right: 16px; overflow-x: auto;
       scroll-padding: 0 16px; scrollbar-width: none; }
     .home-sports::-webkit-scrollbar { display: none; }
+    /* The games stack one above another on a phone, the More card last (Ryan's call, Dec 12, 2026). */
+    .home-strip { display: grid; grid-template-columns: 1fr; gap: 10px; overflow: visible; padding-bottom: 0; }
+    .home-more { grid-auto-flow: column; justify-content: center; align-items: baseline; gap: 8px; padding: 14px 16px; }
+    .home-more b { font-size: 20px; }
+    .home-more i { margin-top: 0; }
     .home-sports a { min-height: 44px; padding: 0 18px; font-size: 15px; }
-    .home-game { flex-basis: 250px; }
     .home-h h2 { font-size: 20px; }
   }
 </style>
