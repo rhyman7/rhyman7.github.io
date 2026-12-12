@@ -65,17 +65,17 @@
   .home-edge { display: grid; gap: 6px; margin-top: 6px; padding: 10px 12px 12px; border-top: 1px solid var(--wgb-border); font-size: 13px; color: var(--wgb-dim); }
   .home-edge b { color: var(--wgb-text); }
   .home-edge .row { display: flex; justify-content: space-between; gap: 8px; }
+  /* Four games, then a More card that opens the sport's matchups page (Ryan's call, Dec 12, 2026). On a
+     computer the five sit in one row; on a phone they slide. */
+  @media (min-width: 761px) { .home-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 160px; overflow: visible; } }
+  .home-more { flex: 0 0 150px; scroll-snap-align: start; display: grid; align-content: center; justify-items: center; gap: 4px; padding: 16px;
+    background: var(--wgb-panel); border: 1px solid var(--wgb-border); border-radius: var(--wgb-radius-card); color: var(--wgb-text); text-decoration: none; text-align: center; }
+  .home-more:hover { border-color: var(--wgb-accent); }
+  .home-more:focus-visible { outline: 2px solid var(--wgb-text); outline-offset: 2px; }
+  .home-more b { font-family: var(--wgb-narrow); font-size: 28px; line-height: 1.1; }
+  .home-more span { font-size: 13px; color: var(--wgb-dim); }
+  .home-more i { margin-top: 6px; font-style: normal; font-weight: 700; font-size: 14px; color: var(--wgb-accent); }
   .home-empty { padding: 16px; border: 1px dashed var(--wgb-border); border-radius: var(--wgb-radius-card); color: var(--wgb-dim); font-size: 14px; flex: 1 0 100%; }
-  /* Four ways in: the menu's sections. */
-  .home-tools { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .home-tool { display: grid; gap: 8px; align-content: start; padding: 18px; background: var(--wgb-panel); border: 1px solid var(--wgb-border);
-    border-radius: var(--wgb-radius-card); color: var(--wgb-text); text-decoration: none; min-width: 0; }
-  .home-tool:hover { border-color: #3a4569; }
-  .home-tool:focus-visible { outline: 2px solid var(--wgb-text); outline-offset: 2px; }
-  .home-tool svg { width: 30px; height: 30px; }
-  .home-tool b { font-size: 16px; }
-  .home-tool span { font-size: 14px; color: var(--wgb-dim); }
-  .home-tool i { font-style: normal; font-weight: 700; font-size: 14px; }
   .home-note { margin: 8px 0 0; text-align: center; }
   .home-note a { color: var(--wgb-text); }
   #wgb-foot { text-align: center; }
@@ -85,13 +85,15 @@
     .home-line { font-size: 15.5px; max-width: 34ch; }
     /* On a phone the sports row and the games row slide: they run to both screen edges and the next
        item peeks in from the right (Ryan's call for the sports row, Nov 28, 2026). */
-    .home-sports, .home-strip { justify-content: flex-start; margin: 0 -16px; padding-left: 16px; padding-right: 16px; overflow-x: auto;
+    .home-sports { justify-content: flex-start; margin: 0 -16px; padding-left: 16px; padding-right: 16px; overflow-x: auto;
       scroll-padding: 0 16px; scrollbar-width: none; }
     .home-sports::-webkit-scrollbar { display: none; }
+    /* The games stack one above another on a phone, the More card last (Ryan's call, Dec 12, 2026). */
+    .home-strip { display: grid; grid-template-columns: 1fr; gap: 10px; overflow: visible; padding-bottom: 0; }
+    .home-more { grid-auto-flow: column; justify-content: center; align-items: baseline; gap: 8px; padding: 14px 16px; }
+    .home-more b { font-size: 20px; }
+    .home-more i { margin-top: 0; }
     .home-sports a { min-height: 44px; padding: 0 18px; font-size: 15px; }
-    .home-game { flex-basis: 250px; }
-    .home-tools { grid-template-columns: 1fr 1fr; }
-    .home-tool { padding: 16px; }
     .home-h h2 { font-size: 20px; }
   }
 </style>
@@ -114,19 +116,10 @@
   </nav>
 
   <section aria-labelledby="home-today">
-    <div class="home-h"><h2 id="home-today">This week's games</h2><a id="home-all" href="/nfl/index.html">All games ›</a></div>
+    <div class="home-h"><h2 id="home-today">This week's games</h2></div>
     <div class="home-strip" id="home-strip"><div class="home-empty">Loading games…</div></div>
   </section>
 
-  <section aria-labelledby="home-ways">
-    <div class="home-h"><h2 id="home-ways">Find your way</h2></div>
-    <div class="home-tools">
-      <a class="home-tool" href="/nfl/index.html" data-tool="matchups"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="6" width="10" height="18" rx="3" fill="#81f393"/><rect x="17" y="6" width="10" height="18" rx="3" fill="#28324f"/></svg><b>Matchups</b><span>Every game, both teams' stats side by side.</span><i>Open ›</i></a>
-      <a class="home-tool" href="/fb-value-board/docs/" data-tool="boards"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="18" width="5" height="8" rx="2" fill="#28324f"/><rect x="11" y="12" width="5" height="14" rx="2" fill="#28324f"/><rect x="19" y="5" width="5" height="21" rx="2" fill="#81f393"/></svg><b>Value boards</b><span>True prob and Fair odds for every line.</span><i>Open ›</i></a>
-      <a class="home-tool" href="/fb-value-board/docs/parlays.html"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="none" stroke="#28324f" stroke-width="4"/><path d="M15 4a11 11 0 0 1 11 11" fill="none" stroke="#81f393" stroke-width="4" stroke-linecap="round"/></svg><b>Picks</b><span>Parlay tools and Prop Ladder.</span><i>Open ›</i></a>
-      <a class="home-tool" href="/fb-value-board/review/"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 22l7-7 5 4 10-11" fill="none" stroke="#81f393" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Results</b><span>Last week's games, looked back on.</span><i>Open ›</i></a>
-    </div>
-  </section>
 
   <p class="wgb-small home-note">For research and entertainment. Past results do not predict future results, and nothing here is betting advice. Lines and prices: ESPN when available. <a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a>.</p>
 </main>
@@ -142,10 +135,10 @@
    Lines are home margins: positive means the home team is favoured. */
 (function () {
   "use strict";
-  var strip = document.getElementById("home-strip"), head = document.getElementById("home-today"), all = document.getElementById("home-all");
+  var strip = document.getElementById("home-strip"), head = document.getElementById("home-today");
   var SPORTS = {
-    nfl: { name: "NFL", page: "/nfl/", load: football("/fb-value-board/docs/data.json", null, "nfl") },
-    cfb: { name: "College football", page: "/cfb/", load: football("/fb-value-board/docs/cfb/data.json", "/fb-value-board/docs/feed/cfb.json", "cfb") },
+    nfl: { name: "NFL", page: "/nfl/", week: true, load: football("/fb-value-board/docs/data.json", null, "nfl") },
+    cfb: { name: "College football", page: "/cfb/", week: true, load: football("/fb-value-board/docs/cfb/data.json", "/fb-value-board/docs/feed/cfb.json", "cfb") },
     nba: { name: "NBA", page: "/nba/", load: hoops("/bb-value-board/docs/feed/nba.json", "nba") },
     cbb: { name: "College basketball", page: "/cbb/", load: hoops("/bb-value-board/docs/feed/cbb.json", "cbb") }
   };
@@ -203,7 +196,7 @@
             home: { ab: g.home, name: nick(g.home_name, lg), rec: g.home_record, col: colours(col[g.home]), ln: spread == null ? "" : line(-spread) },
             edge: win == null || proj == null ? null : { home: win, line: (proj >= 0 ? g.home : g.away) + " " + (Math.abs(proj) < 0.05 ? "PK" : "−" + Math.abs(proj).toFixed(1)) },
             mline: spread == null ? "" : (spread >= 0 ? g.home : g.away) + " " + (spread === 0 ? "PK" : "−" + Math.abs(spread)),
-            total: g.market && g.market.total, espnId: lg === "cfb" ? id : null
+            total: g.market && g.market.total, espnId: lg === "cfb" ? id : null, week: g.week
           };
         });
         return liveLines(lg, games);
@@ -279,8 +272,14 @@
     var s = SPORTS[key], now = Date.now();
     var next = games.filter(function (g) { return !isNaN(g.start) && g.start.getTime() > now - 4 * 36e5; }).sort(function (a, b) { return a.start - b.start; });
     if (!next.length) { head.textContent = s.name + ": no games coming up"; strip.innerHTML = '<div class="home-empty">No ' + esc(s.name) + " games on the schedule right now.</div>"; return; }
-    var day = dayKey(next[0].start), list = next.filter(function (g) { return dayKey(g.start) === day; }).slice(0, 12);
-    head.textContent = s.name + ", " + dayName(next[0].start).replace(/^(Today|Tomorrow)$/, function (m) { return m.toLowerCase(); });
+    /* Football: the rest of this week (the board's slate can hold next week too, so the same week number
+       and within 7 days, which also keeps the college bowl weeks to the next 7 days). Basketball: the
+       first day with games. */
+    var day = dayKey(next[0].start), first = next[0];
+    var pool = s.week ? next.filter(function (g) { return g.week === first.week && g.start - first.start < 7 * 864e5; })
+                      : next.filter(function (g) { return dayKey(g.start) === day; });
+    var list = pool.slice(0, 4), oneDay = list.every(function (g) { return dayKey(g.start) === day; });
+    head.textContent = s.week ? s.name + ", this week" : s.name + ", " + dayName(next[0].start).replace(/^(Today|Tomorrow)$/, function (m) { return m.toLowerCase(); });
     strip.innerHTML = list.map(function (g) {
       var started = g.start.getTime() <= now;
       function team(t) {
@@ -291,9 +290,14 @@
         '<div class="wgb-split"><i style="width:' + ((1 - g.edge.home) * 100).toFixed(1) + "%;background:" + g.away.col.bar + '"></i><i style="flex:1;background:' + g.home.col.bar + '"></i></div>' +
         '<div class="row"><span>+EDGE line <b>' + esc(g.edge.line) + "</b></span><span>Total <b>" + esc(g.total == null ? "–" : g.total) + "</b></span></div></div>" :
         '<div class="home-edge"><div class="row"><span>Market line</span><span>Total <b>' + esc(g.total == null ? "–" : g.total) + "</b></span></div></div>";
-      return '<a class="home-game" href="' + esc(g.href) + '"><div class="home-game-top"><b>' + (started ? "Under way" : esc(clock(g.start))) + "</b><span>Matchup ›</span></div>" + team(g.away) + team(g.home) + foot + "</a>";
-    }).join("");
+      return '<a class="home-game" href="' + esc(g.href) + '"><div class="home-game-top"><b>' + (started ? "Under way" : esc((oneDay ? "" : g.start.toLocaleDateString(undefined, { weekday: "short" }) + " ") + clock(g.start))) + "</b><span>Matchup ›</span></div>" + team(g.away) + team(g.home) + foot + "</a>";
+    }).join("") + more(s, pool.length - list.length, next[0].start);
     strip.scrollLeft = 0;
+  }
+
+  function more(s, left, when) {               // the card after the fourth game: opens the sport's matchups page
+    var d = dayName(when), what = s.week ? "this week" : /^(Today|Tomorrow)$/.test(d) ? d.toLowerCase() : "on " + d;
+    return '<a class="home-more" href="' + s.page + '">' + (left > 0 ? "<b>+" + left + "</b><span>more game" + (left === 1 ? "" : "s") + " " + what + "</span>" : "<span>All " + esc(s.name) + " matchups</span>") + "<i>More ›</i></a>";
   }
 
   var current = null, cache = {};
@@ -303,8 +307,7 @@
     Array.prototype.forEach.call(document.querySelectorAll(".home-sports a"), function (a) {
       if (a.getAttribute("data-sport") === key) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
     });
-    all.href = s.page; head.textContent = s.name;
-    var m = document.querySelector('[data-tool="matchups"]'); if (m) m.href = s.page;
+    head.textContent = s.name;
     try { localStorage.setItem("edge-home-sport", key); } catch (e) {}
     if (cache[key]) { draw(key, cache[key]); return; }
     strip.innerHTML = '<div class="home-empty">Loading games…</div>';
