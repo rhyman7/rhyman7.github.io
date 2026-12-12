@@ -87,18 +87,30 @@ under 3 to 1.
 
 ## The menu
 
-Sections, the same on every page: **Matchups, Value Boards, Picks, Results, Learn**, with
-Basketball as a side link (Ryan's call, Nov 28, 2026; it replaced Matchups, Value Boards, Tools,
-Record, Help). On a phone each section opens to one College / NFL switch and that league's pages.
+**Two halves (Ryan's call, Dec 12, 2026; mockup "Two-part site mockup").** Every page is in one of
+them, so nobody has to guess where something lives:
 
-| Section | Pages |
-|---|---|
-| Matchups (College / NFL) | This week, EPA, Weekly edges |
-| Value Boards (College / NFL) | Games, Best bets, Model leans, Players, Props, Team ratings |
-| Picks | Recommended, Parlays, Prop Ladder |
-| Results | Weekly Review, Model record, Past weeks |
-| Learn | Start here, How to read matchups, EPA explained, Ratings explained, Manual |
-| Footer | Status, What's live |
+- **Stats**: matchups, past and upcoming games, EPA, Weekly edges, Learn.
+- **Value Boards**: the boards, Picks, Results, Learn.
+
+The bar's first row: the +EDGE wordmark (opens This week, or Tonight, for the sport), the sport
+picker **CFB · NFL · CBB · NBA** right beside it, and on the right **Value Boards ›** (on the Value
+Boards side, **‹ Stats**). The second row is the half's tabs; a third row lists a tab's pages where
+it has several. The sport and half are remembered, so switching halves keeps the sport. On a phone
+the sport picker gets its own full-width row, the tab rows slide sideways, and the menu button opens
+one sport switch with that sport's Stats and Value Boards pages.
+
+| Half | Tab (football) | Tab (basketball) | Pages |
+|---|---|---|---|
+| Stats | This week | Tonight | Game list, matchup pages, box scores, print packets; NBA Matchup grades |
+| Stats | EPA | Team ratings | |
+| Stats | Weekly edges | Compare | |
+| Stats | Learn | Learn | Start here, How to read, EPA explained, Ratings explained |
+| Value Boards | Boards | Boards | Football: Games, Best bets, Model leans, Players, Props, Team ratings. Basketball: Games, Players, Team ratings |
+| Value Boards | Picks | Picks | Football: Parlays, Prop Ladder. Basketball: Prop picks, Prop Ladder |
+| Value Boards | Results | Results | Football: Picks record, Weekly Review, Model record, Past weeks. Basketball: Model record, Past nights |
+| Value Boards | Learn | Learn | Start here, Manual, Ratings explained (football) |
+| Footer | | | Status, What's live |
 
 ## Using it on a page
 

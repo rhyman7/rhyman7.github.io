@@ -331,6 +331,30 @@ league is left out of that league's row and phone-menu group. Where one page's a
 another's folder (the matchup grades page inside the NBA board's), the exact match is marked current.
 
 
+## The two-part bar (Dec 12, 2026)
+
+Ryan's plan "Stats | Value Boards" (Project doc `claude/plan-two-part-redesign-2026-12-12.md`;
+mockup: Design canvas "Two-part site mockup"). It replaces "The one-site bar", "The menu" and
+"Basketball in the bar" above where they differ. DESIGN.md, "The menu", has the table.
+
+- **`site-bar.js` `shell()`** draws it for every page loading `data-shell="2"` (all of them).
+  `SPORTS`, `statsTabs()` and `boardTabs()` are the whole site map; `locate()` says which half, sport
+  and tab a page is in. A page added, renamed or moved is changed there and nowhere else.
+- **Remembered:** `localStorage` `edge-sport` and `edge-half` (wrapped in try/catch). The first
+  visit falls back to the old `wgb-league` key, then NFL. Pages that serve every sport (Parlays,
+  Prop Ladder, the Weekly Review, Picks record, the manual, Start here) open on the sport last picked;
+  Start here opens in the half last visited.
+- **Matchup grades** (`/bb-value-board/docs/nba/matchups.html`) is on Stats under Tonight, not a tab
+  (Ryan's calls: basketball tabs option A, Matchup grades on Stats).
+- **Ratings explained** is in Learn on both halves.
+- **Basketball** left the bar; `/basketball/` now forwards to `/nba/` (meta refresh and
+  `location.replace`, `noindex`) so old links work. The Smoke test no longer checks it.
+- A value board changes view by `#hash` without a reload and its views sit under two tabs (Boards;
+  Results for `#model` and `#history`), so on a board the bar is rebuilt on each hash change.
+- **After a change here,** check the scheduled tasks' wording, Start here's "Where to go" list
+  (grouped Stats / Value Boards by `data-when`), and the value boards' manual still name the pages
+  correctly.
+
 ## The +EDGE name and wordmark (Nov 28, 2026)
 
 Ryan is branding the whole project **+EDGE** (domain bought: positiveedgesports.com) and is taking
