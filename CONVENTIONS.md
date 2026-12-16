@@ -260,6 +260,15 @@ the control, not the button.
   board build read a list (ESPN, or the NBA's official report); amber when it carried the last
   list read; red when it had none and built on full rosters. The count file does not exist until
   the first build after bb-value-board #90, and its absence is not an error.
+- **NBA props: closing snapshot (Dec 15, 2026, open item A3).** Reads `games[].picks`, `picks_closed`
+  and `close_read` from `/bb-value-board/docs/nba/props_coverage.json` for tonight's games (tip within 18
+  hours ahead or 6 hours past). Same rule as bb-value-board `scripts/props_coverage.judge` (change both
+  together): red when a game with tracked props has tipped with none closed, amber when a tipped game has
+  only some closed (expected now and then, when a line comes down before tip), green otherwise; games
+  with no tracked props don't count. The NBA game-by-game table has a "Tracked props closed" column.
+  Replaces the pre-B6 row that always said closes weren't kept. The college snapshots row's hint says
+  that only the Saturday kickoff-wave runs take a college close, so games on other days (most bowls
+  included) show amber "no close"; the NFL closing clock (fix C1) covers NFL only.
 - **NFL strength ratings and referees (Dec 3, 2026, fix C6).** Two rows read `sources` in the NFL
   dashboard's `data.json` (written by its build): *Strength ratings* is green when SoS/SRS came
   from PFR's standings page and amber when the build computed them from scores (`sources.ratings`

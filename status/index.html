@@ -385,7 +385,7 @@ function propsGroup(d) {
                     none ? `${none} game${none > 1 ? "s" : ""} had no props posted` : ""].filter(Boolean).join(" · ");
     g.push(row(state, `${nm} props: snapshots by game`,
                lg === "nfl" ? "Player props Action: pricing on the daily run (games inside 3 days), close 30 to 8 minutes before kickoff from the Watchdog"
-                            : "College props Action: daily (next 40 h) and Saturday kickoff-wave runs (next 5 h)",
+                            : "College props Action: daily (next 40 h) and Saturday kickoff-wave runs (next 5 h); games on other days, most bowls included, get no close",
                `Week ${wk}: ${priced} of ${dueP.length} games due are priced · ${closed} of ${started.length} kicked-off games closed`, detail));
     const built = when(b.board_built), newest = when(b.newest_price);
     const active = games.some((x) => { const k = when(x.kickoff); return k && k > now && k - now <= rules[lg].pricing_hours * H; });
@@ -411,7 +411,9 @@ function propsGroup(d) {
       `<thead><tr><th>Game</th><th>Kickoff (ET)</th>${lg === "nfl" ? "<th>Opening</th>" : ""}<th>Pricing</th><th>Closing</th></tr></thead><tbody>${rowsH}</tbody></table></div></details>`);
   }
   g.push(nbaInjuryRow(d.nbaFeed, d.nbaInjLast));
-  // NBA (bb-value-board): lines by game; no closing prices until fix B6
+  // NBA (bb-value-board): lines by game, and closing prices for the tracked props (fix B6, Dec 5, 2026;
+  // the Watchdog starts the pre-tip loop that takes them since H20, Dec 14). Close rule = bb-value-board
+  // scripts/props_coverage.judge: change both together.
   const n = d.nbaCov;
   if (!ok(n)) g.push(missing("NBA props: lines by game", "bb-value-board docs/nba/props_coverage.json", n));
   else {
@@ -423,10 +425,29 @@ function propsGroup(d) {
     g.push(row(miss.length ? "bad" : "ok", "NBA props: lines by game", "board build (late afternoon) and the pre-tip loop",
                soon.length ? `Tonight: ${have} of ${soon.length} games have prop lines` : "No NBA games tonight",
                (miss.length ? `no lines near tip: ${miss.map(([x]) => x.label).join(", ")} · ` : "") + `${reads} read by the pre-tip loop · newest ${stamp(when(n.newest_price))}${built ? `, board built ${stamp(built)}` : ""}`));
-    g.push(row("warn", "NBA props: closing snapshot", "not recorded until fix B6", "No closing prices are kept yet",
-               "pricing is read at each board build and by the pre-tip loop for games with none"));
-    if (soon.length) tables.push(`<details class="games"${miss.length ? " open" : ""}><summary>NBA tonight, game by game</summary><div class="scroll"><table><thead><tr><th>Game</th><th>Tip (ET)</th><th>Players with lines</th><th>Pre-tip read</th></tr></thead><tbody>` +
-      soon.map(([x, s, tip]) => `<tr><td>${esc(x.label)}</td><td>${esc(et(tip))}</td><td class="${s === "ok" ? "c-ok" : s === "missing" ? "c-bad" : "c-dim"}">${s === "pending" ? "due later" : esc(x.players_with_lines)}</td><td class="c-dim">${esc(x.pretip_read ? et(when(x.pretip_read)) : "none")}</td></tr>`).join("") + `</tbody></table></div></details>`);
+    const cst = (x, tip) => { const p = x.picks || 0, c = x.picks_closed || 0;
+      return !p ? "no_picks" : c >= p ? "ok" : (tip && tip > now) ? "pending" : c ? "partial" : "missed"; };
+    const withP = soon.filter(([x]) => x.picks), tipped = withP.filter(([, , tip]) => tip && tip <= now);
+    const cs = tipped.map(([x, , tip]) => [x, cst(x, tip)]);
+    const cMiss = cs.filter(([, s]) => s === "missed"), cPart = cs.filter(([, s]) => s === "partial");
+    const tot = (a) => a.reduce((t, [x]) => t + (x.picks || 0), 0), shut = (a) => a.reduce((t, [x]) => t + Math.min(x.picks_closed || 0, x.picks || 0), 0);
+    const lastRead = withP.map(([x]) => when(x.close_read)).filter(Boolean).sort((a, b) => b - a)[0];
+    const cHint = "the pre-tip loop reads a closing price for each tracked prop shortly before tip (started by the Watchdog)";
+    g.push(row(cMiss.length ? "bad" : cPart.length ? "warn" : "ok", "NBA props: closing snapshot", cHint,
+               !withP.length ? "No tracked props tonight"
+                 : !tipped.length ? `Tonight: ${tot(withP)} tracked props in ${withP.length} game${withP.length > 1 ? "s" : ""}, closes due before tip`
+                 : `Tonight: ${shut(withP)} of ${tot(withP)} tracked props closed · ${tipped.length} of ${withP.length} games tipped`,
+               [cMiss.length ? `tipped with no close: ${cMiss.map(([x]) => x.label).join(", ")}` : "",
+                cPart.length ? `some closed: ${cPart.map(([x]) => `${x.label} (${x.picks_closed} of ${x.picks})`).join(", ")}` : "",
+                !tipped.length && withP.length ? "none tipped yet" : "",
+                lastRead ? `last close read ${stamp(lastRead)}` : ""].filter(Boolean).join(" · ")));
+    if (soon.length) tables.push(`<details class="games"${miss.length ? " open" : ""}><summary>NBA tonight, game by game</summary><div class="scroll"><table><thead><tr><th>Game</th><th>Tip (ET)</th><th>Players with lines</th><th>Pre-tip read</th><th>Tracked props closed</th></tr></thead><tbody>` +
+      soon.map(([x, s, tip]) => `<tr><td>${esc(x.label)}</td><td>${esc(et(tip))}</td><td class="${s === "ok" ? "c-ok" : s === "missing" ? "c-bad" : "c-dim"}">${s === "pending" ? "due later" : esc(x.players_with_lines)}</td><td class="c-dim">${esc(x.pretip_read ? et(when(x.pretip_read)) : "none")}</td>` +
+        (() => { const c = cst(x, tip), cr = when(x.close_read), of = `${x.picks_closed || 0} of ${x.picks}`;
+          return c === "no_picks" ? `<td class="c-dim">no tracked props</td>`
+            : c === "pending" ? `<td class="c-dim">${esc(of)}, due before tip</td>`
+            : c === "missed" ? `<td class="c-bad">${esc(of)}, missed</td>`
+            : `<td class="${c === "ok" ? "c-ok" : "c-warn"}">${esc(of + (cr ? ", " + et(cr, { weekday: undefined }) : ""))}</td>`; })() + `</tr>`).join("") + `</tbody></table></div></details>`);
   }
   // the Watchdog backs up the daily Player props run (12:47 UTC)
   if (propsDaily) {
