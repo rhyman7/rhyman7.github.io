@@ -356,7 +356,8 @@ mockup: Design canvas "Two-part site mockup"). It replaces "The one-site bar", "
   visit falls back to the old `wgb-league` key, then NFL. Pages that serve every sport (Parlays,
   Prop Ladder, the Weekly Review, Picks record, the manual, Start here) open on the sport last picked;
   Start here opens in the half last visited.
-- **Matchup grades** (`/bb-value-board/docs/nba/matchups.html`) is on Stats under Tonight, not a tab
+- **Matchup grades** (`/bb-value-board/docs/nba/matchups.html`, and college's
+  `/bb-value-board/docs/cbb/matchups.html` from Dec 16, 2026) is on Stats under Tonight, not a tab
   (Ryan's calls: basketball tabs option A, Matchup grades on Stats).
 - **Ratings explained** is in Learn on both halves.
 - **Basketball** left the bar; `/basketball/` now forwards to `/nba/` (meta refresh and
