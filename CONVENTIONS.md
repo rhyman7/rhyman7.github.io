@@ -214,6 +214,9 @@ the control, not the button.
   added, renamed or removed, update "Where to go" with the hub cards. The fuller explanations stay
   where they are (EPA Explained, Ratings Explained, How to Read Matchups, the value boards'
   manual); this page defines and points.
+- **Model chance (Dec 16, 2026, fix A6):** the Prop Ladder's number is "Model chance" (renamed
+  from "True prob" on Dec 3; it isn't proven). Its term is `#model-chance`; `#true-probability`
+  stays as a short pointer to it, and `glossary.js` links both words to `model-chance`.
 
 ## Glossary hints (`glossary.js`, added Nov 25, 2026)
 
