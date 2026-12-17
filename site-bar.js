@@ -146,6 +146,7 @@
     var r = { half: null, sport: null, tab: null, board: false, mem: memSport };
     var file = p.replace(/^.*\//, "") || "index.html";
     if (at("/bb-value-board/docs/nba/matchups.html")) { r.half = "stats"; r.sport = "nba"; r.tab = "week"; }   // Matchup grades sits on Stats (Ryan's call, Dec 12, 2026)
+    else if (at("/bb-value-board/docs/cbb/matchups.html")) { r.half = "stats"; r.sport = "cbb"; r.tab = "week"; }   // college Matchup grades, the same (Dec 16, 2026)
     else ORDER.forEach(function (sp) {
       if (r.half || !at(SPORTS[sp].stats)) return;
       r.half = "stats"; r.sport = sp;
