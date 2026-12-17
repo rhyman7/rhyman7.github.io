@@ -18,11 +18,15 @@ or what to do next.
    explainers sit in the reading width inside it (`wgb-read`, 760px). Nothing is centred, except the home page's
    wordmark and button (Ryan's call, Nov 28, 2026).
 2. **One title block,** first thing on every page (`wgb-title`):
-   - a small section label saying where you are (`wgb-eyebrow`: "Matchups · NFL");
+   - a small section label naming the half of the site and the sport, as the site bar files the page
+     (`wgb-eyebrow`: "Stats · NFL", "Value Boards · NBA", "Results · CFB", "Learn · CBB", "Picks");
    - the page title (`wgb-h1`, 48px, 28px on a phone), in sentence case, never all capitals, and
      naming the page, not just the week ("NFL value board, Week 12", not "Week 12");
    - one plain sentence saying what the page is for (`wgb-lede`);
-   - a "New here? How to read this page" link (`wgb-how`) to the page's explainer.
+   - no "New here?" link to another page: the bar's Learn tab holds the explainers (Dec 12-16, 2026,
+     two-part redesign). The `wgb-how` spot holds a jump to the page's own help ("How to read this
+     page ↓", Parlays, the Prop Ladder, Matchup grades) or a related page ("Matchup grades for
+     tonight ›" on NBA Tonight and matchup pages), or nothing.
 3. **No header rows of a page's own.** The bar is the only header. A week picker, a search box
    and filters go in the controls row under the title (`wgb-controls`).
 4. **Summary first.** A page with a lot on it opens with up to four number tiles (`wgb-tiles`) and
@@ -119,11 +123,10 @@ one sport switch with that sport's Stats and Value Boards pages.
 <main class="wgb-page">
   <div class="wgb-title">
     <div>
-      <div class="wgb-eyebrow">Matchups · NFL</div>
+      <div class="wgb-eyebrow">Stats · NFL</div>
       <h1 class="wgb-h1">NFL matchups, Week 12</h1>
       <p class="wgb-lede">16 games. Pick a game to see both teams' stats, injuries and the betting line.</p>
     </div>
-    <a class="wgb-how" href="how-to-read.html">New here? How to read this page</a>
   </div>
   <div class="wgb-controls"> … </div>
   …
