@@ -5,20 +5,25 @@ whenever a convention changes.
 
 - Live site: https://rhyman7.github.io/ (GitHub Pages, branch `main`, repo root): the hub page
   `index.html`, the site bar `site-bar.js`, and the logos in `img/`.
-- It's the hub for all of Ryan's football pages (one site, Ryan's call Nov 20, 2026): the matchup
-  dashboards and the value boards, Parlays and Weekly Review in
-  [rhyman7/fb-value-board](https://github.com/rhyman7/fb-value-board). The dashboards have their own repos and
+- It's the hub for all of Ryan's football and basketball pages (one site, Ryan's call Nov 20, 2026;
+  basketball in the bar since Dec 12, 2026): the matchup dashboards, the football value boards, Parlays
+  and Weekly Review in [rhyman7/fb-value-board](https://github.com/rhyman7/fb-value-board), the basketball
+  value boards in [rhyman7/bb-value-board](https://github.com/rhyman7/bb-value-board) and the Prop Ladder in
+  [rhyman7/prop-ladder](https://github.com/rhyman7/prop-ladder). The dashboards have their own repos and
   CONVENTIONS.md: [rhyman7/nfl](https://github.com/rhyman7/nfl) (served at `/nfl/`),
-  [rhyman7/cfb](https://github.com/rhyman7/cfb) (served at `/cfb/`) and
-  [rhyman7/nba](https://github.com/rhyman7/nba) (served at `/nba/`).
+  [rhyman7/cfb](https://github.com/rhyman7/cfb) (served at `/cfb/`),
+  [rhyman7/nba](https://github.com/rhyman7/nba) (served at `/nba/`) and
+  [rhyman7/cbb](https://github.com/rhyman7/cbb) (served at `/cbb/`).
 
 ## How changes get made
 
-- **Pull requests, merged after checks.** Don't push hand edits straight to `main`: `main`
-  is the live site. Open a pull request (one topic per PR), run the checks in "Testing a
-  change", and merge it yourself once they pass (squash, delete the branch). Then tell Ryan in
-  a line or two what went live, with the PR link. If a check fails, don't merge: fix it, or
-  leave the PR open and tell Ryan why.
+- **Pull requests, merged by Ryan (Dec 18, 2026).** Don't push hand edits straight to `main`:
+  `main` is the live site. Open a pull request (one topic per PR), run the checks in "Testing a
+  change", and leave it for Ryan to merge: his merge is the approval. Tell him in a line or two
+  what it changes, with the PR link, and say so if a check fails. The one exception is a
+  scheduled task, which merges its own data-file pull requests under its task file once the
+  checks pass. Until Dec 18, 2026 this bullet said "merge it yourself"; in practice Ryan merged,
+  and bb-value-board's rule already said so.
 - **Branches.** The repo deletes a pull request's branch when it merges (Settings, Nov 3,
   2026). For leftovers, run the **Delete merged branches** Action (`delete-merged-branches.yml`)
   by hand: dry run first (the default), then untick it. It only deletes branches with nothing
@@ -27,8 +32,8 @@ whenever a convention changes.
   live page. If something broke, revert right away (a revert PR, merged the same way) and
   tell Ryan.
 - **Ask first** if anything is unclear or a change could break the live site.
-- **Out of scope here:** prediction and betting-model work belongs in the separate CFB/NFL
-  Model project.
+- **Out of scope here:** prediction and betting-model work belongs in rhyman7/fb-value-board (football) and
+  rhyman7/bb-value-board (basketball); one claude.ai Project, "CFB/NFL Model", covers every repo.
 
 ## Page
 
