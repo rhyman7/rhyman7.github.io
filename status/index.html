@@ -110,7 +110,7 @@
 "use strict";
 /* Site status: reads the live files each site publishes and judges them against simple rules.
    Every address is on this origin (rhyman7.github.io), except the GitHub Actions list, which uses
-   GitHub's public API (60 requests an hour without signing in; this page makes five per load).
+   GitHub's public API (60 requests an hour without signing in; this page makes twelve per load).
    To add a check: fetch the file in load() and push a row in build(). */
 const H = 3600e3;
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -221,6 +221,7 @@ async function load() {
     ladder: get("/prop-ladder/results.json"),
     cov: get("/fb-value-board/docs/props/coverage.json"), nbaCov: get("/bb-value-board/docs/nba/props_coverage.json"),
     nbaFeed: get("/bb-value-board/docs/feed/nba.json"), nbaInjLast: get("/bb-value-board/docs/nba/injuries_last.json"),
+    cbbFeed: get("/bb-value-board/docs/feed/cbb.json"), nbaDash: get("/nba/data/data.json"), cbbDash: get("/cbb/data/data.json"),
   };
   const out = {};
   await Promise.all(Object.keys(p).map(async (k) => { out[k] = await p[k]; }));
@@ -296,7 +297,7 @@ function build(d) {
   g.push(ok(d.feedCfb) ? timed("College Value Board, last build", "the Update college board Action", when(d.feedCfb.generated), 26, 50, `Week ${d.feedCfb.week}`) : missing("College Value Board, last build", "docs/feed/cfb.json", d.feedCfb));
   g.push(resultsRow("NFL", d.feedNfl));
   g.push(resultsRow("College", d.feedCfb));
-  g.push(ok(d.moves) ? timed("Market lines", "the Market lines Action and its backup task; bets are priced off these", when(d.moves.lines_as_of || d.moves.at), 10, 26) : missing("Market lines", "docs/moves.json", d.moves));
+  g.push(ok(d.moves) ? timed("Market lines", "the Market lines Action, backed up by the Watchdog; bets are priced off these", when(d.moves.lines_as_of || d.moves.at), 10, 26) : missing("Market lines", "docs/moves.json", d.moves));
   for (const [nm, r, feed] of [["NFL", d.recNfl, d.feedNfl], ["College", d.recCfb, d.feedCfb]]) {
     if (!ok(r)) { g.push(missing(`Recommended list, ${nm}`, "docs/recommended", r)); continue; }
     const t = when(r.built), behind = ok(feed) && when(feed.generated) && t && (when(feed.generated) - t) > 2 * H;
@@ -310,13 +311,29 @@ function build(d) {
   g = [];
   for (const [nm, r, wk] of [["NFL", d.revNfl, nflWeek], ["College", d.revCfb, cfbWeek]]) {
     if (!ok(r) || !(r.weeks || []).length) { g.push(missing(`Weekly Review, ${nm}`, "review/data", r)); continue; }
-    const last = r.weeks[r.weeks.length - 1], want = wk == null ? null : wk - 1;
+    // B12 (Dec 19, 2026): college goes from week 15 (regular season) to week 20 (bowls and the CFP,
+    // fix H1), so the week before 20 is 15; week 20 is reviewed each Monday as it is played (U3).
+    const post = nm === "College" && wk != null && wk > 15;
+    const last = r.weeks[r.weeks.length - 1], want = wk == null ? null : post ? 15 : wk - 1;
     const late = want != null && last.week < want;
     g.push(row(late ? "warn" : "ok", `Weekly Review, ${nm}`, nm === "NFL" ? "the Tuesday review task" : "the Monday review task",
-               `Latest week reviewed: ${last.week}`, late ? `Week ${want} is finished but not reviewed yet (normal until the review task has run)` : `${last.read_games || 0} games written up`));
+               `Latest week reviewed: ${last.week}`, late ? `Week ${want} is finished but not reviewed yet (normal until the review task has run)`
+                 : post && last.week < 20 ? "bowls and the CFP are reviewed each Monday as week 20" : `${last.read_games || 0} games written up`));
   }
   g.push(ok(d.ladder) ? timed("Prop Ladder results", "the Prop Ladder refresh Action", when(d.ladder.updatedAt), 60, 120, `${d.ladder.pending} pending`) : missing("Prop Ladder results", "prop-ladder/results.json", d.ladder));
   groups.push(["Weekly Review and Prop Ladder", g]);
+
+  // ---- Basketball (B12, Dec 19, 2026). The boards (Update NBA and college boards) and both dashboards
+  // (rebuild-data) run four times a day, about 9 hours apart overnight: amber after 10 h, red after 26 h.
+  g = [];
+  const bbHint = "the Update NBA and college boards Action, four times a day";
+  g.push(ok(d.nbaFeed) ? timed("NBA Value Board, last build", bbHint, when(d.nbaFeed.generatedAt), 10, 26) : missing("NBA Value Board, last build", "bb-value-board docs/feed/nba.json", d.nbaFeed));
+  g.push(ok(d.cbbFeed) ? timed("College basketball Value Board, last build", bbHint, when(d.cbbFeed.generatedAt), 10, 26, `${(d.cbbFeed.games || []).length} games`)
+                       : missing("College basketball Value Board, last build", "bb-value-board docs/feed/cbb.json", d.cbbFeed));
+  for (const [nm, x, path, hint] of [["NBA dashboard", d.nbaDash, "/nba/data/data.json", "the NBA dashboard rebuild Action, four times a day"],
+                                     ["College basketball dashboard", d.cbbDash, "/cbb/data/data.json", "the CBB dashboard rebuild Action, four times a day"]])
+    g.push(ok(x) ? timed(nm, hint, when(x.generatedAt), 10, 26, `through ${x.throughDate}, slate ${x.slateDate}`) : missing(nm, path, x));
+  groups.push(["Basketball", g]);
   groups.push(propsGroup(d));
   return groups;
 }
@@ -463,14 +480,23 @@ function propsGroup(d) {
 
 // The latest run of every workflow in each repo, from GitHub's public API.
 async function actions() {
-  const repos = ["fb-value-board", "nfl", "cfb", "prop-ladder", "rhyman7.github.io"], rows = [];
+  // B12 (Dec 19, 2026): basketball repos added; the two busy repos also read their latest scheduled and
+  // hand-started runs (a plain 100 runs reach back only about 4 hours in fb-value-board), and the newest
+  // run of each workflow across those lists is judged. 12 requests a load.
+  const repos = ["fb-value-board", "bb-value-board", "nfl", "cfb", "nba", "cbb", "prop-ladder", "rhyman7.github.io"], rows = [];
+  const busy = ["fb-value-board", "bb-value-board"];
   await Promise.all(repos.map(async (repo) => {
     try {
-      const r = await fetch(`https://api.github.com/repos/rhyman7/${repo}/actions/runs?per_page=60`, { headers: { Accept: "application/vnd.github+json" } });
-      if (r.status === 403 || r.status === 429) { rows.push(row("warn", repo, "GitHub Actions", "GitHub's hourly limit for anonymous requests is used up", "reload in a while")); return; }
-      if (!r.ok) { rows.push(row("warn", repo, "GitHub Actions", `Could not be read (HTTP ${r.status})`)); return; }
+      const qs = ["per_page=100"].concat(busy.includes(repo) ? ["per_page=100&event=schedule", "per_page=100&event=workflow_dispatch"] : []);
+      const rs = await Promise.all(qs.map((q) => fetch(`https://api.github.com/repos/rhyman7/${repo}/actions/runs?${q}`, { headers: { Accept: "application/vnd.github+json" } })));
+      if (rs.some((r) => r.status === 403 || r.status === 429)) { rows.push(row("warn", repo, "GitHub Actions", "GitHub's hourly limit for anonymous requests is used up", "reload in a while")); return; }
+      const bad = rs.find((r) => !r.ok);
+      if (bad) { rows.push(row("warn", repo, "GitHub Actions", `Could not be read (HTTP ${bad.status})`)); return; }
+      const all = new Map();
+      for (const r of rs) for (const x of (await r.json()).workflow_runs || []) all.set(x.id, x);
+      const runs = [...all.values()].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
       const seen = new Map();
-      for (const x of (await r.json()).workflow_runs || []) {
+      for (const x of runs) {
         if (!seen.has(x.name)) seen.set(x.name, x);
         if (((repo === "nfl" && x.name === "Fetch injuries") || (repo === "cfb" && x.name === "Fetch availability"))   // fix C7
             && x.conclusion === "success" && !lastOk[x.name]) lastOk[x.name] = new Date(x.updated_at || x.created_at);
