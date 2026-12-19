@@ -255,9 +255,10 @@ the control, not the button.
 - It keeps nothing: on each load the browser reads the small files each site publishes
   (dashboards' `data.json`, `epa.json`, `injuries.json`, college `availability.json` and
   `overrides/qb_starters.json`; the value boards' `docs/feed/*.json`, `docs/moves.json`,
-  `docs/recommended/*.js`, `review/data/*/index.json`; Prop Ladder's `results.json`) and the
-  latest run of each GitHub Action from GitHub's public API (five requests a load, 60 an hour
-  allowed without signing in). It never loads the value boards' own multi-megabyte `data.json`.
+  `docs/recommended/*.js`, `review/data/*/index.json`; Prop Ladder's `results.json`; the basketball
+  boards' `docs/feed/nba.json` and `cbb.json` and the NBA and CBB dashboards' `data.json`) and the
+  latest run of each GitHub Action from GitHub's public API (twelve requests a load, 60 an hour
+  allowed without signing in, so about five loads an hour). It never loads the value boards' own multi-megabyte `data.json`.
 - Each row is green, amber or red from rules in the page's `build()`: a file's age against how
   often its job runs, and week numbers that must agree (the board feed's `week` against the
   dashboard's, the EPA file's against the stats, the quarterback list's against the stats). The
@@ -302,6 +303,16 @@ the control, not the button.
   Sunday 06:00 ET, when the reports are posted. Outside a game week they are never worse than
   amber. The Watchdog in rhyman7/fb-value-board (`scripts/watchdog.py`, `INJURY_FILES`) raises the
   same gaps by email: change both together. (The college tags once went 55 hours, Nov 29 - Dec 1.)
+- **Basketball and the Actions panel (Dec 19, 2026, Review item B12).** A *Basketball* group has four
+  rows: the NBA and college basketball Value Boards' last build (`generatedAt` in bb-value-board
+  `docs/feed/nba.json` and `cbb.json`) and the NBA and CBB dashboards (`generatedAt`, `throughDate`,
+  `slateDate` in `/nba/data/data.json` and `/cbb/data/data.json`). All four run four times a day, about
+  9 hours apart overnight: amber after 10 hours, red after 26. The GitHub Actions panel reads all eight
+  public repos (fb-value-board, bb-value-board, nfl, cfb, nba, cbb, prop-ladder, this one), each repo's
+  latest 100 runs, and for fb-value-board and bb-value-board also their latest 100 scheduled and 100
+  hand-started runs (a plain 100 reach back only about 4 hours in fb-value-board); the newest run of each
+  workflow across the lists is judged. The college Weekly Review row treats week 15 as the week before 20
+  (bowls and the CFP, reviewed each Monday as week 20). The Market lines row's backup is the Watchdog.
 - **Keep it in step:** if a data file, a field it reads (`generatedAt`, `week`, `throughWeek`,
   `currentWeek`, `generated`, `built`, `lines_as_of`, `fetched`, `checked`, `updatedAt`) or a job's
   schedule changes in any of the repos, update the row here in the same change. A new job that
