@@ -135,7 +135,16 @@
       ["learn", "Learn", [["Start here", "/start/"]]]];
   }
   var FOOT = [["Status", "/status/"], ["What's live", "/fb-value-board/docs/whats-live/"]];   // small print under every page and the phone menu
-  var HASH_HOOKED = false, ON_HASH = null;
+  var HASH_HOOKED = false, ON_HASH = null, ON_LADDER = null;
+  /* The Prop Ladder's ladder views (not plays.html or Results) name their sport in the hash (#sport=NFL ...).
+     The bar follows that sport and its picker keeps you on the ladder (review item B18, Dec 19, 2026). */
+  var PL_SPORT = { cfb: "CFB", nfl: "NFL", cbb: "NCAAB", nba: "NBA" };
+  function onLadder() { var p = location.pathname; return p.indexOf("/prop-ladder/") === 0 && /\/(index\.html)?$/.test(p); }   // the ladder views (/, fixed/, wide/, pinnacle/), not plays.html or results.html
+  function ladderSport() {
+    var m = /(?:^#|&)sport=([^&]*)/.exec(location.hash || ""), v = m ? decodeURIComponent(m[1]) : "";
+    for (var k in PL_SPORT) if (PL_SPORT[k] === v) return k;
+    return null;
+  }
 
   /* Where this page sits: { half, sport, tab, board } (board: a value board, whose views change by #hash). */
   function locate() {
@@ -156,7 +165,7 @@
     if (r.half) return r;
     if (at("/fb-value-board/docs/parlays") || at("/prop-ladder/")) {
       r.half = "boards"; r.tab = /results\.html$/.test(p) ? "results" : "picks";
-      r.sport = at("/prop-ladder/") ? memSport : (SPORTS[memSport].football ? memSport : "nfl");
+      r.sport = at("/prop-ladder/") ? ((onLadder() && ladderSport()) || memSport) : (SPORTS[memSport].football ? memSport : "nfl");
     } else if (at("/fb-value-board/docs/recommended") || at("/fb-value-board/review/")) {
       r.half = "boards"; r.tab = "results"; r.sport = SPORTS[memSport].football ? memSport : "nfl";
     } else if (at("/fb-value-board/docs/manual/")) {
@@ -196,6 +205,7 @@
       return true;
     }
     function sportHref(sp) {                                           // the same place for another sport, or that half's first page
+      if (onLadder()) return location.pathname + "#sport=" + PL_SPORT[sp];   // B18: stay on the Prop Ladder view, in the other sport
       var list = here.half === "boards" ? boardTabs(sp) : statsTabs(sp), key = here.tab || (here.half === "boards" ? "boards" : "week"), t = list[0];
       list.forEach(function (x) { if (x[0] === key) t = x; });
       return t[2][0][1];
@@ -341,6 +351,8 @@
        Results for Model record and Past weeks), so there the bar is rebuilt on each change.
        Everywhere else a hash change only re-marks the current link. */
     ON_HASH = function () {
+      // B18: on the Prop Ladder a new #sport= (a picker link) is a new sport: the ladder reads its hash only on load
+      if (onLadder() && ladderSport() && ladderSport() !== here.sport) { location.reload(); return; }
       if (!here.board) { mark(); return; }
       var open = nav.classList.contains("wgb-open");
       if (nav.parentNode) nav.parentNode.removeChild(nav);
@@ -348,7 +360,21 @@
       shell();
       if (open) { var n = document.getElementById("wgb-bar"); if (n) n.classList.remove("wgb-open"); }
     };
-    if (!HASH_HOOKED) { HASH_HOOKED = true; window.addEventListener("hashchange", function () { if (ON_HASH) ON_HASH(); }); }
+    if (!HASH_HOOKED) {
+      HASH_HOOKED = true;
+      window.addEventListener("hashchange", function () { if (ON_HASH) ON_HASH(); });
+      // B18: the ladder's own sport pills rewrite the hash without a hashchange; after a click there, redraw the bar if the sport changed
+      if (onLadder()) document.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest("#wgb-bar")) return;   // the bar's own picker reloads the page (ON_HASH)
+        setTimeout(function () { if (ON_LADDER) ON_LADDER(); }, 0);
+      });
+    }
+    ON_LADDER = function () {
+      if (!onLadder() || !ladderSport() || ladderSport() === here.sport) return;
+      if (nav.parentNode) nav.parentNode.removeChild(nav);
+      if (style.parentNode) style.parentNode.removeChild(style);
+      shell();
+    };
 
     function foot() {                                                 // Status and What's live, in small print under every page
       if (document.getElementById("wgb-foot")) return;
