@@ -59,8 +59,10 @@ CONVENTIONS.md.
 
 ## Words
 
-- **Keep the site's own terms** (True prob, Fair odds, EV per $1, Rung, Anchor, Typical, Floor).
-  Ryan's call, Nov 28, 2026. `/start/` defines them and `glossary.js` marks them.
+- **Keep the site's own terms** (Model chance, Fair odds, EV per $1, Rung, Anchor, Typical, Floor).
+  Ryan's call, Nov 28, 2026. "Model chance" replaced "True prob" (Prop Ladder Dec 16, review item A6; the
+  football boards Dec 19, review item B16); `/start/` keeps `#true-probability` as a pointer. `/start/` defines
+  them and `glossary.js` marks them.
 - Sentence case for titles, headings, menu items and buttons ("Weekly edges", "Team ratings").
 - Browser tab titles: "Page · +EDGE".
 - A page's one sentence is written for someone who has never seen the site.
@@ -205,14 +207,14 @@ blocks 12px. (Under the +EDGE look this replaces rule 6's single 6px radius.)
 | Jump chips | `wgb-jump` | Sticky row of section links at the top of a long page |
 | Section card | `wgb-panel`, `wgb-panel-h` | One block of a page, heading with a note on the right |
 | Offense vs defense | `wgb-ovd` | Value and rank each side, the stat in the middle, bars under; the better-ranked side lights up |
-| +EDGE price | `wgb-pair`, `wgb-price`, `wgb-prob`, `wgb-kv` | One side of one market: True prob with a bar, Fair odds, market price, EV per $1 |
+| +EDGE price | `wgb-pair`, `wgb-price`, `wgb-prob`, `wgb-kv` | One side of one market: Model chance with a bar, Fair odds, market price, EV per $1 |
 | Game card | `wgb-game` | Two team rows with market boxes, a +EDGE strip (win chance split, model line), a footer |
 | Player initials | `wgb-av` | A player, in team colour |
 | More headers | `wgb-more` | Extra sections closed until tapped, so a page shows the main things first |
 
 **What stays out.** No league or team logos and no player headshots (team colour blocks and initials
 instead). No sportsbook names, sportsbook ads or buttons that send people to bet. Market prices are
-labelled "Market". The site's words stay: True prob, Fair odds, EV per $1.
+labelled "Market". The site's words stay: Model chance, Fair odds, EV per $1.
 
 **Order the pages move** (Nov 29, 2026 plan): home, NFL and college matchups and game pages, value
 boards, EPA / Weekly edges, Picks, Results, basketball, Learn. Each gets a desktop and phone
