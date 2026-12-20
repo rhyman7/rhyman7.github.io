@@ -372,6 +372,12 @@ mockup: Design canvas "Two-part site mockup"). It replaces "The one-site bar", "
   visit falls back to the old `wgb-league` key, then NFL. Pages that serve every sport (Parlays,
   Prop Ladder, the Weekly Review, Picks record, the manual, Start here) open on the sport last picked;
   Start here opens in the half last visited.
+- **Prop Ladder follows its own sport (Dec 19, 2026, review item B18).** On the ladder views
+  (`/prop-ladder/`, `fixed/`, `wide/`, `pinnacle/`; not `plays.html` or `results.html`) the picker
+  highlights the sport in the page's `#sport=` (NFL, CFB, NBA, NCAAB), and each sport link stays on
+  the same view (`#sport=X`, which reloads the page, since the ladder reads its hash only on load).
+  The ladder's own sport pills redraw the bar after a click. Before, the picker showed the sport
+  last visited and sent CFB/NFL to Parlays and CBB/NBA to Prop picks.
 - **Matchup grades** (`/bb-value-board/docs/nba/matchups.html`, and college's
   `/bb-value-board/docs/cbb/matchups.html` from Dec 16, 2026) is on Stats under Tonight, not a tab
   (Ryan's calls: basketball tabs option A, Matchup grades on Stats).
