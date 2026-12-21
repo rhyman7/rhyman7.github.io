@@ -161,6 +161,9 @@ function timed(what, hint, d, warnH, badH, extra) {
 // run (filled in by actions()), since those Actions commit only when something changed.
 const lastOk = {};               // workflow name -> time of its latest successful run seen
 const gameWeek = (kicks) => kicks.some((k) => k && Math.abs(k - Date.now()) <= 7 * 24 * H);
+// The college tags count only while the dashboard's week has a game still to play in the next 7 days
+// (Dec 21, 2026): after the last one the daily update has no team to read. Same rule as TO_PLAY in the Watchdog.
+const gamesToPlay = (games) => games.some((x) => { const k = when(x.start); return k && !x.completed && k > Date.now() && k - Date.now() <= 7 * 24 * H; });
 function reportDays(t) {         // Wednesday 00:00 to Sunday 06:00 ET, when conference reports are posted
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", hourCycle: "h23" }).formatToParts(t).map((x) => [x.type, x.value]));
   return ["Wed", "Thu", "Fri", "Sat"].includes(p.weekday) || (p.weekday === "Sun" && +p.hour < 6);
@@ -276,8 +279,8 @@ function build(d) {
   } else g.push(missing("EPA page data", "data/epa.json", d.cfbEpa));
   const cfbGW = gameWeek(ok(d.cfb) ? (d.cfb.weekGames || []).map((x) => when(x.start)) : []);
   // the daily update writes it once a day (lands 9:40-9:55 am ET): 24 h plus 2 h for its run time
-  g.push(ok(d.cfbInj) ? injuryRow("Injury tags", "the daily update and the Fetch availability Action; red after 26 h without a refresh in a game week", when(d.cfbInj.generatedAt),
-                                  null, 26, cfbGW, `${Object.keys(d.cfbInj.players || {}).length} players tagged`) : missing("Injury tags", "data/injuries.json", d.cfbInj));
+  g.push(ok(d.cfbInj) ? injuryRow("Injury tags", "the daily update and the Fetch availability Action; red after 26 h without a refresh while games are still to play", when(d.cfbInj.generatedAt),
+                                  null, 26, ok(d.cfb) ? gamesToPlay(d.cfb.weekGames || []) : cfbGW, `${Object.keys(d.cfbInj.players || {}).length} players tagged`) : missing("Injury tags", "data/injuries.json", d.cfbInj));
   // reports are posted Wednesday to Saturday; the Action doesn't run Saturday night to Monday evening
   g.push(ok(d.cfbAvail) ? injuryRow("Conference availability reports", "the Fetch availability Action; red after 24 h without a refresh, Wednesday to Saturday in a game week",
                                     when(d.cfbAvail.fetched), "Fetch availability", 24, cfbGW && reportDays(new Date()),
@@ -410,8 +413,15 @@ function propsGroup(d) {
     g.push(row(staleP ? "warn" : "ok", `${nm} props: newest price`, `compared with the ${lg === "nfl" ? "NFL" : "College"} Value Board's last build`,
                newest ? `${age(newest)} · ${built ? gap(built, newest) + (newest <= built ? " before" : " after") + " the board build" : "board build time unknown"}` : "No prop price on file",
                `newest snapshot ${stamp(newest)}${built ? `; board built ${stamp(built)}` : ""}`));
-    g.push(row(b.props_week === wk ? "ok" : "bad", `${nm} Props section week`, "the Props section's latest week against the board",
-               b.props_week === wk ? `Week ${wk}, matches the board` : `Props section on Week ${b.props_week}, board on Week ${wk}`));
+    // NFL Props one week ahead is normal around a Monday night game (next week's openers are logged while
+    // the board waits), until 24 h after the board week's last kickoff. Same rule as week_off_due() (Dec 21, 2026).
+    const wkKicks = games.filter((x) => x.week === wk).map((x) => when(x.kickoff)).filter(Boolean);
+    const ahead = lg === "nfl" && b.props_week === wk + 1 && wkKicks.length > 0
+                  && now - Math.max(...wkKicks) < (rules.week_ahead_hours || 24) * H;
+    g.push(row(b.props_week === wk || ahead ? "ok" : "bad", `${nm} Props section week`, "the Props section's latest week against the board",
+               b.props_week === wk ? `Week ${wk}, matches the board`
+               : ahead ? `Week ${b.props_week} openers are in; the board is on Week ${wk} until its last game is graded`
+               : `Props section on Week ${b.props_week}, board on Week ${wk}`));
     // the game-by-game table: closed unless a game in it is red (Ryan's choice A, Dec 4, 2026)
     const cls = { ok: "c-ok", pending: "c-dim", missing: "c-bad", missed: "c-bad", early: "c-warn", no_close: "c-warn", none_posted: "c-dim" };
     const cell = (s, t, word) => `<td class="${cls[s]}">${esc(t ? et(t) : word)}</td>`;

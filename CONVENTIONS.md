@@ -263,6 +263,11 @@ the control, not the button.
   often its job runs, and week numbers that must agree (the board feed's `week` against the
   dashboard's, the EPA file's against the stats, the quarterback list's against the stats). The
   Claude scheduled tasks can't be read from a web page, so each shows through the file it writes.
+- **Props section week (Dec 21, 2026).** Red when the Props section's latest week isn't the board's, with
+  one exception: NFL Props exactly one week ahead is green until 24 hours after the last kickoff of the
+  board's week, because next week's openers are logged on Monday morning while the board waits for
+  Monday night's game. Same rule as `week_off_due` in fb-value-board `scripts/props_coverage.py`: change
+  both together.
 - **NBA injury list (Dec 9, 2026).** One row in the Player props group reads the basketball feed
   (`/bb-value-board/docs/feed/nba.json`: `injuryReport`, `injurySource`, `injuryAsOf`) and
   `/bb-value-board/docs/nba/injuries_last.json` (its `misses` count). Green when the last NBA
@@ -301,7 +306,9 @@ the control, not the button.
   refresh; the college injury tags get 26 (written once a day by the CFB daily update, which lands
   9:40-9:55 am ET; amber from 24 to 26), and the availability row counts only Wednesday 00:00 to
   Sunday 06:00 ET, when the reports are posted. Outside a game week they are never worse than
-  amber. The Watchdog in rhyman7/fb-value-board (`scripts/watchdog.py`, `INJURY_FILES`) raises the
+  amber. The college *Injury tags* row counts only while the CFB dashboard's `weekGames` has a game
+  still to play in the next 7 days (`gamesToPlay`, Dec 21, 2026; the Watchdog's `TO_PLAY`): with none
+  left the daily update has no team to read. The Watchdog in rhyman7/fb-value-board (`scripts/watchdog.py`, `INJURY_FILES`) raises the
   same gaps by email: change both together. (The college tags once went 55 hours, Nov 29 - Dec 1.)
 - **Basketball and the Actions panel (Dec 19, 2026, Review item B12).** A *Basketball* group has four
   rows: the NBA and college basketball Value Boards' last build (`generatedAt` in bb-value-board
