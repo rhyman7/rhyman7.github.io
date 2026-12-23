@@ -143,10 +143,10 @@ replaces the older notes above about league logos, league cards and their link l
 
 ## The sweep (step 7, Nov 28, 2026)
 
-- **Browser tab titles: "Page · +EDGE"** on every football page in every repo,
+- **Browser tab titles: "Page · +EDGE"** on every page in every repo, football and basketball,
   sentence case, with the league before the site name where a page differs by league
-  ("EPA · NFL · +EDGE"). Basketball pages end "· Nightly Hardwood Slate", the
-  name in the basketball home page's heading (its tab used to say "Nightly Hardwood Board").
+  ("EPA · NFL · +EDGE"). Basketball pages used to end "· Nightly Hardwood Slate", until Dec 19, 2026
+  (the value boards) and Dec 23, 2026 (the NBA and college dashboards; review item N8).
 - **The status page is on the frame**: `main.wgb-page`, the title block (label "Site"), rows
   kept to 1040px, no text under 13px, nothing in the faint grey (`--mute` is now only the grey
   dot of a row that has not been checked). Its tab title keeps the count first
