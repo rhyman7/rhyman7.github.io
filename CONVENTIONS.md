@@ -397,6 +397,28 @@ mockup: Design canvas "Two-part site mockup"). It replaces "The one-site bar", "
   (grouped Stats / Value Boards by `data-when`), and the value boards' manual still name the pages
   correctly.
 
+## The Today page (`today/index.html`, Dec 22, 2026; review item N3)
+
+Mockup approved by Ryan (Project doc `claude/plan-n3-today-page-2026-12-22.md`; tracked sides folded, own
+page with a tab). It lists what to bet today across the four boards. Display only.
+
+- **It never decides what is a bet.** Football comes from fb-value-board's
+  `docs/feed/today_{nfl,cfb}.json` (`nflmodel/todayfeed.py`), written at every board build with the
+  board's own Best bets card rule. `stake` above 0 is a bet; `hold` is a side tracked at no stake.
+- **Basketball has no stakes.** The NBA's tracked spreads come from `docs/nba/sharp.json` (read today,
+  DraftKings or FanDuel only) and always sit under "Tracked today, not picks", even if their label is
+  released (decision I17: a stake needs its own dated decision). The props' status is read from
+  `docs/nba/prop_picks.json`; the props themselves are not listed. College basketball shows only games and
+  build time.
+- **Never "Nothing to bet" on a guess.** If a football board's file can't be read, or its build is over 26
+  hours old with games still to play, the page says so instead (a board stops building when its season ends). Prices over 3 hours old turn amber, as on the boards (`STALE_H`).
+- The stake uses the football boards' Bankroll box (`localStorage` `nflvb.bankroll`, $1,000 if unset). Days
+  and times are Eastern. It reads the boards again when the reader comes back after 5 minutes.
+- **In the bar** it is the first Value Boards tab for every sport. No sport is marked there, the picker opens
+  that sport's board, and "Value Boards ›" still opens the board, not Today.
+- **After changing it,** check a day with bets, a day with none, and one with a board's file missing, at
+  desktop and phone widths, and that its bets match each football board's Best bets card.
+
 ## The +EDGE name and wordmark (Nov 28, 2026)
 
 Ryan is branding the whole project **+EDGE** (domain bought: positiveedgesports.com) and is taking

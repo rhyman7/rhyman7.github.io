@@ -91,7 +91,7 @@
      the site does). The site is two halves:
        Stats         matchups, past and upcoming games, EPA, Weekly edges (basketball: Tonight,
                      Team ratings, Compare), Learn;
-       Value Boards  the boards, Picks, Results, Learn.
+       Value Boards  Today (one page for every sport), the boards, Picks, Results, Learn.
      Row one: the +EDGE wordmark (opens This week for the sport), the sport picker CFB · NFL · CBB · NBA,
      and on the right "Value Boards ›" (or "‹ Stats" on the Value Boards side). Row two: the tabs of the
      half you are in. Row three, only where a tab holds several pages (Learn, and every Value Boards
@@ -124,11 +124,13 @@
   function boardTabs(sp) {
     var s = SPORTS[sp], b = s.board;
     if (s.football) return [
+      ["today", "Today", [["Today", "/today/"]]],
       ["boards", "Boards", [["Games", b + "#games"], ["Best bets", b + "#bestbets"], ["Model leans", b + "#leans"], ["Players", b + "#players"], ["Props", b + "#props"], ["Team ratings", b + "#ratings"]]],
       ["picks", "Picks", [["Parlays", "/fb-value-board/docs/parlays.html"], ["Prop Ladder", "/prop-ladder/"]]],
       ["results", "Results", [["Picks record", "/fb-value-board/docs/recommended/"], ["Weekly Review", "/fb-value-board/review/"], ["Model record", b + "#model"], ["Past weeks", b + "#history"]]],
       ["learn", "Learn", [["Start here", "/start/"], ["Manual", "/fb-value-board/docs/manual/"], ["Ratings explained", s.stats + "ratings.html"]]]];
     return [
+      ["today", "Today", [["Today", "/today/"]]],
       ["boards", "Boards", [["Games", b], ["Players", b + "players.html"], ["Team ratings", b + "#ratings"]]],
       ["picks", "Picks", [["Prop picks", b + "#picks"], ["Prop Ladder", "/prop-ladder/"]]],
       ["results", "Results", [["Model record", b + "#model"], ["Past nights", b + "archive.html"]]],
@@ -177,6 +179,8 @@
       r.sport = at("/fb-value-board/docs/cfb/") ? "cfb" : at("/bb-value-board/docs/cbb/") ? "cbb" : at("/bb-value-board/docs/nba/") ? "nba" : "nfl";
       if (SPORTS[r.sport].football) r.tab = /^#(model|history)/.test(h) ? "results" : "boards";
       else r.tab = file === "archive.html" || /^#model/.test(h) ? "results" : /^#picks/.test(h) ? "picks" : "boards";
+    } else if (at("/today/")) {
+      r.half = "boards"; r.tab = "today"; r.sport = memSport; r.all = true;        // every sport on one page (review item N3): no sport is marked
     } else if (at("/start/")) {
       r.half = memHalf === "boards" ? "boards" : "stats"; r.tab = "learn"; r.sport = memSport;
     } else {
@@ -206,7 +210,7 @@
     }
     function sportHref(sp) {                                           // the same place for another sport, or that half's first page
       if (onLadder()) return location.pathname + "#sport=" + PL_SPORT[sp];   // B18: stay on the Prop Ladder view, in the other sport
-      var list = here.half === "boards" ? boardTabs(sp) : statsTabs(sp), key = here.tab || (here.half === "boards" ? "boards" : "week"), t = list[0];
+      var list = here.half === "boards" ? boardTabs(sp) : statsTabs(sp), key = here.all ? "boards" : here.tab || (here.half === "boards" ? "boards" : "week"), t = list[0];
       list.forEach(function (x) { if (x[0] === key) t = x; });
       return t[2][0][1];
     }
@@ -273,7 +277,7 @@
     function a(text, to, cls, cur) { var x = el("a", cls, text); x.href = to; if (cur) x.setAttribute("aria-current", "page"); return x; }
     function sportSwitch() {
       var sw = el("div", "wgb-switch"); sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Sport");
-      ORDER.forEach(function (sp) { sw.appendChild(a(SPORTS[sp].name, sportHref(sp), "", sp === here.sport)); });
+      ORDER.forEach(function (sp) { sw.appendChild(a(SPORTS[sp].name, sportHref(sp), "", sp === here.sport && !here.all)); });
       return sw;
     }
 
@@ -285,7 +289,7 @@
     brand.innerHTML = '<img src="/img/edge-wordmark.svg" alt="+EDGE" width="78" height="22">';
     one.appendChild(brand);
     one.appendChild(sportSwitch());
-    var half = here.half === "boards" ? a("", SPORTS[here.sport].stats + "index.html", "wgb-half", false) : a("", boardTabs(here.sport)[0][2][0][1], "wgb-half", false);
+    var half = here.half === "boards" ? a("", SPORTS[here.sport].stats + "index.html", "wgb-half", false) : a("", boardTabs(here.sport)[1][2][0][1], "wgb-half", false);
     half.innerHTML = here.half === "boards" ? '<i aria-hidden="true">‹</i> Stats' : 'Value Boards <i aria-hidden="true">›</i>';
     one.appendChild(half);
     if (IN_APP) one.appendChild(appButton("reload"));

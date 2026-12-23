@@ -20,6 +20,7 @@ on:
       - "scripts/smoke.py"
       - ".github/workflows/smoke.yml"
       - "status/**"
+      - "today/**"
       - "basketball/**"
   workflow_dispatch:
 

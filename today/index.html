@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Today · +EDGE</title>
+<meta name="description" content="Every bet with a stake on any +EDGE board today, in start-time order.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Archivo+Narrow:wght@500..700&display=swap">
+<link rel="stylesheet" href="/site.css?v=20261129">
+<style>
+/* The Today page (review item N3, Dec 22, 2026; mockup approved by Ryan). Colours from /site.css. */
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wgb-bg);color:var(--wgb-text);font-family:var(--wgb-font);-webkit-font-smoothing:antialiased}
+.td-bad{color:var(--wgb-warn)}.td-warn{margin:20px 0 0;padding:14px 16px;border:1px solid var(--wgb-warn);border-radius:16px}
+/* the page's own styles */
+.td-sec{margin-top:32px}.td-sec>h2{margin:0 0 12px;font-size:22px;font-weight:800;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.td-sec>h2 small{font-size:14px;font-weight:500;color:var(--wgb-dim)}
+.td-bet{display:grid;grid-template-columns:104px minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.35fr) 132px;gap:6px 20px;align-items:center;padding:16px 18px;background:var(--wgb-panel);border:1px solid var(--wgb-border);border-radius:16px}
+.td-bet+.td-bet{margin-top:10px}
+.td-t{font-weight:700;font-variant-numeric:tabular-nums}.td-t small,.td-g small,.td-p small,.td-k small,.td-s small{display:block;font-weight:500;font-size:13px;color:var(--wgb-dim)}
+.td-g{display:flex;align-items:center;gap:8px}.td-g .wgb-chip{min-width:46px;height:32px;font-size:14px}.td-g i{font-style:normal;color:var(--wgb-dim);font-size:13px}
+.td-p b,.td-pk{font-family:var(--wgb-narrow);font-size:22px;font-weight:700;line-height:1.15;display:block}
+.td-k{font-size:14px;line-height:1.45}.td-k b{font-weight:700}
+.td-s{text-align:right;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.td-bet.gone{opacity:.62}
+.td-none{padding:22px 20px;border:1px solid var(--wgb-border);border-radius:16px;background:var(--wgb-panel)}.td-none b{font-family:var(--wgb-narrow);font-size:26px;display:block;margin-bottom:4px}.td-none p{margin:0;color:var(--wgb-dim)}
+.td-tag{display:inline-block;padding:2px 9px;border:1px solid var(--wgb-dim);border-radius:999px;font-size:13px;font-weight:600;color:var(--wgb-dim);white-space:nowrap}
+.td-row{display:grid;grid-template-columns:104px 130px minmax(0,1fr) minmax(0,1.2fr) auto;gap:4px 20px;align-items:center;padding:11px 0;border-top:1px solid var(--wgb-hair);font-size:14px}.td-row b{font-weight:700}.td-row span{color:var(--wgb-dim)}
+.td-fold{margin-top:32px;background:var(--wgb-panel);border:1px solid var(--wgb-border);border-radius:16px;padding:4px 18px}
+.td-fold p{margin:0 0 8px;color:var(--wgb-dim);font-size:14px;max-width:80ch}
+.td-bd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.td-bd a{display:block;padding:14px 16px;border:1px solid var(--wgb-border);border-radius:16px;background:var(--wgb-panel);color:var(--wgb-text);text-decoration:none;font-size:14px;line-height:1.5}
+.td-bd b{display:flex;justify-content:space-between;font-size:16px;margin-bottom:4px}.td-bd span{display:block;color:var(--wgb-dim)}.td-bd .old,.td-bd .td-bad{color:var(--wgb-warn)}
+@media(max-width:900px){.td-bd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .td-sec,.td-fold{margin-top:26px}
+ .td-bet{grid-template-columns:minmax(0,1fr) auto;padding:14px;gap:8px 12px}.td-t{grid-column:1;font-size:14px}.td-t small{display:inline;margin-left:6px}
+ .td-g{grid-column:2;grid-row:1}.td-g .wgb-chip{min-width:40px;height:26px;font-size:13px}
+ .td-p{grid-column:1}.td-s{grid-column:2;grid-row:2}.td-k{grid-column:1/-1;padding-top:8px;border-top:1px solid var(--wgb-hair)}
+ .td-row{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.td-row .g{text-align:right}.td-row .w{grid-column:1/-1}.td-row .e{display:none}
+}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #81f393;outline-offset:2px}
+</style>
+</head>
+<body>
+<script src="/site-bar.js" data-shell="2" data-look="edge"></script>
+<main class="wgb-page" id="today"><h1 class="wgb-h1">Today</h1><noscript><p class="wgb-lede">This page needs JavaScript to read the boards.</p></noscript></main>
+<script>
+/* What to bet today, across the four boards. Read in the browser from files each board publishes:
+   - NFL and college: /fb-value-board/docs/feed/today_{nfl,cfb}.json (nflmodel/todayfeed.py), which
+     already holds the Best bets card, worked out by the board's own code. This page never decides
+     what is a bet: stake > 0 is a bet, `hold` is a side tracked at no stake.
+   - NBA: tracked spreads from sharp.json (no stake; decision I17), the props' status from
+     prop_picks.json, and games and build time from the board's feed. College basketball: its feed.
+   All days and times are Eastern. Rules: CONVENTIONS.md, "The Today page". */
+(function () {
+  "use strict";
+  var FB = "/fb-value-board/docs/", BB = "/bb-value-board/docs/", TZ = "America/New_York", UNIT = 10, STALE_H = 3, OLD_H = 26, DAY = 864e5;
+  var ORDER = ["cfb", "nfl", "cbb", "nba"], NAME = { cfb: "CFB", nfl: "NFL", cbb: "CBB", nba: "NBA" };
+  var LINK = { cfb: FB + "cfb/#bestbets", nfl: FB + "#bestbets", cbb: BB + "cbb/", nba: BB + "nba/" };
+  var BOOK = { draftkings: "DraftKings", fanduel: "FanDuel", kalshi: "Kalshi" };
+  var HOLD = { deriv: "Team total or first half", opener: "Opener bet", price: "Beats Pinnacle's price" };
+  var B = {}, app = document.getElementById("today");          // B[league]: undefined while loading, null if it can't be read
+  var bank = 1000;
+  try { var saved = parseFloat(localStorage.getItem("nflvb.bankroll")); if (saved > 0) bank = saved; } catch (e) {}
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function when(s) { s = String(s); return new Date(/T/.test(s) ? s : s.replace(" UTC", "").replace(" ", "T") + "Z"); }
+  function fmt(d, o) { o.timeZone = TZ; return d.toLocaleString("en-US", o); }
+  function day(d) { return fmt(d, { year: "numeric", month: "numeric", day: "numeric" }); }
+  function clock(d) { return fmt(d, { hour: "numeric", minute: "2-digit" }); }
+  function sign(x) { return (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x); }
+  function odds(x) { return sign(Math.round(x)); }
+  function count(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  function ago(ms) { var m = Math.max(1, Math.round(ms / 6e4)); return m < 60 ? m + " min ago" : Math.floor(m / 60) + " h " + m % 60 + " min ago"; }
+  function units(s) { var u = s * bank / UNIT; return u < 0.05 ? "under 0.1 units" : u.toFixed(1) === "1.0" ? "1 unit" : u.toFixed(1) + " units"; }
+
+  // team blocks: DESIGN.md, "Team blocks" (as on the home page)
+  function lum(hex) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(hex || ""); if (!m) return 0.2;
+    var n = parseInt(m[1], 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function chip(t, pair) {
+    var bg = pair && pair[0] || "#28324f", fg = pair && pair[1] || "#f4f5f7";
+    if (ratio(bg, fg) < 3) fg = ratio(bg, "#ffffff") >= ratio(bg, "#0a0f1e") ? "#ffffff" : "#0a0f1e";
+    return '<span class="wgb-chip" style="--tc:' + esc(bg) + ";--tc-on:" + esc(fg) + '">' + esc(t) + "</span>";
+  }
+
+  // the pick at the book's own line, as the board's card and the kickoff alert write it
+  function lineText(b, l) { return /Spread/.test(b.market) ? (l ? sign(l) : "PK") : String(l); }
+  function pick(b) {
+    if (b.line == null) return String(b.pick).replace(/ ML$/, " to win");
+    var w = String(b.pick).split(" "); w[w.length - 1] = lineText(b, b.line); return w.join(" ");
+  }
+  function price(b) {
+    var fee = b.odds_net != null && Math.round(b.odds_net) !== Math.round(b.odds);
+    return esc(BOOK[b.book] || b.book) + " " + odds(b.odds) + (fee ? " <small>" + odds(b.odds_net) + " after fee</small>" : "");
+  }
+  function limits(b) {
+    var out = b.book === "kalshi" && b.post_at != null ? "Kalshi: pay no more than " + esc(b.post_at) + "¢<br>" : "", t = b.bet_to;
+    if (!t) return out;
+    var bks = Object.keys(t.books || {}).sort().map(function (k) {
+      var q = t.books[k]; return '<span style="white-space:nowrap">' + esc(BOOK[k] || k) + " to " + odds(q.odds) + (q.line != null ? " at " + lineText(b, q.line) : "") + "</span>";
+    });
+    if (t.line == null && !bks.length) return out;
+    return out + "<b>Still a bet to" + (t.line != null ? " " + esc(String(b.pick).split(" ")[0]) + " " + lineText(b, t.line) : "") + "</b>" + (bks.length ? "<br>" + bks.join(" · ") : "");
+  }
+  function betRow(b, now, later) {
+    var k = when(b.ko), gone = k <= now, col = B[b.lg].colors || {};
+    return '<article class="td-bet' + (gone ? " gone" : "") + '"><div class="td-t">' +
+      (later ? fmt(k, { weekday: "short", month: "short", day: "numeric" }) + "<small>" + clock(k) + "</small>" : clock(k) + "<small>" + (gone ? "Kicked off" : NAME[b.lg]) + "</small>") +
+      '</div><div class="td-g">' + chip(b.away, col[b.away]) + "<i>at</i>" + chip(b.home, col[b.home]) + '</div><div class="td-p"><b>' + esc(pick(b)) + "</b>" + price(b) +
+      '</div><div class="td-k">' + limits(b) + '</div><div class="td-s">$' + Math.round(b.stake * bank).toLocaleString("en-US") + "<small>" + units(b.stake) + "</small></div></article>";
+  }
+  function heldRow(b, now) {
+    var k = when(b.ko);
+    return '<div class="td-row"><b>' + clock(k) + '</b><span class="g">' + esc(b.away) + " at " + esc(b.home) + "</span><b>" + esc(pick(b)) + '</b><span class="w">' +
+      price(b).replace("<small>", "(").replace("</small>", ")") + " · " + esc(HOLD[b.hold] || "Tracked") + (k <= now ? " · started" : "") + '</span><span class="td-tag e">No stake</span></div>';
+  }
+
+  // the NBA board's tracked spreads (sharp.json), at DraftKings or FanDuel only (H-D1), from today's reads
+  function nbaRows(d, now) {
+    var s = d.sharp; if (!s || !s.read_at || day(when(s.read_at)) !== day(now)) return [];
+    var g = {}; d.games.forEach(function (x) { g[x.id] = x; });
+    return (s.tonight || []).map(function (r) {
+      var x = g[r.game_id]; if (!x || !(r.mine || r.my_book)) return null;
+      return { lg: "nba", ko: x.tip, away: x.away, home: x.home, market: "Spread", pick: (r.side === "home" ? x.home : x.away) + " 0", stake: 0, hold: "price",
+        line: r.mine ? r.spread : r.my_spread, odds: r.mine ? r.price : r.my_price, book: r.mine ? r.book : r.my_book };
+    }).filter(Boolean);
+  }
+
+  // not rebuilt in OLD_H hours with games still to play (a board stops building once its season is over)
+  function late(d, now) { return now - when(d.generated) > OLD_H * 36e5 && d.games.some(function (g) { return when(g.tip) > now; }); }
+  function boardCard(l, now, bets, held) {
+    var d = B[l], T = day(now), h = '<a href="' + LINK[l] + '"><b>' + NAME[l] + '<i style="font-style:normal;color:var(--wgb-dim)">›</i></b>';
+    if (d === undefined) return h + "<span>Loading…</span></a>";
+    if (d === null) return h + '<span class="td-bad">Couldn\'t read this board</span></a>';
+    var built = when(d.generated), old = late(d, now), n = d.games.filter(function (x) { return day(when(x.tip)) === T; }).length;
+    var mine = function (list) { return list.filter(function (b) { return b.lg === l; }).length; }, what;
+    if (l === "cbb") what = "No bets or tracked sides here";
+    else if (l === "nba") {
+      var read = d.sharp && d.sharp.read_at && day(when(d.sharp.read_at)) === T, p = d.props && d.props.status;
+      what = (d.sharp === null ? "Tracked spreads couldn't be read" : mine(held) ? mine(held) + " tracked" : read ? "No tracked spread at the last check" : "Spreads are checked from late afternoon") +
+        (p === "stopped" ? ", props stopped" : p ? ", props on the board" : "");
+    } else what = count(mine(bets), "bet") + ", " + mine(held) + " tracked";
+    var px = d.prices && d.games.some(function (g) { return when(g.tip) > now; }) ? when(d.prices) : null, stale = px && now - px > STALE_H * 36e5;
+    return h + "<span>" + count(n, "game") + " today</span><span>" + what + '</span><span class="' + (old ? "td-bad" : "") + '">Built ' + (day(built) === T ? "" : fmt(built, { weekday: "short", month: "short", day: "numeric" }) + ", ") + clock(built) + "</span>" +
+      (px ? '<span class="' + (stale ? "old" : "") + '">Prices ' + ago(now - px) + (stale ? ": check the book" : "") + "</span>" : "") + "</a>";
+  }
+
+  function draw() {
+    var now = new Date(), T = day(now), all = [];
+    ["cfb", "nfl"].forEach(function (l) { if (B[l]) B[l].bets.forEach(function (b) { b.lg = l; all.push(b); }); });
+    if (B.nba) all = all.concat(nbaRows(B.nba, now));
+    all.sort(function (a, b) { return when(a.ko) - when(b.ko) || (a.away + a.pick < b.away + b.pick ? -1 : 1); });
+    var today = all.filter(function (b) { return day(when(b.ko)) === T; });
+    var bets = today.filter(function (b) { return b.stake > 0; }), held = today.filter(function (b) { return !(b.stake > 0); });
+    var next = all.filter(function (b) {
+      var k = when(b.ko); return b.stake > 0 && k > now && day(k) !== T && Math.round((new Date(day(k)) - new Date(T)) / DAY) <= 7;
+    });
+    var fb = ["cfb", "nfl"], loading = fb.some(function (l) { return B[l] === undefined; });
+    // never say "nothing to bet" on a board that can't be read or hasn't been built in OLD_H hours
+    var bad = fb.filter(function (l) { return B[l] === null || (B[l] && late(B[l], now)); }).map(function (l) {
+      return B[l] === null ? "The " + NAME[l] + " board couldn't be read." : "The " + NAME[l] + " board hasn't been rebuilt in over a day.";
+    });
+    var total = bets.reduce(function (s, b) { return s + b.stake; }, 0), main;
+    if (bets.length) main = bets.map(function (b) { return betRow(b, now); }).join("");
+    else if (loading) main = '<div class="td-none"><p>Loading the boards…</p></div>';
+    else if (bad.length) main = '<div class="td-none"><b>Check the boards</b><p>This page can\'t say whether there is a bet today.</p></div>';
+    else main = '<div class="td-none"><b>Nothing to bet today</b><p>' + (next[0] ? "Next: " + fmt(when(next[0].ko), { weekday: "long", month: "long", day: "numeric" }) + ", " + clock(when(next[0].ko)) + ", " + esc(next[0].away) + " at " + esc(next[0].home) + "." : "No bet with a stake in the next 7 days.") + "</p></div>";
+    var fold = app.querySelector(".td-fold"), open = fold && fold.open;
+    app.innerHTML = '<div class="wgb-title"><div><div class="wgb-eyebrow">Value Boards · All sports</div><h1 class="wgb-h1">Today</h1><p class="wgb-lede">' +
+      fmt(now, { weekday: "long", month: "long", day: "numeric" }) + ". Every bet with a stake on any board, in start-time order.</p></div></div>" +
+      (bad.length && !loading ? '<p class="td-warn td-bad">' + bad.join(" ") + "</p>" : "") +
+      '<section class="td-sec"><h2>Bets today <small>' + (bets.length ? count(bets.length, "bet") + ", $" + Math.round(total * bank).toLocaleString("en-US") + " (" + units(total) + ")" : "") + "</small></h2>" + main + "</section>" +
+      (held.length ? '<details class="wgb-more td-fold"' + (open ? " open" : "") + "><summary>Tracked today, not picks <small>" + count(held.length, "side") + "</small></summary><div><p>These are recorded to see if they beat the closing line. They carry no stake.</p>" + held.map(function (b) { return heldRow(b, now); }).join("") + "</div></details>" : "") +
+      (next.length ? '<section class="td-sec"><h2>Coming up <small>Next 7 days. Prices will move before kickoff.</small></h2>' + next.map(function (b) { return betRow(b, now, true); }).join("") + "</section>" : "") +
+      '<section class="td-sec"><h2>Each board</h2><div class="td-bd">' + ORDER.map(function (l) { return boardCard(l, now, bets, held); }).join("") + "</div></section>" +
+      '<p class="wgb-small" style="margin-top:20px">Stakes use the bankroll set on the football boards ($' + bank.toLocaleString("en-US") + " here). One unit is $" + UNIT + ". Times are Eastern. For research and entertainment; not betting advice.</p>";
+  }
+
+  function get(url) { return fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }); }
+  function soft(url) { return get(url).catch(function () { return null; }); }
+  function put(l, p) { p.then(function (d) { B[l] = d; }, function () { B[l] = null; }).then(draw); }
+  function football(l) {
+    put(l, get(FB + "feed/today_" + l + ".json").then(function (d) {
+      return { generated: d.generated, prices: d.prices, colors: d.colors, bets: d.bets, games: d.games.map(function (g) { return { id: g[0], tip: g[1] }; }) };
+    }));
+  }
+  var loaded = 0;
+  function load() {
+    loaded = Date.now();
+    football("cfb"); football("nfl");
+    put("cbb", get(BB + "feed/cbb.json").then(function (d) { return { generated: d.generatedAt, games: d.games }; }));
+    put("nba", Promise.all([get(BB + "feed/nba.json"), soft(BB + "nba/sharp.json"), soft(BB + "nba/prop_picks.json")]).then(function (r) {
+      return { generated: r[0].generatedAt, games: r[0].games, sharp: r[1], props: r[2] };
+    }));
+  }
+  draw(); load();
+  // back on this tab (or the phone app reopened) after 5 minutes: read the boards again
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && Date.now() - loaded > 3e5) load(); });
+})();
+</script>
+</body>
+</html>
