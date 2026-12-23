@@ -4,6 +4,7 @@
     {"path": "", "need": {".home-sports a": 4, "#home-strip": 1, "#wgb-foot a": 2}},
     {"path": "start/", "need": {".term": 60, "ul.pages li": 8, ".wgb-h1": 1}},
     {"path": "status/", "optional": true, "need": {"#groups .row": 18}, "wait": 60},
+    {"path": "today/", "need": {".wgb-h1": 1, ".td-bd > a": 4, "#wgb-bar .wgb-two a": 5}},
     {"path": "design/", "need": {".wgb-tile": 3, ".wgb-seg button": 2, "#wgb-bar a": 8}}
   ]
 }

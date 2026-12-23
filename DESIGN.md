@@ -97,7 +97,7 @@ under 3 to 1.
 them, so nobody has to guess where something lives:
 
 - **Stats**: matchups, past and upcoming games, EPA, Weekly edges, Learn.
-- **Value Boards**: the boards, Picks, Results, Learn.
+- **Value Boards**: Today (every sport on one page), the boards, Picks, Results, Learn.
 
 The bar's first row: the +EDGE wordmark (opens This week, or Tonight, for the sport), the sport
 picker **CFB · NFL · CBB · NBA** right beside it, and on the right **Value Boards ›** (on the Value
@@ -112,6 +112,7 @@ one sport switch with that sport's Stats and Value Boards pages.
 | Stats | EPA | Team ratings | |
 | Stats | Weekly edges | Compare | |
 | Stats | Learn | Learn | Start here, How to read, EPA explained, Ratings explained |
+| Value Boards | Today | Today | One page for all four sports; no sport is marked in the picker |
 | Value Boards | Boards | Boards | Football: Games, Best bets, Model leans, Players, Props, Team ratings. Basketball: Games, Players, Team ratings |
 | Value Boards | Picks | Picks | Football: Parlays, Prop Ladder. Basketball: Prop picks, Prop Ladder |
 | Value Boards | Results | Results | Football: Picks record, Weekly Review, Model record, Past weeks. Basketball: Model record, Past nights |
