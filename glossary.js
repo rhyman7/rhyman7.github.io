@@ -1,4 +1,4 @@
-/* +EDGE glossary hints. Loaded by site-bar.js on every football page.
+/* +EDGE glossary hints. Loaded by site-bar.js on every page; on a basketball page only the terms in BB_OK are marked.
    Where one of the site's own terms (Typical, CLV, Rung, EPA / play, SRS ...) appears in a heading,
    a column header or a label, it gets a dotted underline; hovering, focusing or tapping it shows the
    term's definition from the Start here page (/start/), with a link to the full glossary.
@@ -17,7 +17,15 @@
   window.__wgbGlossary = true;
   var path = location.pathname;
   if (path.indexOf("/start/") === 0 || path.indexOf("/status/") === 0) return;
-  if (/^\/(basketball|nba|cbb|bb-value-board)\//.test(path)) return;   // the definitions are the football site's
+  /* Basketball pages (second review F47, Dec 29, 2026; Ryan's option B). Start here was written for football, so a
+     basketball page gets only the terms whose entry there reads right for basketball too: the betting terms below,
+     and the team ratings (SRS, whose entry was reworded the same day; OSRS and DSRS; SoS).
+     Left out on purpose: Typical and Floor (the boards' "Typical price" column is a different thing), Kelly and
+     Opening line (their entries describe the football boards), and every football stat and football board section.
+     To allow another term, check that its entry on /start/ is true for basketball, then add its id here. */
+  var BASKETBALL = /^\/(basketball|nba|cbb|bb-value-board)\//.test(path);
+  var BB_OK = { "ats": 1, "no-vig-chance": 1, "closing-line-value-clv": 1, "brier-score": 1, "expected-value-ev": 1,
+    "fair-odds": 1, "profit-boost": 1, "backtest": 1, "srs": 1, "osrs-and-dsrs": 1, "sos": 1 };
 
   /* [pattern, id of the entry on /start/]. Order matters: the first pattern that matches a label wins. */
   var TERMS = [
@@ -60,6 +68,7 @@
     [/\bEV\b/, "expected-value-ev"],
     [/\bEPA\b/, "epa"]
   ];
+  if (BASKETBALL) TERMS = TERMS.filter(function (t) { return BB_OK[t[1]]; });
   var ANY = new RegExp(TERMS.map(function (t) { return t[0].source; }).join("|"), "i");
   /* Where a term may be marked: headings, headers and labels. Never inside these: */
   var SKIP = "a, button, select, option, input, textarea, svg, script, style, code, pre, nav, #wgb-bar, .wgb-term, #wgb-tip, [contenteditable]";
