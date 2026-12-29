@@ -101,8 +101,18 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #81
     var fee = b.odds_net != null && Math.round(b.odds_net) !== Math.round(b.odds);
     return esc(BOOK[b.book] || b.book) + " " + odds(b.odds) + (fee ? " <small>" + odds(b.odds_net) + " after fee</small>" : "");
   }
+  /* Second review F15 (Dec 29, 2026): two Kalshi ceilings, the resting-order price (post_at, 1.75% fee) and the
+     price for an order that fills at once (take_at, 7% fee). The same words as the boards' postText. A feed from
+     before take_at existed keeps the old wording. */
+  function kalshiCeil(b) {
+    var c = esc(b.post_at) + "¢";
+    if (!("take_at" in b)) return "Kalshi: pay no more than " + c;
+    if (b.take_at == null) return "Kalshi: resting order only, up to " + c;
+    if (b.take_at === b.post_at) return "Kalshi: pay no more than " + c + ", resting or filling now";
+    return "Kalshi: resting order up to " + c + ", or " + esc(b.take_at) + "¢ if it fills now";
+  }
   function limits(b) {
-    var out = b.book === "kalshi" && b.post_at != null ? "Kalshi: pay no more than " + esc(b.post_at) + "¢<br>" : "", t = b.bet_to;
+    var out = b.book === "kalshi" && b.post_at != null ? kalshiCeil(b) + "<br>" : "", t = b.bet_to;
     if (!t) return out;
     var bks = Object.keys(t.books || {}).sort().map(function (k) {
       var q = t.books[k]; return '<span style="white-space:nowrap">' + esc(BOOK[k] || k) + " to " + odds(q.odds) + (q.line != null ? " at " + lineText(b, q.line) : "") + "</span>";
