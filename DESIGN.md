@@ -114,7 +114,7 @@ one sport switch with that sport's Stats and Value Boards pages.
 | Stats | Learn | Learn | Start here, How to read, EPA explained, Ratings explained |
 | Value Boards | Today | Today | One page for all four sports; no sport is marked in the picker |
 | Value Boards | Boards | Boards | Football: Games, Best bets, Model leans, Players, Props, Team ratings. Basketball: Games, Players, Team ratings |
-| Value Boards | Picks | Picks | Football: Parlays, Prop Ladder. Basketball: Prop picks, Prop Ladder |
+| Value Boards | Picks | Picks | Football: Parlays, Prop Ladder. NBA: Prop picks, Prop Ladder. College basketball: Prop Ladder only (its board has no prop picks) |
 | Value Boards | Results | Results | Football: Picks record, Weekly Review, Model record, Past weeks. Basketball: Model record, Past nights |
 | Value Boards | Learn | Learn | Start here, Manual, Ratings explained (football) |
 | Footer | | | Status, What's live |

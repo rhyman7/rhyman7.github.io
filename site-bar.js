@@ -129,10 +129,13 @@
       ["picks", "Picks", [["Parlays", "/fb-value-board/docs/parlays.html"], ["Prop Ladder", "/prop-ladder/"]]],
       ["results", "Results", [["Picks record", "/fb-value-board/docs/recommended/"], ["Weekly Review", "/fb-value-board/review/"], ["Model record", b + "#model"], ["Past weeks", b + "#history"]]],
       ["learn", "Learn", [["Start here", "/start/"], ["Manual", "/fb-value-board/docs/manual/"], ["Ratings explained", s.stats + "ratings.html"]]]];
+    // Second review F12 (Dec 29, 2026): the college basketball board has no #ratings or #picks section (those are
+    // NBA only), so its Team ratings link goes to the dashboard's ratings page and it has no Prop picks entry.
+    var nba = sp === "nba";
     return [
       ["today", "Today", [["Today", "/today/"]]],
-      ["boards", "Boards", [["Games", b], ["Players", b + "players.html"], ["Team ratings", b + "#ratings"]]],
-      ["picks", "Picks", [["Prop picks", b + "#picks"], ["Prop Ladder", "/prop-ladder/"]]],
+      ["boards", "Boards", [["Games", b], ["Players", b + "players.html"], ["Team ratings", nba ? b + "#ratings" : s.stats + "ratings.html"]]],
+      ["picks", "Picks", (nba ? [["Prop picks", b + "#picks"]] : []).concat([["Prop Ladder", "/prop-ladder/"]])],
       ["results", "Results", [["Model record", b + "#model"], ["Past nights", b + "archive.html"]]],
       ["learn", "Learn", [["Start here", "/start/"]]]];
   }
