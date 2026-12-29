@@ -117,7 +117,7 @@ one sport switch with that sport's Stats and Value Boards pages.
 | Value Boards | Picks | Picks | Football: Parlays, Prop Ladder. NBA: Prop picks, Prop Ladder. College basketball: Prop Ladder only (its board has no prop picks) |
 | Value Boards | Results | Results | Football: Picks record, Weekly Review, Model record, Past weeks. Basketball: Model record, Past nights |
 | Value Boards | Learn | Learn | Start here, Manual, Ratings explained (football) |
-| Footer | | | Status, What's live |
+| Footer | | | Status, What's live (basketball's list on NBA and CBB pages, football's elsewhere) |
 
 ## Using it on a page
 

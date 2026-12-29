@@ -139,7 +139,13 @@
       ["results", "Results", [["Model record", b + "#model"], ["Past nights", b + "archive.html"]]],
       ["learn", "Learn", [["Start here", "/start/"]]]];
   }
-  var FOOT = [["Status", "/status/"], ["What's live", "/fb-value-board/docs/whats-live/"]];   // small print under every page and the phone menu
+  /* Small print under every page and the phone menu. What's live opens the list for the sport the bar marks on this
+     page: basketball's on an NBA or college basketball page, football's everywhere else, including the pages that
+     mark no sport (the home page, Today). Second review F47, Dec 29, 2026: it was football's on every page. */
+  function footLinks(here, barOff) {
+    var bb = here && SPORTS[here.sport] && !SPORTS[here.sport].football && !here.all && !barOff;
+    return [["Status", "/status/"], ["What's live", (bb ? "/bb-value-board" : "/fb-value-board") + "/docs/whats-live/"]];
+  }
   var HASH_HOOKED = false, ON_HASH = null, ON_LADDER = null;
   /* The Prop Ladder's ladder views (not plays.html or Results) name their sport in the hash (#sport=NFL ...).
      The bar follows that sport and its picker keeps you on the ladder (review item B18, Dec 19, 2026). */
@@ -194,6 +200,7 @@
 
   function shell() {
     var path = location.pathname, here = locate();
+    var FOOT = footLinks(here, !!(SELF && SELF.getAttribute("data-bar") === "off"));
     try { localStorage.setItem("edge-sport", here.sport); if (here.tab || here.board) localStorage.setItem("edge-half", here.half); } catch (e) {}
     var tabs = here.half === "boards" ? boardTabs(here.sport) : statsTabs(here.sport);
 
