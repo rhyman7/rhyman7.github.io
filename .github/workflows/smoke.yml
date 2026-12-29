@@ -3,7 +3,9 @@ name: Smoke test
 # Loads this repo's main pages in headless Chromium (scripts/smoke.py, pages listed in
 # smoke.json) and fails on a script error, a missing script or stylesheet, an empty table or
 # "undefined"/"NaN" showing on a page. It also fails if design/tokens.json (the phone app's
-# copy of site.css's values, scripts/tokens.py) no longer matches site.css. Runs on every pull request, and again on main when a
+# copy of site.css's values, scripts/tokens.py) no longer matches site.css, or if a link in the site
+# bar or the footer is dead or points at a section its page does not have (scripts/menu_links.py).
+# Runs on every pull request, and again on main when a
 # merge changes page code. Data-only commits (the daily tasks and the build Actions) don't
 # start it; those are watched by https://rhyman7.github.io/status/.
 on:
@@ -18,6 +20,7 @@ on:
       - "design/**"
       - "scripts/tokens.py"
       - "scripts/smoke.py"
+      - "scripts/menu_links.py"
       - ".github/workflows/smoke.yml"
       - "status/**"
       - "today/**"
@@ -48,3 +51,5 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Load the pages
         run: python scripts/smoke.py -v
+      - name: Every menu link opens, and finds its section
+        run: python scripts/menu_links.py
