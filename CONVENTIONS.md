@@ -350,8 +350,17 @@ the control, not the button.
   changes page code; data-only commits don't start it. A red run on a pull request means don't
   merge. If a page is added, renamed or removed, or an element it checks is renamed, update
   `smoke.json` in the same change. The counts are set for the season; out of season, lower any
-  that an empty schedule would trip. `scripts/smoke.py` is the same file in rhyman7/nfl,
-  rhyman7/cfb, rhyman7/fb-value-board and rhyman7.github.io: change it in all four.
+  that an empty schedule would trip. `scripts/smoke.py` is the same file in rhyman7/nfl, rhyman7/cfb, rhyman7/nba, rhyman7/cbb, rhyman7/fb-value-board, rhyman7/bb-value-board and rhyman7.github.io: change it in all seven (second review F36, Dec 29, 2026: the three basketball repos added, and a `follow` may carry its own `follow` and be `optional`).
+- **Menu-link check (second review F36, Dec 29, 2026).** `python scripts/menu_links.py` opens one page
+  of each kind (each sport's dashboard and board, the home page, Today, Start here, Parlays, the Prop
+  Ladder) with this checkout's `site-bar.js`, collects every link in the bar and the footer, and opens
+  each address once. It fails when an address does not answer 200, or when a link ends in `#name` and
+  the page has nothing with `id="name"` (or `id="view-name"`, the football boards' views) 20 seconds
+  after loading. A `#` part with `=` in it (the Prop Ladder's `#sport=NFL`) is a setting, not a
+  section. The Smoke test Action runs it after the pages, so a pull request here with a dead menu
+  link fails. It runs only in this repo: a board or dashboard that renames a section the bar links to
+  is caught at the next pull request here, not in its own. Add a page to `START` in the script when
+  the bar gains a new kind of menu.
 - Serve the repo root (`python -m http.server 8000`) and load `index.html` at desktop and
   phone widths with no page errors and no horizontal scroll.
 - Check every link points at a page that exists in the dashboards' and the value boards' repos
