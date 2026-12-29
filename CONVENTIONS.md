@@ -80,7 +80,7 @@ whenever a convention changes.
   `site-bar.js` has no Back arrow in the app, so every page on the site must load it. There is no
   service worker and no offline copy: pages always load fresh (plan: Project doc
   `claude/plan-installable-app-2026-11-26.md`). The bar marks Basketball as the current section on
-  `/basketball/`, `/nba/`, `/cbb/` and `/bb-value-board/`, and `glossary.js` skips those pages.
+  `/basketball/`, `/nba/`, `/cbb/` and `/bb-value-board/`, and `glossary.js` marks only its basketball list there ("Glossary hints" below).
 - **Hub sections,** in this order: **Matchups and stats** (CFB Matchups, NFL Matchups, under the
   logos), **Value boards** (College Value Board, NFL Value Board; each card lists Best Bets (PDF),
   Model Leans, not bets (PDF) and the boards' seven sections after Manual) and **Tools and record**
@@ -229,7 +229,7 @@ the control, not the button.
 
 ## Glossary hints (`glossary.js`, added Nov 25, 2026)
 
-- `site-bar.js` loads `glossary.js` on every football page. Where one of about 35 site terms
+- `site-bar.js` loads `glossary.js` on every page (basketball pages get a short list: next bullet but one). Where one of about 35 site terms
   (Typical, CLV, No-vig, Rung, EPA / play, SRS, ATS and so on) appears in a heading, a column
   header or a label, it gets a dotted underline; hovering, focusing or tapping it shows the
   term's definition and a link to `/start/`. **The definitions are read from `/start/`**, so
@@ -238,7 +238,14 @@ the control, not the button.
   It leaves links, buttons, form controls and table cells alone (apart from a heading inside a
   cell, such as a player's detail card), marks each term at most eight
   times a page, and does nothing on `/start/` and `/status/`. Pages that don't load the site bar
-  (Prop Ladder, the manual, basketball) don't get it.
+  (Prop Ladder, the manual) don't get it.
+- **Basketball pages get a short list (second review F47, Dec 29, 2026; Ryan's option B).** Start here was
+  written for football, so on `/nba/`, `/cbb/`, `/basketball/` and `/bb-value-board/` only the terms in `BB_OK`
+  are marked: ATS, No-vig, CLV, Brier, EV, Fair odds, Profit boost, Backtest, and the team ratings SRS, OSRS,
+  DSRS and SoS. The SRS entry was reworded that day so its example fits both sports. Left out on purpose:
+  Typical and Floor (the basketball boards' "Typical price" column is a different thing), Kelly and Opening
+  line (their entries describe the football boards), and every football stat and football board section.
+  Before adding an id to `BB_OK`, check its entry on `/start/` is true for basketball.
 - **To add a term:** add its entry to `/start/` first, then a line to `TERMS` in `glossary.js`
   with that entry's id. Keep everyday words (Total, Spread, Edge, Unit) out: they would be
   underlined everywhere. A pattern for a whole label starts with `^`.
