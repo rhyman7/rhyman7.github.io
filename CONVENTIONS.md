@@ -437,6 +437,11 @@ page with a tab). It lists what to bet today across the four boards. Display onl
   build time.
 - **Never "Nothing to bet" on a guess.** If a football board's file can't be read, or its build is over 26
   hours old with games still to play, the page says so instead (a board stops building when its season ends). Prices over 3 hours old turn amber, as on the boards (`STALE_H`).
+- **Kalshi ceiling: two numbers (second review F15, Dec 29, 2026; Ryan's OK on the wording).** A Kalshi bet's
+  line reads "Kalshi: resting order up to Xc, or Yc if it fills now" (`kalshiCeil`): `post_at` is the most to pay
+  on a resting order (1.75% fee) and `take_at` on an order that fills at once (7% fee), both from the feed. The
+  words match the boards' `postText` (fb-value-board CONVENTIONS, "Two ceilings"); change them together. A
+  feed with no `take_at` keeps "pay no more than Xc".
 - The stake uses the football boards' Bankroll box (`localStorage` `nflvb.bankroll`, $1,000 if unset). Days
   and times are Eastern. It reads the boards again when the reader comes back after 5 minutes.
 - **In the bar** it is the first Value Boards tab for every sport. No sport is marked there, the picker opens
