@@ -199,9 +199,13 @@ the control, not the button.
   sections, so on a board the bar is rebuilt on every hash change (`ON_HASH`). Everywhere else a
   hash change only re-marks the current link.
 - **Footer links.** `site-bar.js` adds a line of small print under every page and at the foot of
-  the phone menu: **Status** and **What's live** (`FOOT`). What's live left the menu for it. The
+  the phone menu: **Status** and **What's live** (`footLinks`; `FOOT` until Dec 29, 2026). What's live left the menu for it. The
   status page is now linked from here (it was unlinked until Nov 28, 2026); it still carries
   `noindex` and still shows only what the site already publishes.
+  **What's live follows the sport (second review F47, Dec 29, 2026; `footLinks`).** It opens basketball's list
+  (`/bb-value-board/docs/whats-live/`) when the bar marks NBA or CBB on the page, and football's everywhere else,
+  including the pages that mark no sport (the home page, Today). Until then it was football's on every page, and no
+  basketball page linked to its own list. Start here and Status mark the sport last visited, so they follow that.
 - **After a menu change,** check the scheduled tasks' wording, Start here's "Where to go" list, the
   hub cards and the value boards' manual still name the pages correctly.
 
