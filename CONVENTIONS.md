@@ -388,6 +388,11 @@ mockup: Design canvas "Two-part site mockup"). It replaces "The one-site bar", "
 - **Matchup grades** (`/bb-value-board/docs/nba/matchups.html`, and college's
   `/bb-value-board/docs/cbb/matchups.html` from Dec 16, 2026) is on Stats under Tonight, not a tab
   (Ryan's calls: basketball tabs option A, Matchup grades on Stats).
+- **College basketball's board menu differs from the NBA's in two places (second review F12, Dec 29, 2026).**
+  The college board has no `#ratings` or `#picks` section, so under Value Boards its **Team ratings** link
+  opens the dashboard's `/cbb/ratings.html` and its Picks tab holds only Prop Ladder. The NBA keeps
+  `#ratings` and **Prop picks** (`#picks`). A link to a section goes in `boardTabs` only if that board's
+  page has the section.
 - **Ratings explained** is in Learn on both halves.
 - **Basketball** left the bar; `/basketball/` now forwards to `/nba/` (meta refresh and
   `location.replace`, `noindex`) so old links work. The Smoke test no longer checks it.
