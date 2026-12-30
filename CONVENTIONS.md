@@ -158,6 +158,13 @@ replaces the older notes above about league logos, league cards and their link l
   latest "Player props (all)" run from the GitHub Actions list (the Watchdog starts it when GitHub
   skips it). `judgeProp()` repeats `judge()` in each repo's `scripts/props_coverage.py`: change them
   together. Each league's game-by-game table is closed unless a game in it is red (Ryan's choice A).
+- **Page not found (`404.html`, second review F48, Dec 29, 2026; Ryan's OK).** GitHub Pages serves this file for
+  an address that isn't there. It is on the site frame with the bar, says "That page isn't here" and links to Home,
+  Today and Start here. Every path in it starts at the site root, because it can be served from any depth. The
+  smoke test loads it.
+- **Start here's "Closing line value" entry names the three units (F48):** a return per $1 on the boards and the
+  Picks record, points of the line where a figure ends in "pts", points of chance on the Prop Ladder's Results.
+  The boards' labels say "per $1" or "points of line" (fb-value-board CONVENTIONS); keep the entry in step.
 - **Start here says which kinds of bet carry no stake (second review F20, Dec 29, 2026; Ryan's OK on the wording).**
   A "Tracked (no stake)" entry (`#tracked`, under "On the value boards") names the kinds held until their closing
   line value proves itself, and "Price tier" and "Opener tier" each say which board tracks them at no stake. When a
