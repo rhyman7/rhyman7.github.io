@@ -26,6 +26,11 @@ body{margin:0;background:var(--wgb-bg);color:var(--wgb-text);font-family:var(--w
 .td-p b,.td-pk{font-family:var(--wgb-narrow);font-size:22px;font-weight:700;line-height:1.15;display:block}
 .td-k{font-size:14px;line-height:1.45}.td-k b{font-weight:700}
 .td-s{text-align:right;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.td-bks{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 0;padding:0;list-style:none}
+.td-bks li{padding:10px 12px;border:1px solid var(--wgb-hair);border-radius:12px;font-size:14px;line-height:1.4}.td-bks li.on{border-color:var(--wgb-accent)}
+.td-bks .n{display:flex;justify-content:space-between;gap:8px;color:var(--wgb-dim);font-weight:600}.td-bks .n em{font-style:normal;color:var(--wgb-accent);font-size:13px}
+.td-bks .q{font-family:var(--wgb-narrow);font-size:19px;font-weight:700}.td-bks small{display:block;font-size:13px;color:var(--wgb-dim)}
+.td-open{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;min-height:32px;color:var(--wgb-text);font-weight:700;font-size:14px;text-decoration:none}.td-open:hover{text-decoration:underline}
 .td-bet.gone{opacity:.62}.td-bet.stale{opacity:.72}
 .td-k .td-age.old,.td-k .td-chk,.td-sec h2 small .old{color:var(--wgb-warn)}.td-k .td-chk b{font-weight:700}
 .td-none{padding:22px 20px;border:1px solid var(--wgb-border);border-radius:16px;background:var(--wgb-panel)}.td-none b{font-family:var(--wgb-narrow);font-size:26px;display:block;margin-bottom:4px}.td-none p{margin:0;color:var(--wgb-dim)}
@@ -41,6 +46,8 @@ body{margin:0;background:var(--wgb-bg);color:var(--wgb-text);font-family:var(--w
  .td-bet{grid-template-columns:minmax(0,1fr) auto;padding:14px;gap:8px 12px}.td-t{grid-column:1;font-size:14px}.td-t small{display:inline;margin-left:6px}
  .td-g{grid-column:2;grid-row:1}.td-g .wgb-chip{min-width:40px;height:26px;font-size:13px}
  .td-p{grid-column:1}.td-s{grid-column:2;grid-row:2}.td-k{grid-column:1/-1;padding-top:8px;border-top:1px solid var(--wgb-hair)}.td-k:empty{display:none}
+ .td-bks{grid-template-columns:minmax(0,1fr);gap:6px;margin:0}.td-bks li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline}.td-bks .n{justify-content:flex-start}.td-bks small{grid-column:1/-1}
+ .td-open{min-height:44px}
  .td-row{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.td-row .g{text-align:right}.td-row .w{grid-column:1/-1}.td-row .e{display:none}
 }
 button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #81f393;outline-offset:2px}
@@ -112,7 +119,26 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #81
     if (b.take_at === b.post_at) return "Kalshi: pay no more than " + c + ", resting or filling now";
     return "Kalshi: resting order up to " + c + ", or " + esc(b.take_at) + "¢ if it fills now";
   }
+  /* Second review F25: all three books on a bet, each at its own line, from the feed's `books`. `ok` (still a bet at
+     the price on file) is worked out by the board's code, not here. */
+  function kalshiShort(q) {
+    if (q.post_at == null) return "No price worth paying";
+    var c = q.post_at + "¢";
+    return q.take_at == null ? "Resting order only, up to " + c : q.take_at === q.post_at ? "Pay no more than " + c + ", resting or filling now" : "Resting order up to " + c + ", or " + q.take_at + "¢ if it fills now";
+  }
+  function books(b) {
+    if (!b.books) return "";
+    return '<ul class="td-bks">' + b.books.map(function (q) {
+      var mine = q.book === b.book, head = '<span class="n">' + esc(BOOK[q.book] || q.book) + (mine ? "<em>Card</em>" : "") + "</span>";
+      if (q.odds == null) return "<li>" + head + '<span class="q">–</span><small>No price on file</small></li>';
+      var ln = q.line == null ? "" : lineText(b, q.line), side = /total/i.test(b.market) ? String(b.pick).split(" ").slice(-2)[0] + " " : "";
+      var note = q.book === "kalshi" ? q.cents + "¢, " + odds(q.odds_net) + " after fee. " + (q.ok ? "" : q.rest_ok ? "At this price, a resting order only. " : "Not a bet at this price. ") + kalshiShort(q)
+        : q.to == null ? "" : q.ok ? "Still a bet to " + odds(q.to) : "Not a bet at this price; needs " + odds(q.to);
+      return '<li' + (mine ? ' class="on"' : "") + ">" + head + '<span class="q">' + (ln ? esc(side + ln) + "&nbsp; " : "") + odds(q.odds) + "</span>" + (note ? "<small>" + note + "</small>" : "") + "</li>";
+    }).join("") + "</ul>";
+  }
   function limits(b) {
+    if (b.books) { var l = b.bet_to && b.bet_to.line; return l == null ? "" : "<b>Still a bet to " + esc(String(b.pick).split(" ")[0]) + " " + lineText(b, l) + "</b>"; }
     var out = b.book === "kalshi" && b.post_at != null ? kalshiCeil(b) + "<br>" : "", t = b.bet_to;
     if (!t) return out;
     var bks = Object.keys(t.books || {}).sort().map(function (k) {
@@ -138,7 +164,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #81
     return '<article class="td-bet' + (gone ? " gone" : n && n.stale ? " stale" : "") + '"><div class="td-t">' +
       (later ? fmt(k, { weekday: "short", month: "short", day: "numeric" }) + "<small>" + clock(k) + "</small>" : clock(k) + "<small>" + (gone ? "Kicked off" : NAME[b.lg]) + "</small>") +
       '</div><div class="td-g">' + chip(b.away, col[b.away]) + "<i>at</i>" + chip(b.home, col[b.home]) + '</div><div class="td-p"><b>' + esc(pick(b)) + "</b>" + price(b) +
-      '</div><div class="td-k">' + (gone ? "" : (n ? n.chk : "") + limits(b) + (n ? n.age : "")) + '</div><div class="td-s">$' + Math.round(b.stake * bank).toLocaleString("en-US") + "<small>" + units(b.stake) + "</small></div></article>";
+      '</div><div class="td-k">' + (gone ? "" : (n ? n.chk : "") + limits(b) + (n ? n.age : "")) + '</div><div class="td-s">$' + Math.round(b.stake * bank).toLocaleString("en-US") + "<small>" + units(b.stake) + "</small></div>" + (gone ? "" : books(b)) + '<a class="td-open" href="' + LINK[b.lg] + '">Open its card ›</a></article>';
   }
   function heldRow(b, now) {
     var k = when(b.ko);
