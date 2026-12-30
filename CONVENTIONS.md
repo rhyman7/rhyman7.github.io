@@ -280,12 +280,15 @@ the control, not the button.
   `overrides/qb_starters.json`; the value boards' `docs/feed/*.json`, `docs/moves.json`,
   `docs/recommended/*.js`, `review/data/*/index.json`; Prop Ladder's `results.json`; the basketball
   boards' `docs/feed/nba.json` and `cbb.json` and the NBA and CBB dashboards' `data.json`) and the
-  latest run of each GitHub Action from GitHub's public API (twelve requests a load, 60 an hour
-  allowed without signing in, so about five loads an hour). It never loads the value boards' own multi-megabyte `data.json`.
+  latest run of each GitHub Action from GitHub's public API (twelve requests a load, and one
+  for the Prop Ladder repo's size; 60 an hour allowed without signing in, so about four loads an hour). It never loads the value boards' own multi-megabyte `data.json`.
 - Each row is green, amber or red from rules in the page's `build()`: a file's age against how
   often its job runs, and week numbers that must agree (the board feed's `week` against the
   dashboard's, the EPA file's against the stats, the quarterback list's against the stats). The
   Claude scheduled tasks can't be read from a web page, so each shows through the file it writes.
+- **Prop Ladder storage (second review F2, Dec 30, 2026; mockup approved by Ryan).** The prop-ladder repo's size,
+  all history included, read from GitHub on each load (`repoSize()`, GitHub's kilobytes over a million). Amber from
+  8 GB, red from 9.5 GB, against GitHub's 10 GB guide, which is advice and not a cutoff. Amber when it can't be read.
 - **Props section week (Dec 21, 2026).** Red when the Props section's latest week isn't the board's, with
   one exception: NFL Props exactly one week ahead is green until 24 hours after the last kickoff of the
   board's week, because next week's openers are logged on Monday morning while the board waits for

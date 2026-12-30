@@ -110,7 +110,7 @@
 "use strict";
 /* Site status: reads the live files each site publishes and judges them against simple rules.
    Every address is on this origin (rhyman7.github.io), except the GitHub Actions list, which uses
-   GitHub's public API (60 requests an hour without signing in; this page makes twelve per load).
+   GitHub's public API (60 requests an hour without signing in; this page makes thirteen per load).
    To add a check: fetch the file in load() and push a row in build(). */
 const H = 3600e3;
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -148,6 +148,23 @@ async function get(path, kind = "json") {
     }
     return await r.json();
   } catch (e) { return { err: String(e.message || e).slice(0, 80) }; }
+}
+// Second review F2: a repo's size as GitHub reports it (kilobytes, all history), in GB.
+async function repoSize(repo) {
+  try {
+    const r = await fetch(`https://api.github.com/repos/rhyman7/${repo}`, { headers: { Accept: "application/vnd.github+json" } });
+    if (!r.ok) return { err: r.status === 403 || r.status === 429 ? "GitHub's hourly limit for anonymous requests is used up; reload in a while" : `HTTP ${r.status}` };
+    const kb = (await r.json()).size;
+    return kb > 0 ? { gb: kb / 1e6 } : { err: "GitHub gave no size" };
+  } catch (e) { return { err: String(e.message || e).slice(0, 80) }; }
+}
+const REPO_WARN_GB = 8, REPO_BAD_GB = 9.5, REPO_GUIDE_GB = 10;
+function repoRow(x) {
+  const what = "Prop Ladder storage", hint = `the repo's size on GitHub, which recommends staying under ${REPO_GUIDE_GB} GB; amber at ${REPO_WARN_GB}, red at ${REPO_BAD_GB}`;
+  if (!x || x.err) return row("warn", what, hint, "Could not be read", x && x.err);
+  const left = REPO_GUIDE_GB - x.gb;
+  return row(x.gb >= REPO_BAD_GB ? "bad" : x.gb >= REPO_WARN_GB ? "warn" : "ok", what, hint, `${x.gb.toFixed(2)} GB of ${REPO_GUIDE_GB}`,
+             left > 0 ? `${left.toFixed(2)} GB left before GitHub's guide` : `${(-left).toFixed(2)} GB past GitHub's guide`);
 }
 const row = (state, what, hint, val, detail) => ({ state, what, hint, val, detail });
 const missing = (what, hint, x) => row("bad", what, hint, "Could not be read", x && x.err);
@@ -222,6 +239,7 @@ async function load() {
     recNfl: get("/fb-value-board/docs/recommended/nfl.js", "js"), recCfb: get("/fb-value-board/docs/recommended/cfb.js", "js"),
     revNfl: get("/fb-value-board/review/data/nfl/index.json"), revCfb: get("/fb-value-board/review/data/cfb/index.json"),
     ladder: get("/prop-ladder/results.json"),
+    ladderRepo: repoSize("prop-ladder"),
     cov: get("/fb-value-board/docs/props/coverage.json"), nbaCov: get("/bb-value-board/docs/nba/props_coverage.json"),
     nbaFeed: get("/bb-value-board/docs/feed/nba.json"), nbaInjLast: get("/bb-value-board/docs/nba/injuries_last.json"),
     cbbFeed: get("/bb-value-board/docs/feed/cbb.json"), nbaDash: get("/nba/data/data.json"), cbbDash: get("/cbb/data/data.json"),
@@ -324,6 +342,7 @@ function build(d) {
                  : post && last.week < 20 ? "bowls and the CFP are reviewed each Monday as week 20" : `${last.read_games || 0} games written up`));
   }
   g.push(ok(d.ladder) ? timed("Prop Ladder results", "the Prop Ladder refresh Action", when(d.ladder.updatedAt), 60, 120, `${d.ladder.pending} pending`) : missing("Prop Ladder results", "prop-ladder/results.json", d.ladder));
+  g.push(repoRow(d.ladderRepo));
   groups.push(["Weekly Review and Prop Ladder", g]);
 
   // ---- Basketball (B12, Dec 19, 2026). The boards (Update NBA and college boards) and both dashboards
@@ -492,7 +511,7 @@ function propsGroup(d) {
 async function actions() {
   // B12 (Dec 19, 2026): basketball repos added; the two busy repos also read their latest scheduled and
   // hand-started runs (a plain 100 runs reach back only about 4 hours in fb-value-board), and the newest
-  // run of each workflow across those lists is judged. 12 requests a load.
+  // run of each workflow across those lists is judged. 12 requests a load, and repoSize() makes one more.
   const repos = ["fb-value-board", "bb-value-board", "nfl", "cfb", "nba", "cbb", "prop-ladder", "rhyman7.github.io"], rows = [];
   const busy = ["fb-value-board", "bb-value-board"];
   await Promise.all(repos.map(async (repo) => {
