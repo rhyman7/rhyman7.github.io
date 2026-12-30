@@ -464,6 +464,13 @@ page with a tab). It lists what to bet today across the four boards. Display onl
   on a resting order (1.75% fee) and `take_at` on an order that fills at once (7% fee), both from the feed. The
   words match the boards' `postText` (fb-value-board CONVENTIONS, "Two ceilings"); change them together. A
   feed with no `take_at` keeps "pay no more than Xc".
+- **All three books on every bet (second review F25, Dec 30, 2026; Ryan approved the mockup).** Under each bet
+  still to start, DraftKings, FanDuel and Kalshi each show their own line and price from the feed's `books`, with
+  the card's book outlined and tagged "Card", and "No price on file" for a book with none. DraftKings and FanDuel read "Still a bet to
+  −112" or "Not a bet at this price; needs +212"; Kalshi shows cents, the price after its fee and its two ceilings. Whether a price
+  still qualifies is the feed's `ok`, never worked out here. "Open its card ›" goes to that board's Best bets page, not
+  the game page, which can lead with a different bet. A feed with no `books` keeps the old single line of
+  limits. Football only: basketball has no staked bets. Tracked rows are unchanged.
 - The stake uses the football boards' Bankroll box (`localStorage` `nflvb.bankroll`, $1,000 if unset). Days
   and times are Eastern. It reads the boards again when the reader comes back after 5 minutes.
 - **In the bar** it is the first Value Boards tab for every sport. No sport is marked there, the picker opens
@@ -533,6 +540,9 @@ describe everything else.
   page is the wordmark, the four sport buttons and the centred small print. Start here
   (`/start/`) still exists and is still first under Learn in the menu on every other page; the
   home page no longer links to it.
+- **"Today's bets" button (second review F25, Dec 30, 2026; Ryan approved the mockup).** `a.home-today`, between the
+  one-line sentence and the sport buttons, opens `/today/`, so the bets are one tap from the app's icon. It carries no count: Today
+  is the one page that decides when it can say there is nothing to bet.
 - **Step 7: the home page in the +EDGE look (Nov 29, 2026).** Ryan approved the home page mockup
   ("+EDGE home page mockup" artifact; copy at `redesign/home-mockup.html` in the project files).
   `index.html` loads the bar script with `data-look="edge"` as well as `data-bar="off"`. The page

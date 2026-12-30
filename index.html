@@ -37,6 +37,11 @@
   .home-title { margin: 0; line-height: 0; }
   .home-title img { display: block; height: 104px; width: auto; max-width: 100%; margin: 0 auto; }
   .home-line { margin: 0; max-width: 46ch; font-size: 17px; color: var(--wgb-dim); }
+  /* Today's bets (second review F25): the Today page, one tap from the app's icon. */
+  .home-today { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border-radius: 999px; border: 1px solid var(--wgb-accent);
+    color: var(--wgb-accent); font-weight: 700; font-size: 16px; text-decoration: none; }
+  .home-today:hover { background: var(--wgb-raised); }
+  .home-today:focus-visible { outline: 2px solid var(--wgb-text); outline-offset: 2px; }
   /* The sport buttons: each opens that sport's matchups; with the script running, a tap first shows
      that sport's games below (a second tap on the chosen sport opens its matchups). */
   .home-sports { display: flex; justify-content: center; gap: 8px; }
@@ -106,6 +111,7 @@
   <div class="home-head">
     <h1 class="home-title"><img src="/img/edge-wordmark.svg" alt="+EDGE" width="368" height="104"></h1>
     <p class="home-line">Every game's matchup stats, and what our model thinks each line is worth.</p>
+    <a class="home-today" href="/today/">Today's bets ›</a>
   </div>
 
   <nav class="home-sports" aria-label="Sports">
