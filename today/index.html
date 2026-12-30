@@ -119,7 +119,8 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #81
       var q = t.books[k]; return '<span style="white-space:nowrap">' + esc(BOOK[k] || k) + " to " + odds(q.odds) + (q.line != null ? " at " + lineText(b, q.line) : "") + "</span>";
     });
     if (t.line == null && !bks.length) return out;
-    return out + "<b>Still a bet to" + (t.line != null ? " " + esc(String(b.pick).split(" ")[0]) + " " + lineText(b, t.line) : "") + "</b>" + (bks.length ? "<br>" + bks.join(" · ") : "");
+    // F48 (Dec 29, 2026): a moneyline has no line to move to, so it reads "Still a bet to:" then the books, as the board does
+    return out + "<b>Still a bet to" + (t.line != null ? " " + esc(String(b.pick).split(" ")[0]) + " " + lineText(b, t.line) : ":") + "</b>" + (bks.length ? "<br>" + bks.join(" · ") : "");
   }
   /* Second review F13 (Dec 29, 2026; Ryan approved the mockup): every bet carries its board's price time, amber past
      STALE_H hours, and a bet of the "beats Pinnacle's price" kind is then greyed with "Check the price", as its board
