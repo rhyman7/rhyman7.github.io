@@ -437,6 +437,13 @@ page with a tab). It lists what to bet today across the four boards. Display onl
   build time.
 - **Never "Nothing to bet" on a guess.** If a football board's file can't be read, or its build is over 26
   hours old with games still to play, the page says so instead (a board stops building when its season ends). Prices over 3 hours old turn amber, as on the boards (`STALE_H`).
+- **Price age on every bet (second review F13, Dec 29, 2026; Ryan approved the mockup).** Each bet in "Bets today" and
+  "Coming up" ends with "Prices checked 6:53 PM · 1 h 55 min ago" (the feed's `prices` for its league), amber past
+  `STALE_H` (3 hours, the boards' number). Past that, a bet whose `tier` is `price` is greyed and leads with "Check the
+  price: take it only if the book still shows this price or better", as its board card does (`isStale` there); wind and
+  opener bets get the amber time only. The "Bets today" heading adds "· prices N h old" while a bet still to start is
+  on old prices. A game that has started shows no Kalshi ceiling, "Still a bet to" or price time. Display only: Today
+  still never decides what is a bet. If the boards' threshold or wording changes, change it here too.
 - **Kalshi ceiling: two numbers (second review F15, Dec 29, 2026; Ryan's OK on the wording).** A Kalshi bet's
   line reads "Kalshi: resting order up to Xc, or Yc if it fills now" (`kalshiCeil`): `post_at` is the most to pay
   on a resting order (1.75% fee) and `take_at` on an order that fills at once (7% fee), both from the feed. The
