@@ -26,7 +26,8 @@ body{margin:0;background:var(--wgb-bg);color:var(--wgb-text);font-family:var(--w
 .td-p b,.td-pk{font-family:var(--wgb-narrow);font-size:22px;font-weight:700;line-height:1.15;display:block}
 .td-k{font-size:14px;line-height:1.45}.td-k b{font-weight:700}
 .td-s{text-align:right;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
-.td-bet.gone{opacity:.62}
+.td-bet.gone{opacity:.62}.td-bet.stale{opacity:.72}
+.td-k .td-age.old,.td-k .td-chk,.td-sec h2 small .old{color:var(--wgb-warn)}.td-k .td-chk b{font-weight:700}
 .td-none{padding:22px 20px;border:1px solid var(--wgb-border);border-radius:16px;background:var(--wgb-panel)}.td-none b{font-family:var(--wgb-narrow);font-size:26px;display:block;margin-bottom:4px}.td-none p{margin:0;color:var(--wgb-dim)}
 .td-tag{display:inline-block;padding:2px 9px;border:1px solid var(--wgb-dim);border-radius:999px;font-size:13px;font-weight:600;color:var(--wgb-dim);white-space:nowrap}
 .td-row{display:grid;grid-template-columns:104px 130px minmax(0,1fr) minmax(0,1.2fr) auto;gap:4px 20px;align-items:center;padding:11px 0;border-top:1px solid var(--wgb-hair);font-size:14px}.td-row b{font-weight:700}.td-row span{color:var(--wgb-dim)}
@@ -39,7 +40,7 @@ body{margin:0;background:var(--wgb-bg);color:var(--wgb-text);font-family:var(--w
  .td-sec,.td-fold{margin-top:26px}
  .td-bet{grid-template-columns:minmax(0,1fr) auto;padding:14px;gap:8px 12px}.td-t{grid-column:1;font-size:14px}.td-t small{display:inline;margin-left:6px}
  .td-g{grid-column:2;grid-row:1}.td-g .wgb-chip{min-width:40px;height:26px;font-size:13px}
- .td-p{grid-column:1}.td-s{grid-column:2;grid-row:2}.td-k{grid-column:1/-1;padding-top:8px;border-top:1px solid var(--wgb-hair)}
+ .td-p{grid-column:1}.td-s{grid-column:2;grid-row:2}.td-k{grid-column:1/-1;padding-top:8px;border-top:1px solid var(--wgb-hair)}.td-k:empty{display:none}
  .td-row{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.td-row .g{text-align:right}.td-row .w{grid-column:1/-1}.td-row .e{display:none}
 }
 button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #81f393;outline-offset:2px}
@@ -120,12 +121,23 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #81
     if (t.line == null && !bks.length) return out;
     return out + "<b>Still a bet to" + (t.line != null ? " " + esc(String(b.pick).split(" ")[0]) + " " + lineText(b, t.line) : "") + "</b>" + (bks.length ? "<br>" + bks.join(" · ") : "");
   }
+  /* Second review F13 (Dec 29, 2026; Ryan approved the mockup): every bet carries its board's price time, amber past
+     STALE_H hours, and a bet of the "beats Pinnacle's price" kind is then greyed with "Check the price", as its board
+     card is (fb-value-board template: isStale, "Prices checked"). A game that has started shows no limits or price time. */
+  function priceAge(b, now) { var p = B[b.lg] && B[b.lg].prices; return p ? now - when(p) : null; }
+  function isOld(b, now) { var a = priceAge(b, now); return a != null && a > STALE_H * 36e5; }
+  function priceNote(b, now) {
+    var a = priceAge(b, now); if (a == null) return "";
+    var old = isOld(b, now), chk = old && b.tier === "price", px = when(B[b.lg].prices);
+    return { chk: chk ? '<span class="td-chk"><b>Check the price:</b> take it only if the book still shows this price or better.</span><br>' : "",
+      age: '<small class="td-age' + (old ? " old" : "") + '">Prices checked ' + (day(px) === day(now) ? "" : fmt(px, { weekday: "short" }) + " ") + clock(px) + " · " + ago(a) + "</small>", stale: chk };
+  }
   function betRow(b, now, later) {
-    var k = when(b.ko), gone = k <= now, col = B[b.lg].colors || {};
-    return '<article class="td-bet' + (gone ? " gone" : "") + '"><div class="td-t">' +
+    var k = when(b.ko), gone = k <= now, col = B[b.lg].colors || {}, n = gone ? "" : priceNote(b, now);
+    return '<article class="td-bet' + (gone ? " gone" : n && n.stale ? " stale" : "") + '"><div class="td-t">' +
       (later ? fmt(k, { weekday: "short", month: "short", day: "numeric" }) + "<small>" + clock(k) + "</small>" : clock(k) + "<small>" + (gone ? "Kicked off" : NAME[b.lg]) + "</small>") +
       '</div><div class="td-g">' + chip(b.away, col[b.away]) + "<i>at</i>" + chip(b.home, col[b.home]) + '</div><div class="td-p"><b>' + esc(pick(b)) + "</b>" + price(b) +
-      '</div><div class="td-k">' + limits(b) + '</div><div class="td-s">$' + Math.round(b.stake * bank).toLocaleString("en-US") + "<small>" + units(b.stake) + "</small></div></article>";
+      '</div><div class="td-k">' + (gone ? "" : (n ? n.chk : "") + limits(b) + (n ? n.age : "")) + '</div><div class="td-s">$' + Math.round(b.stake * bank).toLocaleString("en-US") + "<small>" + units(b.stake) + "</small></div></article>";
   }
   function heldRow(b, now) {
     var k = when(b.ko);
@@ -179,6 +191,8 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #81
       return B[l] === null ? "The " + NAME[l] + " board couldn't be read." : "The " + NAME[l] + " board hasn't been rebuilt in over a day.";
     });
     var total = bets.reduce(function (s, b) { return s + b.stake; }, 0), main;
+    // F13: the heading says when the bets still to start are on prices over STALE_H hours old
+    var oldest = bets.reduce(function (m, b) { return when(b.ko) > now && isOld(b, now) ? Math.max(m, priceAge(b, now)) : m; }, 0);
     if (bets.length) main = bets.map(function (b) { return betRow(b, now); }).join("");
     else if (loading) main = '<div class="td-none"><p>Loading the boards…</p></div>';
     else if (bad.length) main = '<div class="td-none"><b>Check the boards</b><p>This page can\'t say whether there is a bet today.</p></div>';
@@ -187,7 +201,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #81
     app.innerHTML = '<div class="wgb-title"><div><div class="wgb-eyebrow">Value Boards · All sports</div><h1 class="wgb-h1">Today</h1><p class="wgb-lede">' +
       fmt(now, { weekday: "long", month: "long", day: "numeric" }) + ". Every bet with a stake on any board, in start-time order.</p></div></div>" +
       (bad.length && !loading ? '<p class="td-warn td-bad">' + bad.join(" ") + "</p>" : "") +
-      '<section class="td-sec"><h2>Bets today <small>' + (bets.length ? count(bets.length, "bet") + ", $" + Math.round(total * bank).toLocaleString("en-US") + " (" + units(total) + ")" : "") + "</small></h2>" + main + "</section>" +
+      '<section class="td-sec"><h2>Bets today <small>' + (bets.length ? count(bets.length, "bet") + ", $" + Math.round(total * bank).toLocaleString("en-US") + " (" + units(total) + ")" + (oldest ? ' <span class="old">· prices ' + Math.round(oldest / 36e5) + " h old</span>" : "") : "") + "</small></h2>" + main + "</section>" +
       (held.length ? '<details class="wgb-more td-fold"' + (open ? " open" : "") + "><summary>Tracked today, not picks <small>" + count(held.length, "side") + "</small></summary><div><p>These are recorded to see if they beat the closing line. They carry no stake.</p>" + held.map(function (b) { return heldRow(b, now); }).join("") + "</div></details>" : "") +
       (next.length ? '<section class="td-sec"><h2>Coming up <small>Next 7 days. Prices will move before kickoff.</small></h2>' + next.map(function (b) { return betRow(b, now, true); }).join("") + "</section>" : "") +
       '<section class="td-sec"><h2>Each board</h2><div class="td-bd">' + ORDER.map(function (l) { return boardCard(l, now, bets, held); }).join("") + "</div></section>" +
