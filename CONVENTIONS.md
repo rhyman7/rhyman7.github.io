@@ -158,6 +158,11 @@ replaces the older notes above about league logos, league cards and their link l
   latest "Player props (all)" run from the GitHub Actions list (the Watchdog starts it when GitHub
   skips it). `judgeProp()` repeats `judge()` in each repo's `scripts/props_coverage.py`: change them
   together. Each league's game-by-game table is closed unless a game in it is red (Ryan's choice A).
+- **Start here says which kinds of bet carry no stake (second review F20, Dec 29, 2026; Ryan's OK on the wording).**
+  A "Tracked (no stake)" entry (`#tracked`, under "On the value boards") names the kinds held until their closing
+  line value proves itself, and "Price tier" and "Opener tier" each say which board tracks them at no stake. When a
+  hold starts or a release rule passes (fb-value-board `sheet.price_hold`, `opener_hold`, `deriv_hold`), update these
+  three entries and the Manual in the same task. The lede's term count is kept true by hand (74).
 - **Start here's "Where to go"** uses the menu's names in sentence case ("College matchups",
   "How to read matchups", "NFL value board"); its small labels and footer are 13px in the
   lighter grey.
