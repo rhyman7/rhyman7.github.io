@@ -110,6 +110,7 @@ one sport switch with that sport's Stats and Value Boards pages.
 |---|---|---|---|
 | Stats | This week | Tonight | Game list, matchup pages, box scores, print packets; NBA Matchup grades |
 | Stats | EPA | Team ratings | |
+| Stats | | Bracket (college, March and April) | The NCAA tournament bracket |
 | Stats | Weekly edges | Compare | |
 | Stats | Learn | Learn | Start here, How to read, EPA explained, Ratings explained |
 | Value Boards | Today | Today | One page for all four sports; no sport is marked in the picker |
