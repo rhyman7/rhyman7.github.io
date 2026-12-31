@@ -90,7 +90,7 @@
      mockup"). A page opts in with <script src="/site-bar.js" data-shell="2"></script> (every page on
      the site does). The site is two halves:
        Stats         matchups, past and upcoming games, EPA, Weekly edges (basketball: Tonight,
-                     Team ratings, Compare), Learn;
+                     Team ratings, Compare, and college's Bracket in March and April), Learn;
        Value Boards  Today (one page for every sport), the boards, Picks, Results, Learn.
      Row one: the +EDGE wordmark (opens This week for the sport), the sport picker CFB · NFL · CBB · NBA,
      and on the right "Value Boards ›" (or "‹ Stats" on the Value Boards side). Row two: the tabs of the
@@ -115,11 +115,21 @@
       ["epa", "EPA", [["EPA", b + "epa.html"]]],
       ["edges", "Weekly edges", [["Weekly edges", b + "edges.html"]]],
       ["learn", "Learn", [["Start here", "/start/"], ["How to read matchups", b + "how-to-read.html"], ["EPA explained", b + "epa-explained.html"], ["Ratings explained", b + "ratings.html"]]]];
-    return [
-      ["week", "Tonight", [["Tonight", b + "index.html"]]],
+    return [["week", "Tonight", [["Tonight", b + "index.html"]]]].concat(
+      sp === "cbb" && bracketOn() ? [["bracket", "Bracket", [["Bracket", b + "bracket.html"]]]] : [], [
       ["ratings", "Team ratings", [["Team ratings", b + "ratings.html"]]],
       ["compare", "Compare", [["Compare", b + "compare.html"]]],
-      ["learn", "Learn", [["Start here", "/start/"], ["How to read", b + "how-to-read.html"]]]];
+      ["learn", "Learn", [["Start here", "/start/"], ["How to read", b + "how-to-read.html"]]]]);
+  }
+  /* College basketball's Bracket tab shows from the day after Selection Sunday (the Sunday that falls on March 11
+     to 17) through April 30, New York time, and always on the bracket page itself. No date to update each year.
+     N4 part 4, Dec 31, 2026. */
+  function bracketOn(now) {
+    if (location.pathname === "/cbb/bracket.html") return true;
+    var d;
+    try { d = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(now || new Date()).split("-").map(Number); } catch (e) { return false; }
+    var sun = 11 + (7 - new Date(Date.UTC(d[0], 2, 11)).getUTCDay()) % 7;
+    return (d[1] === 3 && d[2] > sun) || d[1] === 4;
   }
   function boardTabs(sp) {
     var s = SPORTS[sp], b = s.board;
@@ -171,7 +181,7 @@
       if (r.half || !at(SPORTS[sp].stats)) return;
       r.half = "stats"; r.sport = sp;
       if (SPORTS[sp].football) r.tab = file === "epa.html" ? "epa" : file === "edges.html" ? "edges" : /^(how-to-read|epa-explained|ratings)\.html$/.test(file) ? "learn" : "week";
-      else r.tab = file === "ratings.html" ? "ratings" : file === "compare.html" ? "compare" : file === "how-to-read.html" ? "learn" : "week";
+      else r.tab = file === "ratings.html" ? "ratings" : file === "bracket.html" ? "bracket" : file === "compare.html" ? "compare" : file === "how-to-read.html" ? "learn" : "week";
     });
     if (r.half) return r;
     if (at("/fb-value-board/docs/parlays") || at("/prop-ladder/")) {
