@@ -70,6 +70,7 @@
   .home-edge { display: grid; gap: 6px; margin-top: 6px; padding: 10px 12px 12px; border-top: 1px solid var(--wgb-border); font-size: 13px; color: var(--wgb-dim); }
   .home-edge b { color: var(--wgb-text); }
   .home-edge .row { display: flex; justify-content: space-between; gap: 8px; }
+  .home-wx { padding: 8px 12px 10px; border-top: 1px solid var(--wgb-hair); font-size: 13px; color: var(--wgb-dim); }
   /* Four games, then a More card that opens the sport's matchups page (Ryan's call, Dec 12, 2026). On a
      computer the five sit in one row; on a phone they slide. */
   @media (min-width: 761px) { .home-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 160px; overflow: visible; } }
@@ -130,6 +131,7 @@
   <p class="wgb-small home-note">For research and entertainment. Past results do not predict future results, and nothing here is betting advice. Lines and prices: ESPN when available. <a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a>.</p>
 </main>
 
+<script src="/home-weather.js?v=202701011040"></script>
 <script>
 /* Today's games (Nov 29, 2026). Read in the browser from files the other sites already publish;
    nothing is worked out here beyond picking the next day's games and rounding:
@@ -202,7 +204,7 @@
             home: { ab: g.home, name: nick(g.home_name, lg), rec: g.home_record, col: colours(col[g.home]), ln: spread == null ? "" : line(-spread) },
             edge: win == null || proj == null ? null : { home: win, line: (proj >= 0 ? g.home : g.away) + " " + (Math.abs(proj) < 0.05 ? "PK" : "−" + Math.abs(proj).toFixed(1)) },
             mline: spread == null ? "" : (spread >= 0 ? g.home : g.away) + " " + (spread === 0 ? "PK" : "−" + Math.abs(spread)),
-            total: g.market && g.market.total, espnId: lg === "cfb" ? id : null, week: g.week
+            total: g.market && g.market.total, espnId: lg === "cfb" ? id : null, gid: id, week: g.week
           };
         });
         return liveLines(lg, games);
@@ -296,9 +298,14 @@
         '<div class="wgb-split"><i style="width:' + ((1 - g.edge.home) * 100).toFixed(1) + "%;background:" + g.away.col.bar + '"></i><i style="flex:1;background:' + g.home.col.bar + '"></i></div>' +
         '<div class="row"><span>+EDGE line <b>' + esc(g.edge.line) + "</b></span><span>Total <b>" + esc(g.total == null ? "–" : g.total) + "</b></span></div></div>" :
         '<div class="home-edge"><div class="row"><span>Market line</span><span>Total <b>' + esc(g.total == null ? "–" : g.total) + "</b></span></div></div>";
-      return '<a class="home-game" href="' + esc(g.href) + '"><div class="home-game-top"><b>' + (started ? "Under way" : esc((oneDay ? "" : g.start.toLocaleDateString(undefined, { weekday: "short" }) + " ") + clock(g.start))) + "</b><span>Matchup ›</span></div>" + team(g.away) + team(g.home) + foot + "</a>";
+      return '<a class="home-game" href="' + esc(g.href) + '"><div class="home-game-top"><b>' + (started ? "Under way" : esc((oneDay ? "" : g.start.toLocaleDateString(undefined, { weekday: "short" }) + " ") + clock(g.start))) + "</b><span>Matchup ›</span></div>" + team(g.away) + team(g.home) + foot + (g.wx && (!started || g.wx === "Indoors") ? '<div class="home-wx">' + esc(g.wx) + "</div>" : "") + "</a>";
     }).join("") + more(s, pool.length - list.length, next[0].start);
     strip.scrollLeft = 0;
+    /* Football: where the game is and the kickoff forecast, added once it arrives (home-weather.js). */
+    if (s.week && !s.wxAsked && window.homeWeather) {
+      s.wxAsked = true;
+      homeWeather(key, list, function () { if (current === key && list.some(function (g) { return g.wx; })) draw(key, games); });
+    }
   }
 
   function more(s, left, when) {               // the card after the fourth game: opens the sport's matchups page

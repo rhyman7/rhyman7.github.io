@@ -577,6 +577,13 @@ describe everything else.
     `win_prob` is not shown until the board's numbers are). Nothing is worked out on the page
     beyond flipping a spread for the other side. Each card opens that game's matchup page. If a
     file can't be read, the strip says so and links the sport's matchups home.
+  - **Kickoff forecast on the football cards (Jan 1, 2027, Ryan's call).** A line under the total: "52°, 10%
+    rain, 10 mph wind", or "Indoors". `home-weather.js` adds it after the cards are drawn, for the four
+    games shown, from Open-Meteo, by the same rules as `/nfl/weather.js` and `/cfb/weather.js` (change
+    all three together, or the home page and the matchup cards disagree). The location and the indoor
+    flag come from the dashboards' `data/weeks/<N>.json`, never from ESPN, which lists SoFi Stadium as
+    outdoors. The forecast is left off once a game starts; a failed lookup leaves the line out. Bump
+    the script's `?v=` in `index.html` when it changes.
   - Team colours on navy follow DESIGN.md: a near-black primary uses its secondary colour in bars.
 
 - **Step 8: basketball home in the +EDGE look (Nov 30, 2026).** Ryan approved the basketball
