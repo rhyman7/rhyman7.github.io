@@ -32,6 +32,7 @@
   body { margin: 0; font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 15px; line-height: 1.45;
     background: var(--wgb-bg); color: var(--wgb-text); -webkit-font-smoothing: antialiased; }
   .home { display: grid; gap: 32px; padding-top: 40px; }
+  .home .ww { margin: 0; }
   .home > * { min-width: 0; }
   .home-head { display: grid; justify-items: center; gap: 16px; text-align: center; }
   .home-title { margin: 0; line-height: 0; }
@@ -122,6 +123,8 @@
     <a href="/cbb/index.html" data-sport="cbb">College basketball</a>
   </nav>
 
+  <section id="weatherWatch" class="ww no-print" aria-label="Weather watch" hidden></section>
+
   <section aria-labelledby="home-today">
     <div class="home-h"><h2 id="home-today">This week's games</h2></div>
     <div class="home-strip" id="home-strip"><div class="home-empty">Loading games…</div></div>
@@ -131,7 +134,8 @@
   <p class="wgb-small home-note">For research and entertainment. Past results do not predict future results, and nothing here is betting advice. Lines and prices: ESPN when available. <a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a>.</p>
 </main>
 
-<script src="/home-weather.js?v=202701011040"></script>
+<script src="/weather-watch.js?v=202701011110"></script>
+<script src="/home-weather.js?v=202701011110"></script>
 <script>
 /* Today's games (Nov 29, 2026). Read in the browser from files the other sites already publish;
    nothing is worked out here beyond picking the next day's games and rounding:
@@ -316,8 +320,19 @@
     /* Football: where the game is and the kickoff forecast, added once it arrives (home-weather.js). */
     if (s.week && !s.wxAsked && window.homeWeather) {
       s.wxAsked = true;
-      homeWeather(key, list, function () { if (current === key && list.some(function (g) { return g.wx; })) draw(key, games); });
+      homeWeather(key, list, function (watch) {
+        s.watch = watch;
+        if (current !== key) return;
+        if (list.some(function (g) { return g.wx; })) draw(key, games);
+        drawWatch(key);
+      });
     }
+  }
+
+  /* Weather watch (weather-watch.js): the picked football sport's games with wind or rain; hidden for basketball. */
+  function drawWatch(key) {
+    var host = document.getElementById("weatherWatch");
+    if (SPORTS[key].watch && window.wwDraw) wwDraw(host, SPORTS[key].watch); else host.hidden = true;
   }
 
   function more(s, left, when) {               // the card after the fourth game: opens the sport's matchups page
@@ -333,6 +348,7 @@
       if (a.getAttribute("data-sport") === key) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
     });
     head.textContent = s.name;
+    drawWatch(key);
     try { localStorage.setItem("edge-home-sport", key); } catch (e) {}
     if (cache[key]) { draw(key, cache[key]); return; }
     strip.innerHTML = '<div class="home-empty">Loading games…</div>';
