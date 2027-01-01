@@ -440,6 +440,22 @@ mockup: Design canvas "Two-part site mockup"). It replaces "The one-site bar", "
   (grouped Stats / Value Boards by `data-when`), and the value boards' manual still name the pages
   correctly.
 
+## Weather watch (Jan 1, 2027)
+
+Ryan's call. A panel (`#weatherWatch`, `weather-watch.js`) under the sport buttons on the home page listing the games with wind or
+rain in the forecast, each row opening its matchup:
+
+- **Wind:** 10+ mph at the hour nearest kickoff, as the value boards count wind, strongest first, with
+  gusts; 15+ mph in amber. The number is rounded first, so it agrees with the game's card.
+- **Rain or snow:** a 50%+ chance in any hour from kickoff through three hours later (Ryan's cutoff),
+  or 2+ mm of rain or any snow over those four hours (the value board's wet game). It shows the highest
+  hourly chance, so it can be above the card's, which is the kickoff hour's.
+- Shown for the picked football sport only (Ryan's call), hidden for basketball: every outdoor game from the dashboards' week files in the 7 days from the first card, bowls and playoff together.
+- Six rows a column, then "Show N more". No games to come: no panel. Nothing found, or no forecast: it says so.
+- **Information only:** it never feeds the model, a pick or a stake. Screen only, never printed.
+- `weather-watch.js` is the same file in rhyman7/nfl, rhyman7/cfb and rhyman7.github.io: change all
+  three together. `home-weather.js` makes the one forecast call for the panel and the cards.
+
 ## The Today page (`today/index.html`, Dec 22, 2026; review item N3)
 
 Mockup approved by Ryan (Project doc `claude/plan-n3-today-page-2026-12-22.md`; tracked sides folded, own

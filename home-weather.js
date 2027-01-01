@@ -8,7 +8,9 @@
    Stadium as outdoors. Best effort: if a lookup fails, the card just has no forecast.
 
    homeWeather("nfl" | "cfb", games, done): fills g.wx ("Indoors" or "52°, 10% rain, 10 mph wind") on
-   the games it can, each {gid, week, start: Date}, then calls done(). */
+   the games it can, each {gid, week, start: Date}, then calls done(watch). `watch` is the Weather watch
+   panel's list (weather-watch.js): every game of those weeks in the 7 days from the first one shown,
+   from the week files, so it matches the dashboards' panels; null if the week files can't be read. */
 (function () {
   "use strict";
   var GEO_KEY = "cfb-wx-geo-v1", DAYS = 16;
@@ -39,6 +41,12 @@
     }).catch(function () { return null; });
   }
 
+  function pool(items, n, fn) {
+    var q = items.slice();
+    function next() { return q.length ? Promise.resolve(fn(q.shift())).then(next) : null; }
+    return Promise.all(Array.apply(null, Array(n)).map(next));
+  }
+
   function words(temp, pop, wind) {
     return [temp, pop == null ? "" : pop + "% rain", wind == null ? "" : Math.round(wind) + " mph wind"].filter(Boolean).join(", ");
   }
@@ -55,7 +63,7 @@
   }
 
   window.homeWeather = function (lg, games, done) {
-    var weeks = {}, now = Date.now();
+    var weeks = {}, now = Date.now(), watch = [], read_ok = false;
     games.forEach(function (g) { if (g.gid && g.week != null) weeks[g.week] = 1; });
     Promise.all(Object.keys(weeks).map(function (w) {
       return getJSON("/" + lg + "/data/weeks/" + w + ".json", { cache: "no-cache" }).catch(function () { return null; });
@@ -66,24 +74,38 @@
         var x = info[g.gid];
         if (!x) return;
         if (x.indoor === true) { g.wx = "Indoors"; return; }
-        if (g.start.getTime() > now && g.start.getTime() < now + (DAYS - 1) * 864e5) todo.push({ g: g, x: x });
       });
-      return Promise.all(todo.map(function (t) {
+      var from = Math.min.apply(null, games.map(function (g) { return g.start.getTime(); }));
+      Object.keys(info).forEach(function (id) {
+        var x = info[id], start = new Date(x.start), t = start.getTime(), nfl = lg === "nfl" && id.split("_");
+        if (!(t > now && t >= from && t < from + 7 * 864e5 && t < now + (DAYS - 1) * 864e5)) return;
+        var row = { label: (nfl ? nfl[2] : x.away.abbr || x.away.name) + (x.neutral ? " vs " : " at ") + (nfl ? nfl[3] : x.home.abbr || x.home.name),
+          start: start, tbd: nfl ? !x.gametime : !!x.timeTbd, outdoor: x.indoor !== true, href: "/" + lg + "/matchup.html?game=" + encodeURIComponent(id), w: null };
+        watch.push(row);
+        if (row.outdoor) todo.push({ g: games.filter(function (g) { return g.gid === id; })[0], x: x, row: row });
+      });
+      read_ok = files.some(Boolean);
+      return pool(todo, 4, function (t) {                       // a few lookups at a time
         if (t.x.lat != null && t.x.lon != null) { t.at = { lat: t.x.lat, lon: t.x.lon }; return null; }
         return t.x.city ? place(t.x.city, cache).then(function (p) { t.at = p; }) : null;
-      })).then(function () {
+      }).then(function () {
         todo = todo.filter(function (t) { return t.at; });
-        if (!todo.length) return;
-        return getJSON("https://api.open-meteo.com/v1/forecast?" + new URLSearchParams({
+        var parts = [];
+        for (var i = 0; i < todo.length; i += 20) parts.push(todo.slice(i, i + 20));
+        return Promise.all(parts.map(function (todo) { return getJSON("https://api.open-meteo.com/v1/forecast?" + new URLSearchParams({
           latitude: todo.map(function (t) { return t.at.lat; }).join(","), longitude: todo.map(function (t) { return t.at.lon; }).join(","),
-          hourly: "temperature_2m,precipitation_probability,wind_speed_10m",
+          hourly: "temperature_2m,precipitation_probability,wind_speed_10m" + (typeof WW_HOURLY === "string" ? "," + WW_HOURLY : ""),
           daily: "temperature_2m_max,precipitation_probability_max,wind_speed_10m_max",
           temperature_unit: "fahrenheit", wind_speed_unit: "mph", timezone: "GMT", forecast_days: String(DAYS)
         })).then(function (d) {
           if (!Array.isArray(d)) d = [d];
-          todo.forEach(function (t, i) { if (d[i] && d[i].hourly) t.g.wx = read(d[i], t.g, t.x.timeTbd); });
-        });
+          todo.forEach(function (t, i) {
+            if (!d[i] || !d[i].hourly) return;
+            if (t.g) t.g.wx = read(d[i], t.g, t.x.timeTbd);
+            if (typeof wwRead === "function") t.row.w = wwRead(d[i], t.row.start, t.row.tbd);
+          });
+        }).catch(function () {}); }));
       });
-    }).catch(function () {}).then(done);
+    }).catch(function () {}).then(function () { done(read_ok ? watch : null); });
   };
 })();
