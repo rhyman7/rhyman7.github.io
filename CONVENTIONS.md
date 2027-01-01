@@ -585,6 +585,9 @@ describe everything else.
     outdoors. The forecast is left off once a game starts; a failed lookup leaves the line out. Bump
     the script's `?v=` in `index.html` when it changes.
   - Team colours on navy follow DESIGN.md: a near-black primary uses its secondary colour in bars.
+  - **Win-chance bar colours (Jan 1, 2027, Ryan's call).** When the two teams' bar colours are nearly the
+    same (RGB distance under 60: Oklahoma and Wisconsin), the home side takes its other colour, or grey
+    (`homeBar()`). The matchup cards use 90; here Iowa yellow and Notre Dame gold (80) stay as they are.
 
 - **Step 8: basketball home in the +EDGE look (Nov 30, 2026).** Ryan approved the basketball
   mockup ("Basketball, in the +EDGE look" artifact; copy at `redesign/basketball/mockup.html` in

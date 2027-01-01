@@ -173,7 +173,19 @@
     if (ratio(bg, fg) < 3) fg = ratio(bg, "#ffffff") >= ratio(bg, "#0a0f1e") ? "#ffffff" : "#0a0f1e";
     // on the navy page a near-black primary disappears in a bar, so bars use the secondary there
     var bar = lum(bg) < 0.03 && pair && pair[1] && lum(pair[1]) > 0.03 ? pair[1] : bg;
-    return { bg: bg, fg: fg, bar: bar };
+    return { bg: bg, fg: fg, bar: bar, alt: pair && (bar === pair[1] ? pair[0] : pair[1]) };
+  }
+  // The two sides of a win-chance bar must be told apart (Jan 1, 2027: OU and WIS were the same dark
+  // red). When they are nearly the same, the home side takes its other colour, or a neutral grey if
+  // that one is also close or too dark to see on the card. Like egBars in the dashboards' edge.js, but
+  // only under 60 apart, not 90: Ryan is fine with pairs like Iowa yellow and Notre Dame gold (80).
+  function near(a, b) {
+    var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16);
+    return Math.hypot((x >> 16 & 255) - (y >> 16 & 255), (x >> 8 & 255) - (y >> 8 & 255), (x & 255) - (y & 255)) < 60;
+  }
+  function homeBar(a, h) {
+    if (!near(a.bar, h.bar)) return h.bar;
+    return h.alt && lum(h.alt) > 0.03 && !near(a.bar, h.alt) ? h.alt : "#9ba3b8";
   }
 
   // ---- formatting
@@ -295,7 +307,7 @@
       }
       var foot = g.edge ?
         '<div class="home-edge"><div class="row"><span>+EDGE win chance</span><span><b>' + Math.round((1 - g.edge.home) * 100) + "%</b> · <b>" + Math.round(g.edge.home * 100) + "%</b></span></div>" +
-        '<div class="wgb-split"><i style="width:' + ((1 - g.edge.home) * 100).toFixed(1) + "%;background:" + g.away.col.bar + '"></i><i style="flex:1;background:' + g.home.col.bar + '"></i></div>' +
+        '<div class="wgb-split"><i style="width:' + ((1 - g.edge.home) * 100).toFixed(1) + "%;background:" + g.away.col.bar + '"></i><i style="flex:1;background:' + homeBar(g.away.col, g.home.col) + '"></i></div>' +
         '<div class="row"><span>+EDGE line <b>' + esc(g.edge.line) + "</b></span><span>Total <b>" + esc(g.total == null ? "–" : g.total) + "</b></span></div></div>" :
         '<div class="home-edge"><div class="row"><span>Market line</span><span>Total <b>' + esc(g.total == null ? "–" : g.total) + "</b></span></div></div>";
       return '<a class="home-game" href="' + esc(g.href) + '"><div class="home-game-top"><b>' + (started ? "Under way" : esc((oneDay ? "" : g.start.toLocaleDateString(undefined, { weekday: "short" }) + " ") + clock(g.start))) + "</b><span>Matchup ›</span></div>" + team(g.away) + team(g.home) + foot + (g.wx && (!started || g.wx === "Indoors") ? '<div class="home-wx">' + esc(g.wx) + "</div>" : "") + "</a>";
